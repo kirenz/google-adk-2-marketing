@@ -69,6 +69,23 @@ def feiertage(land: str, jahr: int) -> dict:
 
 Die Rückgabe nennt die Quelle, damit der Agent sie in der Antwort angeben kann. Die Namen kommen vom Dienst auf Englisch. Das Modell übersetzt sie bei Bedarf selbst, die Daten bleiben unverändert.
 
+## Der Projektordner
+
+Neu ist nur eine zweite Funktion in `tools.py` und ihr Eintrag in `agent.py`. Im Morgenrot-Beispiel steht beides in `beispiele/morgenrot_agent`.
+
+```text
+gwa26-agent-<nachname>/
+├── AGENTS.md
+├── kontext/
+├── daten/
+│   └── kampagne.csv
+└── my_agent/
+    ├── __init__.py
+    ├── .env
+    ├── agent.py         tools=[kennzahlen, feiertage], Regel zu feiertage in der Instruction
+    └── tools.py         kennzahlen aus Kapitel 1, neu: feiertage
+```
+
 ## Übertragen auf das eigene Unternehmen
 
 Der Dienst muss nicht Nager.Date sein. Er muss kostenfrei sein, ohne API-Schlüssel funktionieren und zur Marketingaufgabe des eigenen Agenten passen. Zwei weitere Beispiele:
@@ -124,6 +141,6 @@ Ein Webdienst kann ausfallen, gerade am Tag einer Vorführung. Die Übung prüft
 
 **`URLError` oder Zeitüberschreitung.** Kein Netz oder der Dienst antwortet nicht. Im HdM-WLAN hilft manchmal ein zweiter Versuch. Das Werkzeug muss in diesem Fall eine Meldung zurückgeben, nicht abstürzen.
 
-**`SSL: CERTIFICATE_VERIFY_FAILED` (Mac).** Python findet die Zertifikate nicht. Abhilfe: `uv add certifi` und im Code `urllib.request.urlopen(url, timeout=10, context=ssl.create_default_context(cafile=certifi.where()))` mit `import ssl, certifi`.
+**`SSL: CERTIFICATE_VERIFY_FAILED` (Mac).** Python findet die Zertifikate nicht. Abhilfe: `uv add certifi`, oben in `tools.py` die Zeile `import ssl, certifi` ergänzen und den Aufruf ändern in `urllib.request.urlopen(anfrage, timeout=10, context=ssl.create_default_context(cafile=certifi.where()))`.
 
 **Der Agent ruft das Werkzeug nicht auf.** Es fehlt in `tools=[...]`, oder der Docstring sagt nicht, wofür die Funktion da ist.

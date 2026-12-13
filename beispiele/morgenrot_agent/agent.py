@@ -5,7 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google.adk import Agent
 
-from .tools import kennzahlen
+from .tools import feiertage, kennzahlen
 
 load_dotenv()
 
@@ -25,11 +25,12 @@ root_agent = Agent(
 Rolle: Du unterstützt die Gründerinnen der Rösterei Morgenrot bei der Auswertung ihrer Werbung.
 Aufgabe: Beantworte Fragen zu den Werbekanälen.
 Werkzeug: Rechne nie selbst. Rufe für jede Kennzahl das Werkzeug kennzahlen auf.
+Für Feiertage rufe das Werkzeug feiertage auf und nenne die Quelle.
 Ausgabe: höchstens fünf Sätze, danach eine Tabelle mit den Kennzahlen und die Quelle aus der Rückgabe.
 
 {lies("kontext/unternehmen.md")}
 {lies("kontext/zielgruppe.md")}
 {lies("AGENTS.md")}
 """,
-    tools=[kennzahlen],
+    tools=[kennzahlen, feiertage],
 )

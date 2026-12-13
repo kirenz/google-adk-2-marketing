@@ -1,0 +1,184 @@
+# Der Agent als App mit Gradio
+
+Die Gründerinnen von Morgenrot sollen den Agenten selbst fragen können. `uv run adk web` ist dafür das falsche Werkzeug: Die Oberfläche zeigt Events, Sitzungen und eine Agentenauswahl, also alles, was beim Bauen hilft und beim Nutzen stört.
+
+Eine eigene App zeigt nur ein Chatfenster mit Titel, Beispielfragen und den Antworten des Agenten. Gradio baut so eine Oberfläche aus wenigen Zeilen Python, der Agent bleibt dabei unverändert.
+
+**Ziel:** Eine Datei `app.py` im eigenen Projekt startet mit `uv run python app.py` ein Chatfenster im Browser, gibt jede Frage an den eigenen `root_agent` weiter und zeigt dessen Werkzeugaufrufe und Antwort.
+
+**Voraussetzung:** Kapitel 1 ist erledigt, der eigene Agent antwortet in `uv run adk web` und ruft dabei sein Werkzeug auf. Wie in den Kapiteln davor wird das Morgenrot-Beispiel gelesen und im eigenen Projekt nachgebaut.
+
+## Was zwischen Browser und Agent passiert
+
+In `adk web` erledigt ADK drei Dinge im Hintergrund: Es merkt sich den Verlauf jeder Unterhaltung, startet den Agenten mit der neuen Frage und zeigt die Antwort an. In der eigenen App übernimmt `app.py` diese drei Aufgaben.
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+flowchart TD
+  B["Browser<br/>Frage im Chatfenster von Gradio"] --> A["app.py<br/>Funktion antworten"]
+  A -->|"Frage und Sitzung"| R["Runner<br/>startet root_agent mit dem Verlauf"]
+  R -->|"Events: Werkzeugaufruf, Antwort"| A2["app.py<br/>Klappbox und Antworttext"]
+  A2 --> B2["Browser<br/>Antwort im Chat"]
+```
+
+Der **Runner** führt einen Agenten aus. Er bekommt die Frage und die Nummer einer **Sitzung**, holt den bisherigen Verlauf dieser Sitzung und gibt Schritt für Schritt Events zurück: erst die Werkzeugaufrufe, zum Schluss die Antwort.
+
+Die Sitzung ist das Gedächtnis einer Unterhaltung. Ohne sie wüsste der Agent bei der Folgefrage „Und bei Instagram?“ nicht mehr, worum es eben ging.
+
+## Der Projektordner
+
+Neu ist nur die Datei `app.py` direkt im Projektordner, neben `my_agent`. Im Morgenrot-Beispiel liegt sie unter `beispiele/app.py`.
+
+```text
+gwa26-agent-<nachname>/
+├── AGENTS.md
+├── app.py               die App: Chatfenster, Runner, Sitzungen
+├── kontext/
+├── daten/
+│   └── kampagne.csv
+├── my_agent/
+│   ├── __init__.py
+│   ├── .env             API-Schlüssel, nie committen
+│   ├── agent.py         root_agent, bleibt unverändert
+│   └── tools.py
+└── pyproject.toml       enthält nach uv add gradio auch gradio
+```
+
+`app.py` liegt bewusst außerhalb von `my_agent`. So bleibt der Agentenordner, wie er ist, und `uv run adk web` funktioniert weiter wie bisher.
+
+## Der Code
+
+Die ganze App passt in eine Datei. Sie hat drei Teile.
+
+```python
+"""Der eigene Agent als App im Browser: uv run python app.py"""
+from dotenv import load_dotenv
+
+# vor dem Import des Agenten, denn agent.py liest das Modell schon beim Laden
+load_dotenv("my_agent/.env")
+
+import gradio as gr
+from google.adk.runners import InMemoryRunner
+from google.genai import types
+
+from my_agent.agent import root_agent
+
+APP = "my_app"
+NUTZER = "lokal"
+runner = InMemoryRunner(agent=root_agent, app_name=APP)
+
+
+async def antworten(nachricht: str, verlauf: list, request: gr.Request):
+    """Gibt die Nachricht an den Agenten weiter, zeigt Werkzeugaufrufe und Antwort."""
+    # eine Sitzung je Browser-Tab, damit der Agent den Verlauf kennt
+    sitzung = request.session_hash
+    ids = {"app_name": APP, "user_id": NUTZER, "session_id": sitzung}
+    if not await runner.session_service.get_session(**ids):
+        await runner.session_service.create_session(**ids)
+
+    ausgabe = []
+    frage = types.Content(role="user", parts=[types.Part(text=nachricht)])
+    async for event in runner.run_async(
+        user_id=NUTZER, session_id=sitzung, new_message=frage
+    ):
+        for aufruf in event.get_function_calls():
+            ausgabe.append(gr.ChatMessage(
+                role="assistant",
+                content=str(aufruf.args),
+                metadata={"title": f"Werkzeug: {aufruf.name}"},
+            ))
+            yield ausgabe
+        if event.content and event.is_final_response():
+            text = "".join(teil.text or "" for teil in event.content.parts or [])
+            if text:
+                ausgabe.append(gr.ChatMessage(role="assistant", content=text))
+                yield ausgabe
+
+
+demo = gr.ChatInterface(
+    antworten,
+    title="Morgenrot: Auswertung der Werbekanäle",
+    description="Fragen zu den Werbekanälen der Rösterei Morgenrot. "
+                "Die Antworten kommen vom Agenten aus Kapitel 1.",
+    examples=[
+        "Welcher Kanal ist günstiger je Reservierung?",
+        "Wie hoch ist die Klickrate bei Instagram?",
+    ],
+)
+
+if __name__ == "__main__":
+    demo.launch()
+```
+
+**Teil 1: Schlüssel und Agent laden.** `adk web` liest die Datei `my_agent/.env` von selbst, eine eigene App nicht. Deshalb steht `load_dotenv` ganz oben, noch vor dem Import des Agenten. Danach holt `from my_agent.agent import root_agent` genau den Agenten, der auch in `adk web` läuft.
+
+**Teil 2: Runner und Sitzung.** `InMemoryRunner` ist ein Runner, der die Sitzungen im Arbeitsspeicher hält. Nach einem Neustart der App ist der Verlauf deshalb weg, für eine App auf dem eigenen Rechner genügt das.
+
+Gradio gibt jedem Browser-Tab eine eigene Kennung, `request.session_hash`. Die Funktion `antworten` nutzt sie als Sitzungsnummer und legt die Sitzung beim ersten Aufruf an. Zwei Tabs sind damit zwei getrennte Unterhaltungen.
+
+**Teil 3: Events zeigen.** `runner.run_async` liefert die Events nacheinander. Für jeden Werkzeugaufruf hängt die Funktion eine einklappbare Nachricht „Werkzeug: kennzahlen“ mit dem Argument an, für die Endantwort den Text.
+
+`yield` schickt den Zwischenstand sofort an den Browser. Der Werkzeugaufruf erscheint so schon, während das Modell noch an der Antwort schreibt.
+
+So sieht die Morgenrot-App nach der Frage „Welcher Kanal ist günstiger je Reservierung?“ aus. Der Agent hat `kennzahlen` zweimal aufgerufen, die zweite Klappbox ist aufgeklappt.
+
+![Die Morgenrot-App im Browser: zwei Klappboxen „Werkzeug: kennzahlen“, darunter die Antwort mit Tabelle und Quelle](bilder/04-app.png)
+
+`gr.ChatInterface` baut daraus das Chatfenster. `demo.launch()` startet es unter `http://127.0.0.1:7860`, erreichbar nur auf dem eigenen Rechner. Gradio kann mit `demo.launch(share=True)` auch einen öffentlichen Link erzeugen. Dann könnte jede Person mit dem Link über den eigenen API-Schlüssel chatten, deshalb bleibt es bei `demo.launch()`.
+
+## Übertragen auf das eigene Unternehmen
+
+Drei Schritte, davon ein Auftrag an den Coding-Agenten. Vorher einen Commit anlegen, damit sich ein misslungener Schritt zurücknehmen lässt.
+
+**1. Gradio installieren.** Im Terminal der IDE, im Projektordner:
+
+```bash
+uv add gradio
+```
+
+**2. Datei anlegen.** Im Explorer der IDE im Projektordner eine neue Datei `app.py` anlegen (auf derselben Ebene wie `my_agent`). Den Code aus dem Abschnitt oben mit dem Kopierknopf oben rechts am Codeblock kopieren, einfügen und speichern.
+
+**3. Auf das eigene Unternehmen anpassen.**
+
+```{.text .prompt}
+Passe in app.py nur title, description und examples an mein Unternehmen aus kontext/unternehmen.md an. Die zwei Beispielfragen sollen mein Werkzeug kennzahlen auslösen und einen Kanal aus daten/kampagne.csv nennen. Ändere sonst nichts.
+```
+
+**Prüfpunkt:** Im Terminal `uv run python app.py` starten. Es erscheint die Zeile `Running on local URL: http://127.0.0.1:7860`. Diese Adresse im Browser öffnen.
+
+1. Auf eine Beispielfrage klicken. Über der Antwort erscheint eine Klappbox „Werkzeug: kennzahlen“ mit dem Kanal als Argument.
+2. Die Zahl in der Antwort mit dem Ergebnis aus Kapitel 1 vergleichen. Sie muss gleich sein, denn es ist derselbe Agent.
+3. Die App im Terminal mit Ctrl + C stoppen. `uv run adk web` muss weiter wie bisher funktionieren.
+
+Wenn alles stimmt: committen und pushen. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit `uv run`, nutzt den eigenen `root_agent` und zeigt dessen Antwort.
+
+::: {.callout-tip}
+## Den Workflow als App
+Dieselbe App kann auch den Workflow aus Kapitel 2 starten. Dafür genügt eine geänderte Zeile: `from my_workflow.agent import root_agent`. Eine Frage wie „Bericht“ liefert dann die Tabelle aus dem Workflow, ohne Modell und ohne Werkzeug-Klappbox.
+:::
+
+## Übung: zwei Tabs, eine Folgefrage
+
+Die Übung prüft, ob die App den Verlauf richtig trennt und ob der Agent darin genauso ehrlich bleibt wie in `adk web`. Für jede Frage wird festgehalten: die Frage, ob eine Werkzeug-Klappbox erschien und mit welchem Argument, und die Antwort.
+
+1. Im ersten Tab nach einer Kennzahl für einen Kanal fragen, danach „Und beim anderen Kanal?“. Erwartet: Der Agent versteht die Folgefrage und ruft das Werkzeug mit dem zweiten Kanal auf.
+2. Einen zweiten Tab mit derselben Adresse öffnen und sofort „Und beim anderen Kanal?“ fragen. Erwartet: Der Agent fragt nach, welcher Kanal gemeint ist, denn dieser Tab ist eine neue Sitzung.
+3. Im zweiten Tab nach einem Kanal fragen, der nicht in der CSV steht. Erwartet: Die Klappbox zeigt den Aufruf, die Antwort nennt die vorhandenen Kanäle und keine erfundenen Zahlen.
+
+**Prüfen:** Die Beobachtungen kommen nach `ergebnisse/beobachtungen-kapitel-4.md`. Nennt der Agent bei Frage 2 trotzdem Zahlen, hat er geraten. Dann gehört eine Regel in die Instruction wie „Ist unklar, welcher Kanal gemeint ist, frage nach.“
+
+**Hängen geblieben?** Wer 20 Minuten an derselben Stelle feststeckt, bucht einen [Besprechungstermin](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J) (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.
+
+## Häufige Fehler
+
+**`ModuleNotFoundError: No module named 'gradio'`.** `uv add gradio` ist nicht gelaufen, oder die App wurde mit `python app.py` statt mit `uv run python app.py` gestartet.
+
+**`ModuleNotFoundError: No module named 'my_agent'`.** Das Terminal steht nicht im Projektordner, oder `app.py` liegt im Ordner `my_agent` statt daneben.
+
+**Fehlermeldung zum API-Schlüssel beim ersten Chat.** `load_dotenv` steht unter dem Import des Agenten statt darüber, oder der Pfad passt nicht. Die Datei mit dem Schlüssel muss `my_agent/.env` heißen.
+
+**`OSError: Cannot find empty port`.** Eine frühere App läuft noch. Im anderen Terminal mit Ctrl + C stoppen oder die App mit `demo.launch(server_port=7861)` auf einem anderen Port starten.
+
+**Eine Änderung an `agent.py` oder `app.py` ist in der App nicht zu sehen.** Die App liest den Code nur beim Start. Mit Ctrl + C stoppen und neu starten.
+
+**Keine Werkzeug-Klappbox.** Der Agent hat das Werkzeug nicht aufgerufen und aus dem Gedächtnis geantwortet. Dieselbe Frage in `uv run adk web` stellen und unter Events nachsehen. Hilft das nicht, die Regel zum Werkzeug in der Instruction schärfer fassen, wie in Kapitel 1.

@@ -30,6 +30,7 @@ book:
     - kapitel/01-erster-agent.qmd
     - kapitel/02-workflow.qmd
     - kapitel/03-webdienst.qmd
+    - kapitel/04-gradio-app.qmd
 
 format:
   html:
