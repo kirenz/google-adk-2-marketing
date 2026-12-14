@@ -7,10 +7,10 @@ def begruessen(name):
 
 with gr.Blocks() as demo:
     eingabe = gr.Textbox(label="Name")
-    knopf = gr.Button("Begrüßen")
+    button = gr.Button("Begrüßen")
     ausgabe = gr.Textbox(label="Begrüßung")
 
-    knopf.click(
+    button.click(
         fn=begruessen,
         inputs=eingabe,
         outputs=ausgabe,
