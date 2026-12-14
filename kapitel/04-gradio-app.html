@@ -76,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2ca45a1107b5cddc4bdd2ddbef943d68.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -381,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    knopf <span class="op">=</span> gr.Button(<span class="st">"Begrüßen"</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    ausgabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Begrüßung"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>gr.Blocks()</code> legt eine leere App an. <code>as demo</code> gibt ihr den Namen <code>demo</code>. Der Befehl <code>gradio</code>, mit dem die App gleich startet, sucht nach genau diesem Namen.</li>
+<li><code>gr.Blocks()</code> legt eine leere App an. <code>as demo</code> gibt ihr den Namen <code>demo</code>. Diesen Namen verwenden fast alle Beispiele in der Dokumentation von Gradio.</li>
 <li><code>with ... :</code> öffnet einen Block. Alles, was darunter um vier Leerzeichen eingerückt ist, gehört zur App.</li>
 <li><code>gr.Textbox</code> und <code>gr.Button</code> sind Komponenten, also Elemente der Seite: ein Textfeld und ein Knopf. <code>label</code> ist die Beschriftung über dem Textfeld. Beim Knopf steht die Aufschrift direkt in den Klammern.</li>
 <li>Die Reihenfolge im Code ist die Reihenfolge auf der Seite. Oben steht das Feld „Name“, darunter der Knopf, darunter das Feld „Begrüßung“.</li>
@@ -543,6 +543,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>"content"</code> enthält den Text.</li>
 </ul>
 <p>Nach der Frage „Hallo“ enthält der Verlauf zwei Nachrichten: <code>{"role": "user", "content": "Hallo"}</code> und <code>{"role": "assistant", "content": "Sie haben gefragt: Hallo"}</code>.</p>
+<p>Beim nächsten Aufruf gibt Gradio den Verlauf in etwas ausführlicherer Form zurück: <code>"content"</code> enthält dann eine Liste mit dem Text und weitere Schlüssel stehen dabei. Für die Funktion spielt das keine Rolle, denn sie hängt nur neue Nachrichten hinten an.</p>
 </section>
 <section id="die-funktion-1" class="level3">
 <h3 class="anchored" data-anchor-id="die-funktion-1">Die Funktion</h3>
@@ -706,7 +707,7 @@ flowchart TD
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> antworten(nachricht, verlauf, request: gr.Request):</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Die Funktion heißt wie in Schritt 3 <code>antworten</code> und bekommt wie dort <code>nachricht</code> und <code>verlauf</code>.</li>
-<li>Neu ist <code>async</code>. Eine Antwort des Agenten dauert einige Sekunden, denn das Modell läuft auf einem Server von Google. <code>async def</code> kennzeichnet eine Funktion, die zwischendurch warten kann, ohne die App anzuhalten. In der Zwischenzeit bedient Gradio etwa einen zweiten Tab.</li>
+<li>Neu ist <code>async</code>. Eine Antwort des Agenten dauert einige Sekunden, denn das Modell läuft auf einem Server von Google. <code>async def</code> kennzeichnet eine Funktion, die zwischendurch warten kann, ohne die App anzuhalten. Die Seite bleibt in der Zwischenzeit bedienbar. Schickt ein zweiter Tab gleichzeitig eine Frage, wartet sie, bis die erste beantwortet ist.</li>
 <li><code>await</code> vor einem Aufruf bedeutet: auf das Ergebnis warten, bevor es weitergeht. <code>await</code> funktioniert nur in einer <code>async</code>-Funktion.</li>
 <li>Gradio ruft <code>async</code>-Funktionen direkt auf. Am Event-Listener ändert sich dadurch nichts.</li>
 <li><code>request: gr.Request</code> ist ein dritter Parameter, der nicht in <code>inputs</code> steht. Die Angabe <code>: gr.Request</code> hinter dem Namen ist ein Typhinweis (type hint), sie nennt die Art des Werts. Gradio erkennt daran, dass hier Angaben zum Browser-Tab gemeint sind, und füllt den Parameter selbst.</li>
@@ -723,7 +724,7 @@ flowchart TD
 <span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
 <span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>request.session_hash</code> ist eine Kennung, die Gradio jedem geöffneten Browser-Tab gibt. Die Funktion nutzt sie als Kennung der Sitzung. Zwei Tabs sind damit zwei getrennte Unterhaltungen.</li>
+<li><code>request.session_hash</code> ist eine Kennung, die Gradio bei jedem Aufruf der Seite vergibt. Die Funktion nutzt sie als Kennung der Sitzung. Zwei Tabs sind damit zwei getrennte Unterhaltungen. Auch nach dem Neuladen der Seite beginnt eine neue Unterhaltung.</li>
 <li><code>runner.session_service</code> verwaltet die Sitzungen. Eine Sitzung ist über drei Angaben eindeutig: App, Nutzer und Sitzungskennung.</li>
 <li><code>get_session</code> sucht die Sitzung, das Ergebnis heißt <code>vorhanden</code>. Beim ersten Aufruf aus einem Tab gibt es die Sitzung noch nicht, und <code>vorhanden</code> ist leer.</li>
 <li><code>if not vorhanden:</code> prüft genau diesen Fall. Ist keine Sitzung da, legt <code>create_session</code> sie an. Ab der zweiten Frage findet <code>get_session</code> die Sitzung, und der Agent kennt den Verlauf.</li>
@@ -848,7 +849,7 @@ flowchart TD
 <p>Das Terminal zeigt wieder <code>* Running on local URL:  http://127.0.0.1:7860</code>. Diese Adresse im Browser öffnen. Läuft noch eine der Lerndateien, wird sie vorher mit Ctrl + C gestoppt.</p>
 <p><strong>Prüfen:</strong></p>
 <ol type="1">
-<li>Auf die Beispielfrage klicken und Enter drücken. Die Frage erscheint sofort, danach eine Klappbox „Werkzeug: kennzahlen“, zuletzt die Antwort.</li>
+<li>Auf die Beispielfrage klicken und Enter drücken. Die Frage erscheint sofort, danach eine Klappbox „Werkzeug: kennzahlen“, zuletzt die Antwort. Die Beispielfrage stammt noch von Morgenrot. Passt sie nicht zu den eigenen Daten, nach einem Kanal aus der eigenen <code>daten/kampagne.csv</code> fragen. Der Abschnitt „Übertragen auf das eigene Unternehmen“ passt die Beispielfrage danach an.</li>
 <li>Die Klappbox aufklappen. Sie zeigt das Argument des Aufrufs, etwa den Kanal.</li>
 <li>Die Zahl in der Antwort mit dem Ergebnis aus Kapitel 1 vergleichen. Sie muss gleich sein, denn es ist derselbe Agent.</li>
 </ol>
@@ -896,14 +897,15 @@ flowchart TD
 <p>Vor dem Auftrag einen Commit anlegen, damit sich ein misslungener Schritt zurücknehmen lässt.</p>
 <pre class="text prompt"><code>Passe in app.py nur den Titel in gr.Markdown und die Beispielfrage in gr.Examples an mein Unternehmen aus kontext/unternehmen.md an. Die Beispielfrage soll mein Werkzeug kennzahlen auslösen und einen Kanal aus daten/kampagne.csv nennen. Ändere sonst nichts.</code></pre>
 <p><strong>Prüfpunkt:</strong> In der Ansicht der Änderungen der IDE (Source Control) sind in <code>app.py</code> genau zwei Zeilen geändert. Danach <code>uv run gradio app.py</code> starten, auf die neue Beispielfrage klicken und Enter drücken. Über der Antwort erscheint eine Klappbox „Werkzeug: kennzahlen“ mit dem Kanal als Argument.</p>
-<p>Wenn alles stimmt: committen und pushen. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit <code>uv run</code>, nutzt den eigenen <code>root_agent</code> und zeigt dessen Antwort.</p>
+<p>Wenn alles stimmt: committen und pushen. In den Commit gehören <code>app.py</code>, der Ordner <code>gradio_lernen</code> sowie <code>pyproject.toml</code> und <code>uv.lock</code>, die <code>uv add gradio</code> geändert hat. Ohne diese beiden Dateien fehlt Gradio nach dem nächsten Klonen. Die Datei <code>.env</code> bleibt auf dem eigenen Rechner. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit <code>uv run</code>, nutzt den eigenen <code>root_agent</code> und zeigt dessen Antwort.</p>
 <p><strong>Hängen geblieben?</strong> Wer 20 Minuten an derselben Stelle feststeckt, bucht einen <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.</p>
 </section>
 <section id="häufige-fehler" class="level2">
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
 <p><strong><code>ModuleNotFoundError: No module named 'gradio'</code> oder <code>Failed to spawn: gradio</code>.</strong> <code>uv add gradio</code> ist im Projektordner nicht gelaufen. Den Befehl nachholen und die App wieder mit <code>uv run gradio ...</code> starten.</p>
-<p><strong><code>ModuleNotFoundError: No module named 'my_agent'</code>.</strong> <code>app.py</code> liegt nicht direkt im Projektordner, etwa im Ordner <code>my_agent</code> oder in <code>gradio_lernen</code>. Der Befehl <code>gradio</code> sucht <code>my_agent</code> nur im Ordner der gestarteten Datei. Die Datei neben <code>my_agent</code> verschieben und im Projektordner mit <code>uv run gradio app.py</code> starten.</p>
-<p><strong>Fehlermeldung zum API-Schlüssel beim ersten Chat.</strong> <code>load_dotenv("my_agent/.env")</code> steht unter dem Import des Agenten statt darüber, oder das Terminal steht nicht im Projektordner. Der Pfad <code>my_agent/.env</code> gilt vom Ordner aus, in dem das Terminal steht.</p>
+<p><strong><code>can't open file ... [Errno 2] No such file or directory</code>.</strong> Das Terminal steht nicht im Projektordner, oder der Pfad zur Datei ist falsch geschrieben. Mit <code>cd</code> in den Projektordner wechseln und den Pfad so angeben, wie ihn der Explorer der IDE zeigt, etwa <code>gradio_lernen/hallo.py</code>.</p>
+<p><strong><code>ModuleNotFoundError: No module named 'my_agent'</code>.</strong> <code>app.py</code> liegt nicht direkt im Projektordner, etwa im Ordner <code>my_agent</code> oder in <code>gradio_lernen</code>. Die Datei neben <code>my_agent</code> verschieben und im Projektordner mit <code>uv run gradio app.py</code> starten.</p>
+<p><strong><code>ValueError: No API key was provided.</code> beim ersten Chat.</strong> <code>load_dotenv("my_agent/.env")</code> steht unter dem Import des Agenten statt darüber, oder das Terminal steht nicht im Projektordner. Der Pfad <code>my_agent/.env</code> gilt vom Ordner aus, in dem das Terminal steht.</p>
 <p><strong>Der Browser zeigt nach dem Start noch die alte App.</strong> Eine andere App läuft noch, etwa eine Lerndatei in einem zweiten Terminal. Sie belegt den Port 7860, deshalb weicht Gradio auf Port 7861 aus. Die Adresse im Terminal prüfen und die alte App in ihrem Terminal mit Ctrl + C stoppen.</p>
 <p><strong><code>IndentationError</code>.</strong> Eine Zeile ist falsch eingerückt. Alles innerhalb einer Funktion und innerhalb von <code>with gr.Blocks()</code> steht um vier Leerzeichen eingerückt, innerhalb von <code>with gr.Row():</code> um acht. <code>demo.launch()</code> steht ganz links.</p>
 <p><strong><code>TypeError</code> mit <code>NoneType</code> nach dem Klick auf „Berechnen“.</strong> Ein Zahlenfeld im Rechner war leer. Gradio übergibt dann den Wert <code>None</code> (kein Wert), mit dem sich nicht rechnen lässt. Alle drei Felder ausfüllen.</p>
