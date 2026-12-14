@@ -65,6 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../kapitel/04-gradio-app.html" rel="next">
 <link href="../kapitel/02-workflow.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -76,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5ea8f22911a6df30576a2a25a24cdd7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -167,6 +168,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der Agent als App mit Gradio</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -179,6 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#der-dienst-feiertage-bei-nager.date" id="toc-der-dienst-feiertage-bei-nager.date" class="nav-link active" data-scroll-target="#der-dienst-feiertage-bei-nager.date">Der Dienst: Feiertage bei Nager.Date</a></li>
   <li><a href="#das-werkzeug" id="toc-das-werkzeug" class="nav-link" data-scroll-target="#das-werkzeug">Das Werkzeug</a></li>
+  <li><a href="#der-projektordner" id="toc-der-projektordner" class="nav-link" data-scroll-target="#der-projektordner">Der Projektordner</a></li>
   <li><a href="#übertragen-auf-das-eigene-unternehmen" id="toc-übertragen-auf-das-eigene-unternehmen" class="nav-link" data-scroll-target="#übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</a></li>
   <li><a href="#übung-wenn-der-dienst-schweigt" id="toc-übung-wenn-der-dienst-schweigt" class="nav-link" data-scroll-target="#übung-wenn-der-dienst-schweigt">Übung: wenn der Dienst schweigt</a></li>
   <li><a href="#häufige-fehler" id="toc-häufige-fehler" class="nav-link" data-scroll-target="#häufige-fehler">Häufige Fehler</a></li>
@@ -257,6 +264,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"feiertage"</span>: liste, <span class="st">"quelle"</span>: url}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Die Rückgabe nennt die Quelle, damit der Agent sie in der Antwort angeben kann. Die Namen kommen vom Dienst auf Englisch. Das Modell übersetzt sie bei Bedarf selbst, die Daten bleiben unverändert.</p>
 </section>
+<section id="der-projektordner" class="level2">
+<h2 class="anchored" data-anchor-id="der-projektordner">Der Projektordner</h2>
+<p>Neu ist nur eine zweite Funktion in <code>tools.py</code> und ihr Eintrag in <code>agent.py</code>. Im Morgenrot-Beispiel steht beides in <code>beispiele/morgenrot_agent</code>.</p>
+<pre class="text"><code>gwa26-agent-&lt;nachname&gt;/
+├── AGENTS.md
+├── kontext/
+├── daten/
+│   └── kampagne.csv
+└── my_agent/
+    ├── __init__.py
+    ├── .env
+    ├── agent.py         tools=[kennzahlen, feiertage], Regel zu feiertage in der Instruction
+    └── tools.py         kennzahlen aus Kapitel 1, neu: feiertage</code></pre>
+</section>
 <section id="übertragen-auf-das-eigene-unternehmen" class="level2">
 <h2 class="anchored" data-anchor-id="übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</h2>
 <p>Der Dienst muss nicht Nager.Date sein. Er muss kostenfrei sein, ohne API-Schlüssel funktionieren und zur Marketingaufgabe des eigenen Agenten passen. Zwei weitere Beispiele:</p>
@@ -293,7 +314,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>3. Instruction ergänzen.</strong></p>
 <pre class="text prompt"><code>Ergänze in my_agent/agent.py die Instruction um die Regel „Für Feiertage rufe das Werkzeug feiertage auf und nenne die Quelle.“ Ändere sonst nichts.</code></pre>
 <p><strong>Prüfpunkt:</strong> Die Funktion ohne Modell testen:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_agent.tools import feiertage; print(feiertage('DE', 2026))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_agent.tools import feiertage; print(feiertage('DE', 2026))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ein Datum aus der Ausgabe mit der Adresse im Browser vergleichen.</p>
 <p>Danach einen Fehler erzwingen, etwa mit dem Ländercode <code>XX</code>. Die Ausgabe muss ein Dictionary mit <code>fehler</code> sein, kein Traceback.</p>
 <p>Zum Schluss <code>uv run adk web</code> starten und fragen: „Welche Feiertage liegen im Mai 2026 in Baden-Württemberg?“ Unter Events muss ein Aufruf von <code>feiertage</code> stehen. Wenn alles stimmt: committen und pushen.</p>
@@ -313,7 +334,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
 <p><strong><code>HTTP Error 404</code>.</strong> Ländercode oder Jahr stimmen nicht, oder die Adresse hat einen Tippfehler. Die Adresse aus der Fehlermeldung im Browser öffnen.</p>
 <p><strong><code>URLError</code> oder Zeitüberschreitung.</strong> Kein Netz oder der Dienst antwortet nicht. Im HdM-WLAN hilft manchmal ein zweiter Versuch. Das Werkzeug muss in diesem Fall eine Meldung zurückgeben, nicht abstürzen.</p>
-<p><strong><code>SSL: CERTIFICATE_VERIFY_FAILED</code> (Mac).</strong> Python findet die Zertifikate nicht. Abhilfe: <code>uv add certifi</code> und im Code <code>urllib.request.urlopen(url, timeout=10, context=ssl.create_default_context(cafile=certifi.where()))</code> mit <code>import ssl, certifi</code>.</p>
+<p><strong><code>SSL: CERTIFICATE_VERIFY_FAILED</code> (Mac).</strong> Python findet die Zertifikate nicht. Abhilfe: <code>uv add certifi</code>, oben in <code>tools.py</code> die Zeile <code>import ssl, certifi</code> ergänzen und den Aufruf ändern in <code>urllib.request.urlopen(anfrage, timeout=10, context=ssl.create_default_context(cafile=certifi.where()))</code>.</p>
 <p><strong>Der Agent ruft das Werkzeug nicht auf.</strong> Es fehlt in <code>tools=[...]</code>, oder der Docstring sagt nicht, wofür die Funktion da ist.</p>
 
 
@@ -745,6 +766,9 @@ document.addEventListener("DOMContentLoaded", function () {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../kapitel/04-gradio-app.html" class="pagination-link" aria-label="Der Agent als App mit Gradio">
+        <span class="nav-page-text"><span class="chapter-title">Der Agent als App mit Gradio</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

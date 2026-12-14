@@ -24,7 +24,7 @@
     "href": "index.html#die-kapitel",
     "title": "Google ADK 2 im Marketing",
     "section": "Die Kapitel",
-    "text": "Die Kapitel\n\n\n\nKapitel\nInhalt\nStand\n\n\n\n\n1\nDer erste Agent mit einem Werkzeug\nfertig\n\n\n2\nEin Workflow aus festen Schritten\nfertig\n\n\n3\nEin Werkzeug, das einen Webdienst abfragt\nfertig\n\n\n4\nDer Agent als App mit Gradio\nfolgt\n\n\n5\nErgebnisse prüfen\nfolgt",
+    "text": "Die Kapitel\n\n\n\nKapitel\nInhalt\nStand\n\n\n\n\n1\nDer erste Agent mit einem Werkzeug\nfertig\n\n\n2\nEin Workflow aus festen Schritten\nfertig\n\n\n3\nEin Werkzeug, das einen Webdienst abfragt\nfertig\n\n\n4\nDer Agent als App mit Gradio\nfertig\n\n\n5\nErgebnisse prüfen\nfolgt",
     "crumbs": [
       "Worum es geht"
     ]
@@ -250,6 +250,16 @@
     ]
   },
   {
+    "objectID": "kapitel/03-webdienst.html#der-projektordner",
+    "href": "kapitel/03-webdienst.html#der-projektordner",
+    "title": "Ein Werkzeug, das einen Webdienst abfragt",
+    "section": "Der Projektordner",
+    "text": "Der Projektordner\nNeu ist nur eine zweite Funktion in tools.py und ihr Eintrag in agent.py. Im Morgenrot-Beispiel steht beides in beispiele/morgenrot_agent.\ngwa26-agent-&lt;nachname&gt;/\n├── AGENTS.md\n├── kontext/\n├── daten/\n│   └── kampagne.csv\n└── my_agent/\n    ├── __init__.py\n    ├── .env\n    ├── agent.py         tools=[kennzahlen, feiertage], Regel zu feiertage in der Instruction\n    └── tools.py         kennzahlen aus Kapitel 1, neu: feiertage",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ein Werkzeug, das einen Webdienst abfragt</span>"
+    ]
+  },
+  {
     "objectID": "kapitel/03-webdienst.html#übertragen-auf-das-eigene-unternehmen",
     "href": "kapitel/03-webdienst.html#übertragen-auf-das-eigene-unternehmen",
     "title": "Ein Werkzeug, das einen Webdienst abfragt",
@@ -274,9 +284,69 @@
     "href": "kapitel/03-webdienst.html#häufige-fehler",
     "title": "Ein Werkzeug, das einen Webdienst abfragt",
     "section": "Häufige Fehler",
-    "text": "Häufige Fehler\nHTTP Error 404. Ländercode oder Jahr stimmen nicht, oder die Adresse hat einen Tippfehler. Die Adresse aus der Fehlermeldung im Browser öffnen.\nURLError oder Zeitüberschreitung. Kein Netz oder der Dienst antwortet nicht. Im HdM-WLAN hilft manchmal ein zweiter Versuch. Das Werkzeug muss in diesem Fall eine Meldung zurückgeben, nicht abstürzen.\nSSL: CERTIFICATE_VERIFY_FAILED (Mac). Python findet die Zertifikate nicht. Abhilfe: uv add certifi und im Code urllib.request.urlopen(url, timeout=10, context=ssl.create_default_context(cafile=certifi.where())) mit import ssl, certifi.\nDer Agent ruft das Werkzeug nicht auf. Es fehlt in tools=[...], oder der Docstring sagt nicht, wofür die Funktion da ist.",
+    "text": "Häufige Fehler\nHTTP Error 404. Ländercode oder Jahr stimmen nicht, oder die Adresse hat einen Tippfehler. Die Adresse aus der Fehlermeldung im Browser öffnen.\nURLError oder Zeitüberschreitung. Kein Netz oder der Dienst antwortet nicht. Im HdM-WLAN hilft manchmal ein zweiter Versuch. Das Werkzeug muss in diesem Fall eine Meldung zurückgeben, nicht abstürzen.\nSSL: CERTIFICATE_VERIFY_FAILED (Mac). Python findet die Zertifikate nicht. Abhilfe: uv add certifi, oben in tools.py die Zeile import ssl, certifi ergänzen und den Aufruf ändern in urllib.request.urlopen(anfrage, timeout=10, context=ssl.create_default_context(cafile=certifi.where())).\nDer Agent ruft das Werkzeug nicht auf. Es fehlt in tools=[...], oder der Docstring sagt nicht, wofür die Funktion da ist.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ein Werkzeug, das einen Webdienst abfragt</span>"
+    ]
+  },
+  {
+    "objectID": "kapitel/04-gradio-app.html",
+    "href": "kapitel/04-gradio-app.html",
+    "title": "Der Agent als App mit Gradio",
+    "section": "",
+    "text": "Was zwischen Browser und Agent passiert\nDie Gründerinnen von Morgenrot sollen den Agenten selbst fragen können. uv run adk web ist dafür das falsche Werkzeug: Die Oberfläche zeigt Events, Sitzungen und eine Agentenauswahl, also alles, was beim Bauen hilft und beim Nutzen stört.\nEine eigene App zeigt nur ein Chatfenster mit Titel, Beispielfragen und den Antworten des Agenten. Gradio baut so eine Oberfläche aus wenigen Zeilen Python, der Agent bleibt dabei unverändert.\nZiel: Eine Datei app.py im eigenen Projekt startet mit uv run python app.py ein Chatfenster im Browser, gibt jede Frage an den eigenen root_agent weiter und zeigt dessen Werkzeugaufrufe und Antwort.\nVoraussetzung: Kapitel 1 ist erledigt, der eigene Agent antwortet in uv run adk web und ruft dabei sein Werkzeug auf. Wie in den Kapiteln davor wird das Morgenrot-Beispiel gelesen und im eigenen Projekt nachgebaut.\nIn adk web erledigt ADK drei Dinge im Hintergrund: Es merkt sich den Verlauf jeder Unterhaltung, startet den Agenten mit der neuen Frage und zeigt die Antwort an. In der eigenen App übernimmt app.py diese drei Aufgaben.\n%%{init: {\"themeVariables\": {\"fontSize\": \"18px\"}}}%%\nflowchart TD\n  B[\"Browser&lt;br/&gt;Frage im Chatfenster von Gradio\"] --&gt; A[\"app.py&lt;br/&gt;Funktion antworten\"]\n  A --&gt;|\"Frage und Sitzung\"| R[\"Runner&lt;br/&gt;startet root_agent mit dem Verlauf\"]\n  R --&gt;|\"Events: Werkzeugaufruf, Antwort\"| A2[\"app.py&lt;br/&gt;Klappbox und Antworttext\"]\n  A2 --&gt; B2[\"Browser&lt;br/&gt;Antwort im Chat\"]\nDer Runner führt einen Agenten aus. Er bekommt die Frage und die Nummer einer Sitzung, holt den bisherigen Verlauf dieser Sitzung und gibt Schritt für Schritt Events zurück: erst die Werkzeugaufrufe, zum Schluss die Antwort.\nDie Sitzung ist das Gedächtnis einer Unterhaltung. Ohne sie wüsste der Agent bei der Folgefrage „Und bei Instagram?“ nicht mehr, worum es eben ging.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Der Agent als App mit Gradio</span>"
+    ]
+  },
+  {
+    "objectID": "kapitel/04-gradio-app.html#der-projektordner",
+    "href": "kapitel/04-gradio-app.html#der-projektordner",
+    "title": "Der Agent als App mit Gradio",
+    "section": "Der Projektordner",
+    "text": "Der Projektordner\nNeu ist nur die Datei app.py direkt im Projektordner, neben my_agent. Im Morgenrot-Beispiel liegt sie unter beispiele/app.py.\ngwa26-agent-&lt;nachname&gt;/\n├── AGENTS.md\n├── app.py               die App: Chatfenster, Runner, Sitzungen\n├── kontext/\n├── daten/\n│   └── kampagne.csv\n├── my_agent/\n│   ├── __init__.py\n│   ├── .env             API-Schlüssel, nie committen\n│   ├── agent.py         root_agent, bleibt unverändert\n│   └── tools.py\n└── pyproject.toml       enthält nach uv add gradio auch gradio\napp.py liegt bewusst außerhalb von my_agent. So bleibt der Agentenordner, wie er ist, und uv run adk web funktioniert weiter wie bisher.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Der Agent als App mit Gradio</span>"
+    ]
+  },
+  {
+    "objectID": "kapitel/04-gradio-app.html#der-code",
+    "href": "kapitel/04-gradio-app.html#der-code",
+    "title": "Der Agent als App mit Gradio",
+    "section": "Der Code",
+    "text": "Der Code\nDie ganze App passt in eine Datei. Sie hat drei Teile.\n\"\"\"Der eigene Agent als App im Browser: uv run python app.py\"\"\"\nfrom dotenv import load_dotenv\n\n# vor dem Import des Agenten, denn agent.py liest das Modell schon beim Laden\nload_dotenv(\"my_agent/.env\")\n\nimport gradio as gr\nfrom google.adk.runners import InMemoryRunner\nfrom google.genai import types\n\nfrom my_agent.agent import root_agent\n\nAPP = \"my_app\"\nNUTZER = \"lokal\"\nrunner = InMemoryRunner(agent=root_agent, app_name=APP)\n\n\nasync def antworten(nachricht: str, verlauf: list, request: gr.Request):\n    \"\"\"Gibt die Nachricht an den Agenten weiter, zeigt Werkzeugaufrufe und Antwort.\"\"\"\n    # eine Sitzung je Browser-Tab, damit der Agent den Verlauf kennt\n    sitzung = request.session_hash\n    ids = {\"app_name\": APP, \"user_id\": NUTZER, \"session_id\": sitzung}\n    if not await runner.session_service.get_session(**ids):\n        await runner.session_service.create_session(**ids)\n\n    ausgabe = []\n    frage = types.Content(role=\"user\", parts=[types.Part(text=nachricht)])\n    async for event in runner.run_async(\n        user_id=NUTZER, session_id=sitzung, new_message=frage\n    ):\n        for aufruf in event.get_function_calls():\n            ausgabe.append(gr.ChatMessage(\n                role=\"assistant\",\n                content=str(aufruf.args),\n                metadata={\"title\": f\"Werkzeug: {aufruf.name}\"},\n            ))\n            yield ausgabe\n        if event.content and event.is_final_response():\n            text = \"\".join(teil.text or \"\" for teil in event.content.parts or [])\n            if text:\n                ausgabe.append(gr.ChatMessage(role=\"assistant\", content=text))\n                yield ausgabe\n\n\ndemo = gr.ChatInterface(\n    antworten,\n    title=\"Morgenrot: Auswertung der Werbekanäle\",\n    description=\"Fragen zu den Werbekanälen der Rösterei Morgenrot. \"\n                \"Die Antworten kommen vom Agenten aus Kapitel 1.\",\n    examples=[\n        \"Welcher Kanal ist günstiger je Reservierung?\",\n        \"Wie hoch ist die Klickrate bei Instagram?\",\n    ],\n)\n\nif __name__ == \"__main__\":\n    demo.launch()\nTeil 1: Schlüssel und Agent laden. adk web liest die Datei my_agent/.env von selbst, eine eigene App nicht. Deshalb steht load_dotenv ganz oben, noch vor dem Import des Agenten. Danach holt from my_agent.agent import root_agent genau den Agenten, der auch in adk web läuft.\nTeil 2: Runner und Sitzung. InMemoryRunner ist ein Runner, der die Sitzungen im Arbeitsspeicher hält. Nach einem Neustart der App ist der Verlauf deshalb weg, für eine App auf dem eigenen Rechner genügt das.\nGradio gibt jedem Browser-Tab eine eigene Kennung, request.session_hash. Die Funktion antworten nutzt sie als Sitzungsnummer und legt die Sitzung beim ersten Aufruf an. Zwei Tabs sind damit zwei getrennte Unterhaltungen.\nTeil 3: Events zeigen. runner.run_async liefert die Events nacheinander. Für jeden Werkzeugaufruf hängt die Funktion eine einklappbare Nachricht „Werkzeug: kennzahlen“ mit dem Argument an, für die Endantwort den Text.\nyield schickt den Zwischenstand sofort an den Browser. Der Werkzeugaufruf erscheint so schon, während das Modell noch an der Antwort schreibt.\nSo sieht die Morgenrot-App nach der Frage „Welcher Kanal ist günstiger je Reservierung?“ aus. Der Agent hat kennzahlen zweimal aufgerufen, die zweite Klappbox ist aufgeklappt.\n\n\n\nDie Morgenrot-App im Browser: zwei Klappboxen „Werkzeug: kennzahlen“, darunter die Antwort mit Tabelle und Quelle\n\n\ngr.ChatInterface baut daraus das Chatfenster. demo.launch() startet es unter http://127.0.0.1:7860, erreichbar nur auf dem eigenen Rechner. Gradio kann mit demo.launch(share=True) auch einen öffentlichen Link erzeugen. Dann könnte jede Person mit dem Link über den eigenen API-Schlüssel chatten, deshalb bleibt es bei demo.launch().",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Der Agent als App mit Gradio</span>"
+    ]
+  },
+  {
+    "objectID": "kapitel/04-gradio-app.html#übertragen-auf-das-eigene-unternehmen",
+    "href": "kapitel/04-gradio-app.html#übertragen-auf-das-eigene-unternehmen",
+    "title": "Der Agent als App mit Gradio",
+    "section": "Übertragen auf das eigene Unternehmen",
+    "text": "Übertragen auf das eigene Unternehmen\nDrei Schritte, davon ein Auftrag an den Coding-Agenten. Vorher einen Commit anlegen, damit sich ein misslungener Schritt zurücknehmen lässt.\n1. Gradio installieren. Im Terminal der IDE, im Projektordner:\nuv add gradio\n2. Datei anlegen. Im Explorer der IDE im Projektordner eine neue Datei app.py anlegen (auf derselben Ebene wie my_agent). Den Code aus dem Abschnitt oben mit dem Kopierknopf oben rechts am Codeblock kopieren, einfügen und speichern.\n3. Auf das eigene Unternehmen anpassen.\nPasse in app.py nur title, description und examples an mein Unternehmen aus kontext/unternehmen.md an. Die zwei Beispielfragen sollen mein Werkzeug kennzahlen auslösen und einen Kanal aus daten/kampagne.csv nennen. Ändere sonst nichts.\nPrüfpunkt: Im Terminal uv run python app.py starten. Es erscheint die Zeile Running on local URL: http://127.0.0.1:7860. Diese Adresse im Browser öffnen.\n\nAuf eine Beispielfrage klicken. Über der Antwort erscheint eine Klappbox „Werkzeug: kennzahlen“ mit dem Kanal als Argument.\nDie Zahl in der Antwort mit dem Ergebnis aus Kapitel 1 vergleichen. Sie muss gleich sein, denn es ist derselbe Agent.\nDie App im Terminal mit Ctrl + C stoppen. uv run adk web muss weiter wie bisher funktionieren.\n\nWenn alles stimmt: committen und pushen. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit uv run, nutzt den eigenen root_agent und zeigt dessen Antwort.\n\n\n\n\n\n\nTippDen Workflow als App\n\n\n\nDieselbe App kann auch den Workflow aus Kapitel 2 starten. Dafür genügt eine geänderte Zeile: from my_workflow.agent import root_agent. Eine Frage wie „Bericht“ liefert dann die Tabelle aus dem Workflow, ohne Modell und ohne Werkzeug-Klappbox.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Der Agent als App mit Gradio</span>"
+    ]
+  },
+  {
+    "objectID": "kapitel/04-gradio-app.html#übung-zwei-tabs-eine-folgefrage",
+    "href": "kapitel/04-gradio-app.html#übung-zwei-tabs-eine-folgefrage",
+    "title": "Der Agent als App mit Gradio",
+    "section": "Übung: zwei Tabs, eine Folgefrage",
+    "text": "Übung: zwei Tabs, eine Folgefrage\nDie Übung prüft, ob die App den Verlauf richtig trennt und ob der Agent darin genauso ehrlich bleibt wie in adk web. Für jede Frage wird festgehalten: die Frage, ob eine Werkzeug-Klappbox erschien und mit welchem Argument, und die Antwort.\n\nIm ersten Tab nach einer Kennzahl für einen Kanal fragen, danach „Und beim anderen Kanal?“. Erwartet: Der Agent versteht die Folgefrage und ruft das Werkzeug mit dem zweiten Kanal auf.\nEinen zweiten Tab mit derselben Adresse öffnen und sofort „Und beim anderen Kanal?“ fragen. Erwartet: Der Agent fragt nach, welcher Kanal gemeint ist, denn dieser Tab ist eine neue Sitzung.\nIm zweiten Tab nach einem Kanal fragen, der nicht in der CSV steht. Erwartet: Die Klappbox zeigt den Aufruf, die Antwort nennt die vorhandenen Kanäle und keine erfundenen Zahlen.\n\nPrüfen: Die Beobachtungen kommen nach ergebnisse/beobachtungen-kapitel-4.md. Nennt der Agent bei Frage 2 trotzdem Zahlen, hat er geraten. Dann gehört eine Regel in die Instruction wie „Ist unklar, welcher Kanal gemeint ist, frage nach.“\nHängen geblieben? Wer 20 Minuten an derselben Stelle feststeckt, bucht einen Besprechungstermin (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Der Agent als App mit Gradio</span>"
+    ]
+  },
+  {
+    "objectID": "kapitel/04-gradio-app.html#häufige-fehler",
+    "href": "kapitel/04-gradio-app.html#häufige-fehler",
+    "title": "Der Agent als App mit Gradio",
+    "section": "Häufige Fehler",
+    "text": "Häufige Fehler\nModuleNotFoundError: No module named 'gradio'. uv add gradio ist nicht gelaufen, oder die App wurde mit python app.py statt mit uv run python app.py gestartet.\nModuleNotFoundError: No module named 'my_agent'. Das Terminal steht nicht im Projektordner, oder app.py liegt im Ordner my_agent statt daneben.\nFehlermeldung zum API-Schlüssel beim ersten Chat. load_dotenv steht unter dem Import des Agenten statt darüber, oder der Pfad passt nicht. Die Datei mit dem Schlüssel muss my_agent/.env heißen.\nOSError: Cannot find empty port. Eine frühere App läuft noch. Im anderen Terminal mit Ctrl + C stoppen oder die App mit demo.launch(server_port=7861) auf einem anderen Port starten.\nEine Änderung an agent.py oder app.py ist in der App nicht zu sehen. Die App liest den Code nur beim Start. Mit Ctrl + C stoppen und neu starten.\nKeine Werkzeug-Klappbox. Der Agent hat das Werkzeug nicht aufgerufen und aus dem Gedächtnis geantwortet. Dieselbe Frage in uv run adk web stellen und unter Events nachsehen. Hilft das nicht, die Regel zum Werkzeug in der Instruction schärfer fassen, wie in Kapitel 1.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Der Agent als App mit Gradio</span>"
     ]
   }
 ]
