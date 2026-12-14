@@ -2,37 +2,52 @@
 
 Die Gründerinnen von Morgenrot sollen den Agenten selbst fragen können. `uv run adk web` ist dafür das falsche Werkzeug: Die Oberfläche zeigt Events, Sitzungen und eine Agentenauswahl, also alles, was beim Bauen hilft und beim Nutzen stört.
 
-Eine eigene App zeigt nur ein Chatfenster mit Titel, Beispielfragen und den Antworten des Agenten. Gradio baut so eine Oberfläche aus wenigen Zeilen Python, der Agent bleibt dabei unverändert.
+Eine eigene App zeigt nur ein Chatfenster mit Titel, Beispielfrage und den Antworten des Agenten. Gradio ist eine Python-Bibliothek (ein Paket mit fertigem Code), die solche Oberflächen aus wenigen Zeilen Python baut. Der Agent bleibt dabei unverändert.
 
-**Ziel:** Eine Datei `app.py` im eigenen Projekt startet mit `uv run python app.py` ein Chatfenster im Browser, gibt jede Frage an den eigenen `root_agent` weiter und zeigt dessen Werkzeugaufrufe und Antwort.
+**Ziel:** Eine Datei `app.py` im eigenen Projekt startet mit `uv run gradio app.py` ein Chatfenster im Browser, gibt jede Frage an den eigenen `root_agent` weiter und zeigt dessen Werkzeugaufrufe und Antwort.
 
-**Voraussetzung:** Kapitel 1 ist erledigt, der eigene Agent antwortet in `uv run adk web` und ruft dabei sein Werkzeug auf. Wie in den Kapiteln davor wird das Morgenrot-Beispiel gelesen und im eigenen Projekt nachgebaut.
+**Voraussetzung:** Kapitel 1 ist erledigt, der eigene Agent antwortet in `uv run adk web` und ruft dabei sein Werkzeug auf. Python-Kenntnisse sind nicht nötig, jede Zeile wird erklärt.
 
-## Was zwischen Browser und Agent passiert
+## Fünf Schritte bis zur App
 
-In `adk web` erledigt ADK drei Dinge im Hintergrund: Es merkt sich den Verlauf jeder Unterhaltung, startet den Agenten mit der neuen Frage und zeigt die Antwort an. In der eigenen App übernimmt `app.py` diese drei Aufgaben.
+Bisher hat der Coding-Agent den Code geschrieben. In diesem Kapitel entsteht der Code der ersten drei Schritte von Hand. Jeder Schritt ist eine kleine Datei, die sofort im Browser läuft.
 
-```{mermaid}
-%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
-flowchart TD
-  B["Browser<br/>Frage im Chatfenster von Gradio"] --> A["app.py<br/>Funktion antworten"]
-  A -->|"Frage und Sitzung"| R["Runner<br/>startet root_agent mit dem Verlauf"]
-  R -->|"Events: Werkzeugaufruf, Antwort"| A2["app.py<br/>Klappbox und Antworttext"]
-  A2 --> B2["Browser<br/>Antwort im Chat"]
+| Schritt | Datei | Was im Browser erscheint |
+|---|---|---|
+| 1 | `gradio_lernen/hallo.py` | ein Feld für den Namen, ein Knopf, eine Begrüßung |
+| 2 | `gradio_lernen/kennzahlen.py` | ein Rechner für die Kosten je Klick und je Reservierung |
+| 3 | `gradio_lernen/chat.py` | ein Chatfenster, das jede Frage wiederholt |
+| 4 | `app.py` | ein Chatfenster, in dem der eigene Agent antwortet |
+| 5 | `app.py` | Frage, Werkzeugaufruf und Antwort erscheinen nacheinander |
+
+Die drei Lerndateien tippen Sie Zeile für Zeile ab. Beim Tippen fällt jede Zeile einmal auf, auch die Einrückung am Zeilenanfang. `app.py` ist länger und wird kopiert.
+
+Gradio kennt auch `gr.ChatInterface`, das ein fertiges Chatfenster in einer Zeile baut. Dieses Kapitel nutzt stattdessen `gr.Blocks`, weil dort jedes Element der Seite als eigene Zeile im Code steht. Grundlage ist die Anleitung [Blocks and Event Listeners](https://www.gradio.app/guides/blocks-and-event-listeners) von Gradio.
+
+## Gradio installieren und Ordner anlegen
+
+Gradio wird wie Google ADK mit uv installiert. Im Terminal der IDE, im Projektordner:
+
+```bash
+uv add gradio
 ```
 
-Der **Runner** führt einen Agenten aus. Er bekommt die Frage und die Nummer einer **Sitzung**, holt den bisherigen Verlauf dieser Sitzung und gibt Schritt für Schritt Events zurück: erst die Werkzeugaufrufe, zum Schluss die Antwort.
+Die Lerndateien kommen in einen eigenen Ordner `gradio_lernen`:
 
-Die Sitzung ist das Gedächtnis einer Unterhaltung. Ohne sie wüsste der Agent bei der Folgefrage „Und bei Instagram?“ nicht mehr, worum es eben ging.
+```bash
+mkdir gradio_lernen
+```
 
-## Der Projektordner
-
-Neu ist nur die Datei `app.py` direkt im Projektordner, neben `my_agent`. Im Morgenrot-Beispiel liegt sie unter `beispiele/app.py`.
+Nach diesem Kapitel sieht der Projektordner so aus. Neu sind der Ordner `gradio_lernen` und die Datei `app.py`, beide direkt im Projektordner neben `my_agent`.
 
 ```text
 gwa26-agent-<nachname>/
 ├── AGENTS.md
-├── app.py               die App: Chatfenster, Runner, Sitzungen
+├── app.py               Schritte 4 und 5: der eigene Agent im Chatfenster
+├── gradio_lernen/
+│   ├── hallo.py         Schritt 1: Begrüßung
+│   ├── kennzahlen.py    Schritt 2: Rechner
+│   └── chat.py          Schritt 3: Chatfenster ohne Agent
 ├── kontext/
 ├── daten/
 │   └── kampagne.csv
@@ -44,17 +59,328 @@ gwa26-agent-<nachname>/
 └── pyproject.toml       enthält nach uv add gradio auch gradio
 ```
 
-`app.py` liegt bewusst außerhalb von `my_agent`. So bleibt der Agentenordner, wie er ist, und `uv run adk web` funktioniert weiter wie bisher.
+`app.py` liegt bewusst außerhalb von `my_agent`. So bleibt der Agentenordner, wie er ist, und `uv run adk web` funktioniert weiter wie bisher. Im Morgenrot-Beispiel liegen die Dateien unter `beispiele/gradio_lernen/` und `beispiele/app.py`.
 
-## Der Code
+**Prüfen:** In `pyproject.toml` steht unter `dependencies` eine Zeile mit `gradio`. Im Explorer der IDE steht `gradio_lernen` auf derselben Ebene wie `my_agent`.
 
-Die ganze App passt in eine Datei. Sie hat drei Teile.
+## Schritt 1: Eine Funktion wird zur Seite im Browser
+
+Eine Gradio-App mit Blocks hat drei Bausteine: eine Funktion, die rechnet, Komponenten, die auf der Seite erscheinen, und einen Event-Listener, der beide verbindet. Das erste Beispiel zeigt alle drei an einer sehr kleinen App: Name eingeben, Knopf drücken, Begrüßung lesen.
+
+Im Explorer der IDE im Ordner `gradio_lernen` eine neue Datei `hallo.py` anlegen (Rechtsklick auf den Ordner, „Neue Datei“) und diesen Code abtippen:
 
 ```python
-"""Der eigene Agent als App im Browser: uv run python app.py"""
+import gradio as gr
+
+
+def begruessen(name):
+    return f"Hallo, {name}!"
+
+
+with gr.Blocks() as demo:
+    eingabe = gr.Textbox(label="Name")
+    knopf = gr.Button("Begrüßen")
+    ausgabe = gr.Textbox(label="Begrüßung")
+
+    knopf.click(
+        fn=begruessen,
+        inputs=eingabe,
+        outputs=ausgabe,
+    )
+
+demo.launch()
+```
+
+Die Erläuterung geht die Datei von oben nach unten durch.
+
+### Gradio laden
+
+```python
+import gradio as gr
+```
+
+- `import` lädt eine Bibliothek, hier Gradio, damit die Datei sie nutzen kann.
+- `as gr` gibt ihr einen Kurznamen. Alles, was von Gradio kommt, beginnt deshalb mit `gr.`, etwa `gr.Textbox`.
+
+### Die Funktion
+
+```python
+def begruessen(name):
+    return f"Hallo, {name}!"
+```
+
+Eine Funktion ist ein benannter Codeblock. Sie nimmt einen Wert an, verarbeitet ihn und gibt ein Ergebnis zurück. Das Werkzeug `kennzahlen` aus Kapitel 1 ist ebenfalls eine Funktion.
+
+- `def` leitet die Funktion ein, `begruessen` ist ihr Name.
+- `name` in den Klammern ist ein Parameter, also ein Platzhalter. Beim Aufruf steht dort der Wert, den die Funktion bekommt, zum Beispiel `"Lena"`.
+- Der Doppelpunkt am Zeilenende kündigt den Inhalt der Funktion an. Dieser Inhalt ist um vier Leerzeichen eingerückt. Python erkennt an der Einrückung, welche Zeilen zur Funktion gehören.
+- `return` gibt das Ergebnis zurück und beendet die Funktion.
+- `f"Hallo, {name}!"` ist ein f-String wie in der Instruction aus Kapitel 1: An der Stelle in geschweiften Klammern setzt Python den Wert von `name` ein. Für `"Lena"` ergibt sich `"Hallo, Lena!"`.
+
+Für sich allein tut die Funktion nichts. Sie läuft erst, wenn jemand sie aufruft. Das übernimmt Gradio.
+
+### Die Seite
+
+```python
+with gr.Blocks() as demo:
+    eingabe = gr.Textbox(label="Name")
+    knopf = gr.Button("Begrüßen")
+    ausgabe = gr.Textbox(label="Begrüßung")
+```
+
+- `gr.Blocks()` legt eine leere App an. `as demo` gibt ihr den Namen `demo`. Der Befehl `gradio`, mit dem die App gleich startet, sucht nach genau diesem Namen.
+- `with ... :` öffnet einen Block. Alles, was darunter um vier Leerzeichen eingerückt ist, gehört zur App.
+- `gr.Textbox` und `gr.Button` sind Komponenten, also Elemente der Seite: ein Textfeld und ein Knopf. `label` ist die Beschriftung über dem Textfeld. Beim Knopf steht die Aufschrift direkt in den Klammern.
+- Die Reihenfolge im Code ist die Reihenfolge auf der Seite. Oben steht das Feld „Name“, darunter der Knopf, darunter das Feld „Begrüßung“.
+- Links vom Gleichheitszeichen stehen Variablennamen: `eingabe`, `knopf`, `ausgabe`. Eine Variable ist ein Name für einen Wert, hier für ein Element der Seite. Die Namen sind frei gewählt und erscheinen nicht auf der Seite. Mit ihnen lassen sich die Elemente später ansprechen.
+
+### Der Event-Listener
+
+```python
+    knopf.click(
+        fn=begruessen,
+        inputs=eingabe,
+        outputs=ausgabe,
+    )
+```
+
+Ein Event ist ein Ereignis auf der Seite, etwa ein Klick oder die Eingabetaste. Ein Event-Listener (Ereignis-Zuhörer) wartet auf ein solches Ereignis und ruft dann eine Funktion auf.
+
+- `knopf.click(...)` legt fest, was beim Klick auf `knopf` passiert.
+- `fn=begruessen` nennt die Funktion. Sie steht ohne Klammern, denn hier wird sie nur genannt. Aufrufen wird sie Gradio beim Klick.
+- `inputs=eingabe` nennt die Komponente, aus der Gradio den Wert holt.
+- `outputs=ausgabe` nennt die Komponente, in die Gradio das Ergebnis schreibt.
+- Der Aufruf ist auf mehrere Zeilen verteilt, eine Angabe je Zeile. Innerhalb von Klammern erlaubt Python Zeilenumbrüche, auch das Komma nach der letzten Angabe ist erlaubt.
+- `knopf.click(` ist eingerückt, weil der Event-Listener zur App gehört.
+
+Beim Klick läuft damit Folgendes ab:
+
+1. Gradio liest den Text aus `eingabe`, etwa „Lena“.
+2. Gradio ruft `begruessen` mit diesem Text auf.
+3. Gradio schreibt den Rückgabewert „Hallo, Lena!“ in `ausgabe`.
+
+### Die App starten
+
+```python
+demo.launch()
+```
+
+Die letzte Zeile ist nicht eingerückt und steht damit außerhalb des Blocks. `demo.launch()` startet die App als kleinen Webserver auf dem eigenen Rechner.
+
+Gestartet wird die Datei im Terminal der IDE, im Projektordner:
+
+```bash
+uv run gradio gradio_lernen/hallo.py
+```
+
+`uv run` führt den Befehl in der Umgebung des Projekts aus, in der Gradio installiert ist. Der Befehl `gradio` startet die App im Reload-Modus: Nach jedem Speichern der Datei lädt Gradio die App neu.
+
+Im Terminal erscheint die Zeile `* Running on local URL:  http://127.0.0.1:7860`. Diese Adresse im Browser öffnen.
+
+`127.0.0.1` steht für den eigenen Rechner. `7860` ist der Port, eine Nummer, über die der Browser genau diese App erreicht. Der Port ist sozusagen die „Zimmernummer“ der App auf dem Rechner.
+
+Gestoppt wird die App im Terminal mit Ctrl + C. Vor dem Start der nächsten Datei wird die laufende App so beendet.
+
+**Prüfen:**
+
+1. In das Feld „Name“ einen Namen eintippen und auf „Begrüßen“ klicken. Im Feld „Begrüßung“ erscheint „Hallo, Lena!“ mit dem eingegebenen Namen.
+2. In `hallo.py` das Wort „Hallo“ durch „Guten Tag“ ersetzen und speichern. Im Terminal erscheint `Changes detected in:` mit dem Dateinamen, und der Browser lädt die Seite neu.
+3. Den Namen erneut eintippen und klicken. Die Begrüßung lautet jetzt „Guten Tag, Lena!“.
+
+## Schritt 2: Mehrere Eingaben, mehrere Ausgaben
+
+Der zweite Schritt rechnet mit den Zahlen aus `daten/kampagne.csv`. Die App nimmt Kosten, Klicks und Reservierungen eines Kanals an und gibt zwei Kennzahlen zurück: die Kosten je Klick (Klickpreis) und die Kosten je Reservierung.
+
+Neue Datei `gradio_lernen/kennzahlen.py`:
+
+```python
+import gradio as gr
+
+
+def rechnen(kosten, klicks, reservierungen):
+    je_klick = round(kosten / klicks, 2)
+    je_reservierung = round(kosten / reservierungen, 2)
+    return je_klick, je_reservierung
+
+
+with gr.Blocks() as demo:
+    gr.Markdown("## Kennzahlen eines Werbekanals")
+    with gr.Row():
+        feld_kosten = gr.Number(label="Kosten in €")
+        feld_klicks = gr.Number(label="Klicks")
+        feld_reservierungen = gr.Number(label="Reservierungen")
+    knopf = gr.Button("Berechnen")
+    with gr.Row():
+        feld_je_klick = gr.Number(label="€ je Klick")
+        feld_je_reservierung = gr.Number(label="€ je Reservierung")
+
+    knopf.click(
+        fn=rechnen,
+        inputs=[feld_kosten, feld_klicks, feld_reservierungen],
+        outputs=[feld_je_klick, feld_je_reservierung],
+    )
+
+demo.launch()
+```
+
+### Eine Funktion mit drei Parametern
+
+```python
+def rechnen(kosten, klicks, reservierungen):
+    je_klick = round(kosten / klicks, 2)
+    je_reservierung = round(kosten / reservierungen, 2)
+    return je_klick, je_reservierung
+```
+
+- Die Funktion hat drei Parameter, getrennt durch Kommas.
+- `/` teilt. `kosten / klicks` sind also die Kosten je Klick.
+- `round(wert, 2)` rundet auf zwei Nachkommastellen.
+- `je_klick = ...` speichert das Ergebnis unter dem Namen `je_klick`.
+- `return je_klick, je_reservierung` gibt zwei Werte zurück, getrennt durch ein Komma.
+
+### Komponenten nebeneinander
+
+```python
+    gr.Markdown("## Kennzahlen eines Werbekanals")
+    with gr.Row():
+        feld_kosten = gr.Number(label="Kosten in €")
+        feld_klicks = gr.Number(label="Klicks")
+        feld_reservierungen = gr.Number(label="Reservierungen")
+```
+
+- `gr.Markdown` zeigt Text auf der Seite, formatiert mit Markdown. `##` macht daraus eine Überschrift. Der Text bekommt keinen Variablennamen, weil ihn später nichts anspricht.
+- `gr.Number` ist ein Feld für Zahlen.
+- `with gr.Row():` stellt die Elemente darin nebeneinander in eine Reihe. Ohne `gr.Row` stehen sie untereinander.
+- Die drei Zahlenfelder sind deshalb um acht Leerzeichen eingerückt: Sie gehören zur Reihe, und die Reihe gehört zur App.
+
+Der Knopf danach steht wieder mit vier Leerzeichen. Er liegt damit außerhalb der Reihe, also unter den drei Feldern. Die zweite `gr.Row` stellt die beiden Ergebnisfelder nebeneinander.
+
+### Mehrere Werte im Event-Listener
+
+```python
+    knopf.click(
+        fn=rechnen,
+        inputs=[feld_kosten, feld_klicks, feld_reservierungen],
+        outputs=[feld_je_klick, feld_je_reservierung],
+    )
+```
+
+- Mehrere Komponenten stehen in einer Liste. Eine Liste steht in eckigen Klammern, die Einträge sind durch Kommas getrennt.
+- Gradio liest die Werte aus `inputs` in dieser Reihenfolge und übergibt sie in derselben Reihenfolge an die Parameter: den ersten an `kosten`, den zweiten an `klicks`, den dritten an `reservierungen`.
+- Gradio ordnet nach Position, nicht nach Namen. Deshalb dürfen die Komponenten `feld_kosten` heißen und der Parameter `kosten`. Die Vorsilbe `feld_` zeigt an, dass ein Element der Seite gemeint ist.
+- Die zwei Rückgabewerte gehen ebenso der Reihe nach an `outputs`: der erste in `feld_je_klick`, der zweite in `feld_je_reservierung`.
+
+Eine vertauschte Reihenfolge führt zu falschen Zahlen ohne Fehlermeldung. Stehen in `inputs` Klicks und Reservierungen vertauscht, rechnet die Funktion 216 ÷ 51 als Kosten je Klick und 216 ÷ 1.200 als Kosten je Reservierung. Der Rechner zeigt dann 4.24 und 0.18, also genau die vertauschten Werte.
+
+**Prüfen:** Die App mit `uv run gradio gradio_lernen/kennzahlen.py` starten und die Zahlen von Instagram eintragen: Kosten 216, Klicks 1200, Reservierungen 51. Nach dem Klick auf „Berechnen“ steht im Feld „€ je Klick“ 0.18 und im Feld „€ je Reservierung“ 4.24. Für Suchanzeigen (384, 640, 80) ergeben sich 0.6 und 4.8.
+
+Gradio zeigt Zahlen wie Python mit Dezimalpunkt, 0.18 bedeutet also 0,18 €.
+
+Der Rechner macht dieselbe Rechnung wie das Werkzeug `kennzahlen` aus Kapitel 1: Klickpreis = Kosten ÷ Klicks, Kosten je Reservierung = Kosten ÷ Reservierungen. Der Unterschied liegt darin, wer die Funktion startet.
+
+Im Rechner startet der Klick auf den Knopf die Funktion `rechnen`, und ein Mensch tippt die Zahlen ein. Im Agenten entscheidet das Modell, ob `kennzahlen` läuft und mit welchem Kanal.
+
+## Schritt 3: Ein Chatfenster
+
+Ein Chatfenster ist in Gradio eine Komponente wie ein Textfeld. Der dritte Schritt baut ein Chatfenster, das noch ohne Agent auskommt: Es wiederholt jede Frage. An diesem Echo lässt sich sehen, wie ein Chatverlauf aufgebaut ist.
+
+Neue Datei `gradio_lernen/chat.py`:
+
+```python
+import gradio as gr
+
+
+def antworten(nachricht, verlauf):
+    verlauf.append({"role": "user", "content": nachricht})
+    antwort = f"Sie haben gefragt: {nachricht}"
+    verlauf.append({"role": "assistant", "content": antwort})
+    return "", verlauf
+
+
+with gr.Blocks() as demo:
+    chatbot = gr.Chatbot(label="Chat")
+    eingabe = gr.Textbox(label="Ihre Frage")
+
+    eingabe.submit(
+        fn=antworten,
+        inputs=[eingabe, chatbot],
+        outputs=[eingabe, chatbot],
+    )
+
+demo.launch()
+```
+
+### Der Verlauf als Liste von Nachrichten
+
+`gr.Chatbot` zeigt eine Liste von Nachrichten als Sprechblasen. Jede Nachricht ist ein Dictionary, also eine Sammlung von Paaren aus Schlüssel und Wert in geschweiften Klammern. Das Werkzeug aus Kapitel 1 gibt ebenfalls ein Dictionary zurück.
+
+Eine Nachricht hat zwei Schlüssel:
+
+- `"role"` nennt, wer spricht: `"user"` für die Person am Browser, `"assistant"` für die App. Nachrichten von `"user"` erscheinen rechts, Nachrichten von `"assistant"` links.
+- `"content"` enthält den Text.
+
+Nach der Frage „Hallo“ enthält der Verlauf zwei Nachrichten: `{"role": "user", "content": "Hallo"}` und `{"role": "assistant", "content": "Sie haben gefragt: Hallo"}`.
+
+### Die Funktion
+
+```python
+def antworten(nachricht, verlauf):
+    verlauf.append({"role": "user", "content": nachricht})
+    antwort = f"Sie haben gefragt: {nachricht}"
+    verlauf.append({"role": "assistant", "content": antwort})
+    return "", verlauf
+```
+
+- `nachricht` ist der Text aus dem Eingabefeld, `verlauf` die Liste, die das Chatfenster gerade zeigt.
+- `verlauf.append(...)` hängt einen Eintrag ans Ende der Liste an. Die erste Zeile hängt die Frage an.
+- `antwort = ...` legt den Text der Antwort mit einem f-String unter dem Namen `antwort` ab. Die nächste Zeile hängt ihn als Nachricht von `"assistant"` an.
+- `return "", verlauf` gibt zwei Werte zurück. Die leere Zeichenkette `""` (ein Text ohne Zeichen) leert das Eingabefeld. Der verlängerte Verlauf geht an das Chatfenster.
+
+### Enter als Auslöser
+
+```python
+    eingabe.submit(
+        fn=antworten,
+        inputs=[eingabe, chatbot],
+        outputs=[eingabe, chatbot],
+    )
+```
+
+- `.submit` ist das Event „Eingabetaste im Textfeld gedrückt“. Ein Knopf ist dafür nicht nötig.
+- `eingabe` und `chatbot` stehen in `inputs` und in `outputs`. Die Funktion liest beide und schreibt beide neu: das Feld leer, den Verlauf um zwei Nachrichten länger.
+
+**Prüfen:** Die App mit `uv run gradio gradio_lernen/chat.py` starten, „Hallo“ eintippen und Enter drücken. Rechts erscheint „Hallo“, links „Sie haben gefragt: Hallo“, und das Eingabefeld ist leer. Nach einer zweiten Frage zeigt das Chatfenster vier Nachrichten.
+
+Die Funktion `antworten` hat damit schon die Form, die der Agent braucht. Sie bekommt Frage und Verlauf und gibt ein leeres Feld und den neuen Verlauf zurück. Im nächsten Schritt ersetzt der Agent das Echo.
+
+## Schritt 4: Den Agenten anschließen
+
+### Was zwischen Browser und Agent passiert
+
+In `adk web` erledigt ADK drei Dinge im Hintergrund: Es merkt sich den Verlauf jeder Unterhaltung, startet den Agenten mit der neuen Frage und zeigt die Antwort an. In der eigenen App übernimmt `app.py` diese drei Aufgaben.
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+flowchart TD
+  B["Browser<br/>Frage im Chatfenster"] --> A["app.py<br/>Funktion antworten"]
+  A -->|"Frage und Sitzung"| R["Runner<br/>startet root_agent mit dem Verlauf"]
+  R -->|"Events: Werkzeugaufruf, Antwort"| A2["app.py<br/>hängt beides an den Verlauf"]
+  A2 --> B2["Browser<br/>Werkzeugaufruf und Antwort im Chat"]
+```
+
+Der **Runner** führt einen Agenten aus, so wie `adk web` es im Hintergrund tut. Er bekommt die Frage und die Kennung einer **Sitzung**, holt den bisherigen Verlauf dieser Sitzung und gibt Schritt für Schritt Events zurück: erst die Werkzeugaufrufe, zum Schluss die Antwort.
+
+Die Sitzung ist das Gedächtnis einer Unterhaltung. Ohne sie wüsste der Agent bei der Folgefrage „Und bei Instagram?“ nicht mehr, worum es eben ging.
+
+Das Wort Event hat hier eine andere Bedeutung als in Schritt 1. Dort war ein Event ein Ereignis auf der Seite, etwa ein Klick. Bei ADK ist ein Event ein Schritt im Lauf des Agenten, etwa ein Werkzeugaufruf.
+
+### Die Datei app.py
+
+Im Projektordner neben `my_agent` eine neue Datei `app.py` anlegen. Den Code mit dem Kopierknopf oben rechts am Codeblock kopieren, einfügen und speichern.
+
+```python
 from dotenv import load_dotenv
 
-# vor dem Import des Agenten, denn agent.py liest das Modell schon beim Laden
 load_dotenv("my_agent/.env")
 
 import gradio as gr
@@ -63,122 +389,301 @@ from google.genai import types
 
 from my_agent.agent import root_agent
 
-APP = "my_app"
+APP = "meine_app"
 NUTZER = "lokal"
 runner = InMemoryRunner(agent=root_agent, app_name=APP)
 
 
-async def antworten(nachricht: str, verlauf: list, request: gr.Request):
-    """Gibt die Nachricht an den Agenten weiter, zeigt Werkzeugaufrufe und Antwort."""
-    # eine Sitzung je Browser-Tab, damit der Agent den Verlauf kennt
+async def antworten(nachricht, verlauf, request: gr.Request):
     sitzung = request.session_hash
-    ids = {"app_name": APP, "user_id": NUTZER, "session_id": sitzung}
-    if not await runner.session_service.get_session(**ids):
-        await runner.session_service.create_session(**ids)
+    vorhanden = await runner.session_service.get_session(
+        app_name=APP, user_id=NUTZER, session_id=sitzung
+    )
+    if not vorhanden:
+        await runner.session_service.create_session(
+            app_name=APP, user_id=NUTZER, session_id=sitzung
+        )
 
-    ausgabe = []
-    frage = types.Content(role="user", parts=[types.Part(text=nachricht)])
+    verlauf.append({"role": "user", "content": nachricht})
+    yield "", verlauf
+
+    frage = types.Content(
+        role="user", parts=[types.Part(text=nachricht)]
+    )
     async for event in runner.run_async(
         user_id=NUTZER, session_id=sitzung, new_message=frage
     ):
         for aufruf in event.get_function_calls():
-            ausgabe.append(gr.ChatMessage(
+            verlauf.append(gr.ChatMessage(
                 role="assistant",
                 content=str(aufruf.args),
                 metadata={"title": f"Werkzeug: {aufruf.name}"},
             ))
-            yield ausgabe
-        if event.content and event.is_final_response():
-            text = "".join(teil.text or "" for teil in event.content.parts or [])
-            if text:
-                ausgabe.append(gr.ChatMessage(role="assistant", content=text))
-                yield ausgabe
+            yield "", verlauf
+        if event.is_final_response() and event.content:
+            antwort = event.content.parts[0].text
+            verlauf.append({"role": "assistant", "content": antwort})
+            yield "", verlauf
 
 
-demo = gr.ChatInterface(
-    antworten,
-    title="Morgenrot: Auswertung der Werbekanäle",
-    description="Fragen zu den Werbekanälen der Rösterei Morgenrot. "
-                "Die Antworten kommen vom Agenten aus Kapitel 1.",
-    examples=[
-        "Welcher Kanal ist günstiger je Reservierung?",
-        "Wie hoch ist die Klickrate bei Instagram?",
-    ],
-)
+with gr.Blocks() as demo:
+    gr.Markdown("# Morgenrot: Auswertung der Werbekanäle")
+    chatbot = gr.Chatbot(label="Chat", height=450)
+    eingabe = gr.Textbox(label="Ihre Frage")
+    gr.Examples(
+        ["Welcher Kanal ist günstiger je Reservierung?"],
+        inputs=eingabe,
+    )
 
-if __name__ == "__main__":
-    demo.launch()
+    eingabe.submit(
+        fn=antworten,
+        inputs=[eingabe, chatbot],
+        outputs=[eingabe, chatbot],
+    )
+
+demo.launch()
 ```
 
-**Teil 1: Schlüssel und Agent laden.** `adk web` liest die Datei `my_agent/.env` von selbst, eine eigene App nicht. Deshalb steht `load_dotenv` ganz oben, noch vor dem Import des Agenten. Danach holt `from my_agent.agent import root_agent` genau den Agenten, der auch in `adk web` läuft.
+Das Morgenrot-Beispiel steht in `beispiele/app.py` und startet mit `uv run python -m beispiele.app`. Dort heißt die App `morgenrot_app`, und zwei Zeilen lauten anders, weil der Agent unter `beispiele/morgenrot_agent` liegt: `load_dotenv()` und `from beispiele.morgenrot_agent.agent import root_agent`.
 
-**Teil 2: Runner und Sitzung.** `InMemoryRunner` ist ein Runner, der die Sitzungen im Arbeitsspeicher hält. Nach einem Neustart der App ist der Verlauf deshalb weg, für eine App auf dem eigenen Rechner genügt das.
+Mit `uv run gradio` startet dieses Beispiel nicht, denn der Befehl `gradio` sucht importierte Ordner nur im Ordner der gestarteten Datei. Aus demselben Grund liegt `app.py` im eigenen Projekt direkt neben `my_agent`.
 
-Gradio gibt jedem Browser-Tab eine eigene Kennung, `request.session_hash`. Die Funktion `antworten` nutzt sie als Sitzungsnummer und legt die Sitzung beim ersten Aufruf an. Zwei Tabs sind damit zwei getrennte Unterhaltungen.
+Die folgenden Abschnitte gehen die Datei von oben nach unten durch.
 
-**Teil 3: Events zeigen.** `runner.run_async` liefert die Events nacheinander. Für jeden Werkzeugaufruf hängt die Funktion eine einklappbare Nachricht „Werkzeug: kennzahlen“ mit dem Argument an, für die Endantwort den Text.
+### Schlüssel und Agent laden
 
-`yield` schickt den Zwischenstand sofort an den Browser. Der Werkzeugaufruf erscheint so schon, während das Modell noch an der Antwort schreibt.
+```python
+from dotenv import load_dotenv
 
-So sieht die Morgenrot-App nach der Frage „Welcher Kanal ist günstiger je Reservierung?“ aus. Der Agent hat `kennzahlen` zweimal aufgerufen, die zweite Klappbox ist aufgeklappt.
+load_dotenv("my_agent/.env")
+```
+
+- `adk web` liest die Datei `my_agent/.env` mit dem API-Schlüssel von selbst, eine eigene App nicht. Das übernimmt `load_dotenv`: Es liest die Datei und stellt die Werte darin dem Programm zur Verfügung.
+- Der Pfad `my_agent/.env` gilt vom Projektordner aus. Deshalb startet die App im Projektordner.
+- Die Zeile steht ganz oben, noch vor dem Import des Agenten. Beim Import wird `agent.py` ausgeführt. Liest der Agent dabei Werte wie den Modellnamen aus der Umgebung, müssen sie schon geladen sein.
+
+```python
+import gradio as gr
+from google.adk.runners import InMemoryRunner
+from google.genai import types
+
+from my_agent.agent import root_agent
+```
+
+- `from ... import ...` holt einen einzelnen Teil aus einer Bibliothek: `InMemoryRunner` aus Google ADK und `types` aus der Gemini-Bibliothek von Google.
+- `from my_agent.agent import root_agent` holt den eigenen Agenten aus `my_agent/agent.py`. Es ist genau der Agent, der auch in `adk web` läuft.
+
+### Runner und Namen
+
+```python
+APP = "meine_app"
+NUTZER = "lokal"
+runner = InMemoryRunner(agent=root_agent, app_name=APP)
+```
+
+- `APP` und `NUTZER` sind feste Namen. Großbuchstaben zeigen an, dass sich der Wert nicht ändert. Der Runner ordnet mit ihnen die Sitzungen zu.
+- Alle Browser-Tabs nutzen denselben Nutzernamen `lokal`. Getrennt werden sie über die Sitzung.
+- `InMemoryRunner` ist ein Runner, der die Sitzungen im Arbeitsspeicher hält. Nach einem Neustart der App ist der Verlauf deshalb weg. Für eine App auf dem eigenen Rechner genügt das.
+- `runner = ...` legt den Runner einmal beim Start der App an und gibt ihm den eigenen `root_agent`.
+
+### Eine Funktion, die warten kann
+
+```python
+async def antworten(nachricht, verlauf, request: gr.Request):
+```
+
+- Die Funktion heißt wie in Schritt 3 `antworten` und bekommt wie dort `nachricht` und `verlauf`.
+- Neu ist `async`. Eine Antwort des Agenten dauert einige Sekunden, denn das Modell läuft auf einem Server von Google. `async def` kennzeichnet eine Funktion, die zwischendurch warten kann, ohne die App anzuhalten. In der Zwischenzeit bedient Gradio etwa einen zweiten Tab.
+- `await` vor einem Aufruf bedeutet: auf das Ergebnis warten, bevor es weitergeht. `await` funktioniert nur in einer `async`-Funktion.
+- Gradio ruft `async`-Funktionen direkt auf. Am Event-Listener ändert sich dadurch nichts.
+- `request: gr.Request` ist ein dritter Parameter, der nicht in `inputs` steht. Die Angabe `: gr.Request` hinter dem Namen ist ein Typhinweis (type hint), sie nennt die Art des Werts. Gradio erkennt daran, dass hier Angaben zum Browser-Tab gemeint sind, und füllt den Parameter selbst.
+
+### Eine Sitzung je Browser-Tab
+
+```python
+    sitzung = request.session_hash
+    vorhanden = await runner.session_service.get_session(
+        app_name=APP, user_id=NUTZER, session_id=sitzung
+    )
+    if not vorhanden:
+        await runner.session_service.create_session(
+            app_name=APP, user_id=NUTZER, session_id=sitzung
+        )
+```
+
+- `request.session_hash` ist eine Kennung, die Gradio jedem geöffneten Browser-Tab gibt. Die Funktion nutzt sie als Kennung der Sitzung. Zwei Tabs sind damit zwei getrennte Unterhaltungen.
+- `runner.session_service` verwaltet die Sitzungen. Eine Sitzung ist über drei Angaben eindeutig: App, Nutzer und Sitzungskennung.
+- `get_session` sucht die Sitzung, das Ergebnis heißt `vorhanden`. Beim ersten Aufruf aus einem Tab gibt es die Sitzung noch nicht, und `vorhanden` ist leer.
+- `if not vorhanden:` prüft genau diesen Fall. Ist keine Sitzung da, legt `create_session` sie an. Ab der zweiten Frage findet `get_session` die Sitzung, und der Agent kennt den Verlauf.
+
+### Frage zeigen und verpacken
+
+```python
+    verlauf.append({"role": "user", "content": nachricht})
+    yield "", verlauf
+
+    frage = types.Content(
+        role="user", parts=[types.Part(text=nachricht)]
+    )
+```
+
+- Die ersten zwei Zeilen hängen die Frage an den Verlauf und schicken diesen Stand an den Browser. Was `yield` dabei tut, erklärt Schritt 5.
+- `types.Content` verpackt die Frage im Nachrichtenformat, das ADK erwartet: eine Rolle (`"user"`) und eine Liste von Teilen. Ein Teil kann Text sein (`types.Part(text=...)`), in anderen Fällen auch ein Bild.
+
+### Events abholen
+
+```python
+    async for event in runner.run_async(
+        user_id=NUTZER, session_id=sitzung, new_message=frage
+    ):
+```
+
+- `runner.run_async(...)` startet den Agenten mit der Frage in der Sitzung dieses Tabs.
+- Der Runner gibt die Events einzeln heraus, sobald sie entstehen. Bei einer Frage mit Werkzeug sind das typischerweise drei: der Werkzeugaufruf, das Ergebnis des Werkzeugs und die Antwort.
+- `async for event in ...:` ist eine Schleife. Sie holt die Events nacheinander ab und führt für jedes die eingerückten Zeilen darunter aus. Zwischen zwei Events wartet sie, ohne die App anzuhalten.
+
+```python
+        for aufruf in event.get_function_calls():
+            verlauf.append(gr.ChatMessage(
+                role="assistant",
+                content=str(aufruf.args),
+                metadata={"title": f"Werkzeug: {aufruf.name}"},
+            ))
+            yield "", verlauf
+```
+
+- `event.get_function_calls()` liefert die Werkzeugaufrufe in diesem Event. Bei den meisten Events ist die Liste leer, dann passiert nichts.
+- Für jeden Aufruf hängt die Funktion eine Nachricht an. `gr.ChatMessage` ist eine Nachricht wie das Dictionary aus Schritt 3, mit einer Zusatzangabe.
+- `metadata={"title": ...}` macht aus der Nachricht eine Klappbox: Gradio zeigt sie mit dem Titel „Werkzeug: kennzahlen“, ein Klick auf den Titel klappt den Inhalt auf und zu.
+- `str(aufruf.args)` ist der Inhalt der Klappbox: die Argumente des Aufrufs als Text, etwa `{'kanal': 'Instagram'}`.
+
+```python
+        if event.is_final_response() and event.content:
+            antwort = event.content.parts[0].text
+            verlauf.append({"role": "assistant", "content": antwort})
+            yield "", verlauf
+```
+
+- `event.is_final_response()` ist wahr für das Event mit der Antwort des Agenten. `and event.content` prüft zusätzlich, ob das Event einen Inhalt hat.
+- `event.content.parts[0].text` holt den Text aus dem ersten Teil der Antwort. `[0]` steht für den ersten Eintrag einer Liste, denn Python zählt ab null.
+- Die Antwort kommt wie in Schritt 3 als Nachricht mit der Rolle `"assistant"` in den Verlauf.
+- Das Event mit dem Ergebnis des Werkzeugs zeigt die App nicht an. Dieses Ergebnis steckt in der Antwort des Agenten.
+
+### Die Oberfläche
+
+```python
+with gr.Blocks() as demo:
+    gr.Markdown("# Morgenrot: Auswertung der Werbekanäle")
+    chatbot = gr.Chatbot(label="Chat", height=450)
+    eingabe = gr.Textbox(label="Ihre Frage")
+    gr.Examples(
+        ["Welcher Kanal ist günstiger je Reservierung?"],
+        inputs=eingabe,
+    )
+
+    eingabe.submit(
+        fn=antworten,
+        inputs=[eingabe, chatbot],
+        outputs=[eingabe, chatbot],
+    )
+```
+
+Die Oberfläche ist die aus Schritt 3 mit drei Ergänzungen:
+
+- `gr.Markdown("# ...")` setzt einen Titel. Ein `#` ergibt eine größere Überschrift als `##`.
+- `height=450` gibt dem Chatfenster eine Höhe von 450 Pixeln.
+- `gr.Examples` zeigt unter dem Eingabefeld Beispielfragen. Sie stehen als Liste in eckigen Klammern, hier mit einer Frage. `inputs=eingabe` legt fest, in welches Feld ein Klick auf ein Beispiel die Frage schreibt. Abgeschickt wird sie wie jede Frage mit Enter.
+
+Der Event-Listener ist derselbe wie in Schritt 3. Er ruft jetzt die neue Funktion `antworten` auf.
+
+## Schritt 5: Zwischenstände mit yield
+
+In Schritt 3 endete die Funktion `antworten` mit `return`. In `app.py` steht an drei Stellen `yield`.
+
+- `return` gibt ein Ergebnis zurück und beendet die Funktion. Gradio zeigt das Ergebnis einmal, am Ende.
+- `yield` gibt einen Zwischenstand zurück, danach läuft die Funktion weiter. Gradio schreibt jeden Zwischenstand sofort in die Ausgaben.
+
+Jedes `yield` liefert wie das `return` in Schritt 3 zwei Werte: ein leeres Eingabefeld und den aktuellen Verlauf. Bei einer Frage mit einem Werkzeugaufruf ergibt sich diese Abfolge:
+
+| Zeitpunkt | Was `yield` liefert | Was im Browser erscheint |
+|---|---|---|
+| sofort nach Enter | Verlauf mit der Frage | die Frage, das Eingabefeld ist leer |
+| nach dem Werkzeugaufruf | Verlauf mit Klappbox | die Klappbox „Werkzeug: kennzahlen“ |
+| nach der Antwort | Verlauf mit Antwort | die Antwort des Agenten |
+
+Mit `return` bliebe die Seite einige Sekunden lang unverändert, auch die eigene Frage wäre nicht zu sehen. Erst am Ende erschiene alles auf einmal. Mit `yield` ist sichtbar, dass der Agent arbeitet und welches Werkzeug er aufruft.
+
+### Die App starten
+
+Im Terminal der IDE, im Projektordner:
+
+```bash
+uv run gradio app.py
+```
+
+Das Terminal zeigt wieder `* Running on local URL:  http://127.0.0.1:7860`. Diese Adresse im Browser öffnen. Läuft noch eine der Lerndateien, wird sie vorher mit Ctrl + C gestoppt.
+
+**Prüfen:**
+
+1. Auf die Beispielfrage klicken und Enter drücken. Die Frage erscheint sofort, danach eine Klappbox „Werkzeug: kennzahlen“, zuletzt die Antwort.
+2. Die Klappbox aufklappen. Sie zeigt das Argument des Aufrufs, etwa den Kanal.
+3. Die Zahl in der Antwort mit dem Ergebnis aus Kapitel 1 vergleichen. Sie muss gleich sein, denn es ist derselbe Agent.
+
+So sieht die Unterhaltung in der Morgenrot-App nach der Frage „Welcher Kanal ist günstiger je Reservierung?“ aus. Der Agent hat `kennzahlen` zweimal aufgerufen, die zweite Klappbox ist aufgeklappt.
 
 ![Die Morgenrot-App im Browser: zwei Klappboxen „Werkzeug: kennzahlen“, darunter die Antwort mit Tabelle und Quelle](bilder/04-app.png)
 
-`gr.ChatInterface` baut daraus das Chatfenster. `demo.launch()` startet es unter `http://127.0.0.1:7860`, erreichbar nur auf dem eigenen Rechner. Gradio kann mit `demo.launch(share=True)` auch einen öffentlichen Link erzeugen. Dann könnte jede Person mit dem Link über den eigenen API-Schlüssel chatten, deshalb bleibt es bei `demo.launch()`.
-
-## Übertragen auf das eigene Unternehmen
-
-Drei Schritte, davon ein Auftrag an den Coding-Agenten. Vorher einen Commit anlegen, damit sich ein misslungener Schritt zurücknehmen lässt.
-
-**1. Gradio installieren.** Im Terminal der IDE, im Projektordner:
-
-```bash
-uv add gradio
-```
-
-**2. Datei anlegen.** Im Explorer der IDE im Projektordner eine neue Datei `app.py` anlegen (auf derselben Ebene wie `my_agent`). Den Code aus dem Abschnitt oben mit dem Kopierknopf oben rechts am Codeblock kopieren, einfügen und speichern.
-
-**3. Auf das eigene Unternehmen anpassen.**
-
-```{.text .prompt}
-Passe in app.py nur title, description und examples an mein Unternehmen aus kontext/unternehmen.md an. Die zwei Beispielfragen sollen mein Werkzeug kennzahlen auslösen und einen Kanal aus daten/kampagne.csv nennen. Ändere sonst nichts.
-```
-
-**Prüfpunkt:** Im Terminal `uv run python app.py` starten. Es erscheint die Zeile `Running on local URL: http://127.0.0.1:7860`. Diese Adresse im Browser öffnen.
-
-1. Auf eine Beispielfrage klicken. Über der Antwort erscheint eine Klappbox „Werkzeug: kennzahlen“ mit dem Kanal als Argument.
-2. Die Zahl in der Antwort mit dem Ergebnis aus Kapitel 1 vergleichen. Sie muss gleich sein, denn es ist derselbe Agent.
-3. Die App im Terminal mit Ctrl + C stoppen. `uv run adk web` muss weiter wie bisher funktionieren.
-
-Wenn alles stimmt: committen und pushen. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit `uv run`, nutzt den eigenen `root_agent` und zeigt dessen Antwort.
-
-::: {.callout-tip}
-## Den Workflow als App
-Dieselbe App kann auch den Workflow aus Kapitel 2 starten. Dafür genügt eine geänderte Zeile: `from my_workflow.agent import root_agent`. Eine Frage wie „Bericht“ liefert dann die Tabelle aus dem Workflow, ohne Modell und ohne Werkzeug-Klappbox.
+::: {.callout-warning}
+## Kein öffentlicher Link
+Beim Start schlägt Gradio im Terminal `share=True` vor. Mit `demo.launch(share=True)` erzeugt Gradio einen öffentlichen Link. Dann könnte jede Person mit dem Link über den eigenen API-Schlüssel chatten. Deshalb bleibt es bei `demo.launch()`, und die App ist nur auf dem eigenen Rechner erreichbar.
 :::
 
 ## Übung: zwei Tabs, eine Folgefrage
 
-Die Übung prüft, ob die App den Verlauf richtig trennt und ob der Agent darin genauso ehrlich bleibt wie in `adk web`. Für jede Frage wird festgehalten: die Frage, ob eine Werkzeug-Klappbox erschien und mit welchem Argument, und die Antwort.
+Die Übung läuft mit der fertigen App. Sie prüft, ob die App den Verlauf richtig trennt und ob der Agent darin genauso ehrlich bleibt wie in `adk web`. Für jede Frage wird festgehalten: die Frage, ob eine Werkzeug-Klappbox erschien und mit welchem Argument, und die Antwort.
 
 1. Im ersten Tab nach einer Kennzahl für einen Kanal fragen, danach „Und beim anderen Kanal?“. Erwartet: Der Agent versteht die Folgefrage und ruft das Werkzeug mit dem zweiten Kanal auf.
-2. Einen zweiten Tab mit derselben Adresse öffnen und sofort „Und beim anderen Kanal?“ fragen. Erwartet: Der Agent fragt nach, welcher Kanal gemeint ist, denn dieser Tab ist eine neue Sitzung.
+2. Einen zweiten Tab mit derselben Adresse öffnen und sofort „Und beim anderen Kanal?“ fragen. Erwartet: Der Agent fragt nach, welcher Kanal gemeint ist, denn dieser Tab hat einen eigenen `session_hash` und damit eine neue Sitzung.
 3. Im zweiten Tab nach einem Kanal fragen, der nicht in der CSV steht. Erwartet: Die Klappbox zeigt den Aufruf, die Antwort nennt die vorhandenen Kanäle und keine erfundenen Zahlen.
+4. Die App im Terminal mit Ctrl + C stoppen. Erwartet: `uv run adk web` funktioniert weiter wie bisher.
 
 **Prüfen:** Die Beobachtungen kommen nach `ergebnisse/beobachtungen-kapitel-4.md`. Nennt der Agent bei Frage 2 trotzdem Zahlen, hat er geraten. Dann gehört eine Regel in die Instruction wie „Ist unklar, welcher Kanal gemeint ist, frage nach.“
+
+## Übertragen auf das eigene Unternehmen
+
+`app.py` nutzt bereits den eigenen Agenten. Anzupassen sind nur die Texte, die noch von Morgenrot stammen:
+
+- der Titel in `gr.Markdown`,
+- die Beispielfrage in `gr.Examples`.
+
+Der Name in `APP` lautet schon `meine_app`. Er erscheint nirgends auf der Seite und bleibt so.
+
+Vor dem Auftrag einen Commit anlegen, damit sich ein misslungener Schritt zurücknehmen lässt.
+
+```{.text .prompt}
+Passe in app.py nur den Titel in gr.Markdown und die Beispielfrage in gr.Examples an mein Unternehmen aus kontext/unternehmen.md an. Die Beispielfrage soll mein Werkzeug kennzahlen auslösen und einen Kanal aus daten/kampagne.csv nennen. Ändere sonst nichts.
+```
+
+**Prüfpunkt:** In der Ansicht der Änderungen der IDE (Source Control) sind in `app.py` genau zwei Zeilen geändert. Danach `uv run gradio app.py` starten, auf die neue Beispielfrage klicken und Enter drücken. Über der Antwort erscheint eine Klappbox „Werkzeug: kennzahlen“ mit dem Kanal als Argument.
+
+Wenn alles stimmt: committen und pushen. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit `uv run`, nutzt den eigenen `root_agent` und zeigt dessen Antwort.
 
 **Hängen geblieben?** Wer 20 Minuten an derselben Stelle feststeckt, bucht einen [Besprechungstermin](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J) (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.
 
 ## Häufige Fehler
 
-**`ModuleNotFoundError: No module named 'gradio'`.** `uv add gradio` ist nicht gelaufen, oder die App wurde mit `python app.py` statt mit `uv run python app.py` gestartet.
+**`ModuleNotFoundError: No module named 'gradio'` oder `Failed to spawn: gradio`.** `uv add gradio` ist im Projektordner nicht gelaufen. Den Befehl nachholen und die App wieder mit `uv run gradio ...` starten.
 
-**`ModuleNotFoundError: No module named 'my_agent'`.** Das Terminal steht nicht im Projektordner, oder `app.py` liegt im Ordner `my_agent` statt daneben.
+**`ModuleNotFoundError: No module named 'my_agent'`.** `app.py` liegt nicht direkt im Projektordner, etwa im Ordner `my_agent` oder in `gradio_lernen`. Der Befehl `gradio` sucht `my_agent` nur im Ordner der gestarteten Datei. Die Datei neben `my_agent` verschieben und im Projektordner mit `uv run gradio app.py` starten.
 
-**Fehlermeldung zum API-Schlüssel beim ersten Chat.** `load_dotenv` steht unter dem Import des Agenten statt darüber, oder der Pfad passt nicht. Die Datei mit dem Schlüssel muss `my_agent/.env` heißen.
+**Fehlermeldung zum API-Schlüssel beim ersten Chat.** `load_dotenv("my_agent/.env")` steht unter dem Import des Agenten statt darüber, oder das Terminal steht nicht im Projektordner. Der Pfad `my_agent/.env` gilt vom Ordner aus, in dem das Terminal steht.
 
-**`OSError: Cannot find empty port`.** Eine frühere App läuft noch. Im anderen Terminal mit Ctrl + C stoppen oder die App mit `demo.launch(server_port=7861)` auf einem anderen Port starten.
+**Der Browser zeigt nach dem Start noch die alte App.** Eine andere App läuft noch, etwa eine Lerndatei in einem zweiten Terminal. Sie belegt den Port 7860, deshalb weicht Gradio auf Port 7861 aus. Die Adresse im Terminal prüfen und die alte App in ihrem Terminal mit Ctrl + C stoppen.
 
-**Eine Änderung an `agent.py` oder `app.py` ist in der App nicht zu sehen.** Die App liest den Code nur beim Start. Mit Ctrl + C stoppen und neu starten.
+**`IndentationError`.** Eine Zeile ist falsch eingerückt. Alles innerhalb einer Funktion und innerhalb von `with gr.Blocks()` steht um vier Leerzeichen eingerückt, innerhalb von `with gr.Row():` um acht. `demo.launch()` steht ganz links.
+
+**`TypeError` mit `NoneType` nach dem Klick auf „Berechnen“.** Ein Zahlenfeld im Rechner war leer. Gradio übergibt dann den Wert `None` (kein Wert), mit dem sich nicht rechnen lässt. Alle drei Felder ausfüllen.
+
+**`ZeroDivisionError` nach dem Klick auf „Berechnen“.** Bei Klicks oder Reservierungen steht 0, und durch null lässt sich nicht teilen.
 
 **Keine Werkzeug-Klappbox.** Der Agent hat das Werkzeug nicht aufgerufen und aus dem Gedächtnis geantwortet. Dieselbe Frage in `uv run adk web` stellen und unter Events nachsehen. Hilft das nicht, die Regel zum Werkzeug in der Instruction schärfer fassen, wie in Kapitel 1.
