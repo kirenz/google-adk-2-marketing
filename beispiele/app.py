@@ -1,7 +1,10 @@
-"""Der Morgenrot-Agent als App im Browser: uv run python -m beispiele.app"""
+"""Der Morgenrot-Agent als App im Browser: uv run python -m beispiele.app
+
+Im eigenen Projekt liegt app.py neben my_agent. Dort heißen die beiden Zeilen
+load_dotenv("my_agent/.env") und from my_agent.agent import root_agent.
+"""
 from dotenv import load_dotenv
 
-# vor dem Import des Agenten, denn agent.py liest das Modell schon beim Laden
 load_dotenv()
 
 import gradio as gr
@@ -15,43 +18,51 @@ NUTZER = "lokal"
 runner = InMemoryRunner(agent=root_agent, app_name=APP)
 
 
-async def antworten(nachricht: str, verlauf: list, request: gr.Request):
-    """Gibt die Nachricht an den Agenten weiter, zeigt Werkzeugaufrufe und Antwort."""
-    # eine Sitzung je Browser-Tab, damit der Agent den Verlauf kennt
+async def antworten(nachricht, verlauf, request: gr.Request):
     sitzung = request.session_hash
-    ids = {"app_name": APP, "user_id": NUTZER, "session_id": sitzung}
-    if not await runner.session_service.get_session(**ids):
-        await runner.session_service.create_session(**ids)
+    vorhanden = await runner.session_service.get_session(
+        app_name=APP, user_id=NUTZER, session_id=sitzung
+    )
+    if not vorhanden:
+        await runner.session_service.create_session(
+            app_name=APP, user_id=NUTZER, session_id=sitzung
+        )
 
-    ausgabe = []
-    frage = types.Content(role="user", parts=[types.Part(text=nachricht)])
+    verlauf.append({"role": "user", "content": nachricht})
+    yield "", verlauf
+
+    frage = types.Content(
+        role="user", parts=[types.Part(text=nachricht)]
+    )
     async for event in runner.run_async(
         user_id=NUTZER, session_id=sitzung, new_message=frage
     ):
         for aufruf in event.get_function_calls():
-            ausgabe.append(gr.ChatMessage(
+            verlauf.append(gr.ChatMessage(
                 role="assistant",
                 content=str(aufruf.args),
                 metadata={"title": f"Werkzeug: {aufruf.name}"},
             ))
-            yield ausgabe
-        if event.content and event.is_final_response():
-            text = "".join(teil.text or "" for teil in event.content.parts or [])
-            if text:
-                ausgabe.append(gr.ChatMessage(role="assistant", content=text))
-                yield ausgabe
+            yield "", verlauf
+        if event.is_final_response() and event.content:
+            antwort = event.content.parts[0].text
+            verlauf.append({"role": "assistant", "content": antwort})
+            yield "", verlauf
 
 
-demo = gr.ChatInterface(
-    antworten,
-    title="Morgenrot: Auswertung der Werbekanäle",
-    description="Fragen zu den Werbekanälen der Rösterei Morgenrot. "
-                "Die Antworten kommen vom Agenten aus Kapitel 1.",
-    examples=[
-        "Welcher Kanal ist günstiger je Reservierung?",
-        "Wie hoch ist die Klickrate bei Instagram?",
-    ],
-)
+with gr.Blocks() as demo:
+    gr.Markdown("# Morgenrot: Auswertung der Werbekanäle")
+    chatbot = gr.Chatbot(label="Chat", height=450)
+    eingabe = gr.Textbox(label="Ihre Frage")
+    gr.Examples(
+        ["Welcher Kanal ist günstiger je Reservierung?"],
+        inputs=eingabe,
+    )
 
-if __name__ == "__main__":
-    demo.launch()
+    eingabe.submit(
+        fn=antworten,
+        inputs=[eingabe, chatbot],
+        outputs=[eingabe, chatbot],
+    )
+
+demo.launch()
