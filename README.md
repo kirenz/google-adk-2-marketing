@@ -11,6 +11,7 @@ uv sync
 cp .env.example .env      # eigenen Gemini-Schlüssel eintragen
 uv run pytest             # prüft die Werkzeuge ohne Schlüssel
 uv run adk web beispiele  # startet die Oberfläche
+uv run python -m beispiele.app  # Kapitel 4: der Agent als Gradio-App
 ```
 
 ## Buch bauen

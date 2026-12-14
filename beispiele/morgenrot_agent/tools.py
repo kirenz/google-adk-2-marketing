@@ -1,5 +1,7 @@
 """Werkzeuge des Morgenrot-Agenten: einfache Python-Funktionen."""
 import csv
+import json
+import urllib.request
 from pathlib import Path
 
 DATEN = Path(__file__).resolve().parents[2] / "daten" / "kampagne.csv"
@@ -33,3 +35,30 @@ def kennzahlen(kanal: str) -> dict:
                 "quelle": "daten/kampagne.csv",
             }
     return {"fehler": f"Kanal {kanal!r} nicht gefunden.", "kanaele": [z["kanal"] for z in zeilen]}
+
+
+def feiertage(land: str, jahr: int) -> dict:
+    """Fragt die gesetzlichen Feiertage eines Landes bei Nager.Date ab.
+
+    Args:
+        land: Ländercode nach ISO 3166-1, z. B. "DE", "AT" oder "CH".
+        jahr: Jahr als Zahl, z. B. 2026.
+
+    Returns:
+        Ein Dictionary mit der Liste "feiertage" (Datum, Name, Gebiet)
+        und der Quelle. Ist der Dienst nicht erreichbar oder der
+        Ländercode unbekannt, enthält es den Schlüssel "fehler".
+    """
+    url = f"https://nagerholidays.com/api/v4/Holidays/{land.upper()}/{jahr}"
+    anfrage = urllib.request.Request(url, headers={"User-Agent": "gwa26-agent"})
+    try:
+        with urllib.request.urlopen(anfrage, timeout=10) as antwort:
+            daten = json.load(antwort)
+    except Exception as fehler:
+        return {"fehler": f"Nager.Date nicht erreichbar oder Eingabe ungültig: {fehler}",
+                "quelle": url}
+    if not daten:
+        return {"fehler": f"Keine Feiertage für {land} {jahr} gefunden.", "quelle": url}
+    liste = [{"datum": f["date"], "name": f["name"],
+              "gebiet": f.get("subdivisionCodes") or "ganzes Land"} for f in daten]
+    return {"feiertage": liste, "quelle": url}
