@@ -275,7 +275,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td>1</td>
 <td><code>gradio_lernen/hallo.py</code></td>
-<td>ein Feld für den Namen, ein Knopf, eine Begrüßung</td>
+<td>ein Feld für den Namen, ein Button, eine Begrüßung</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -330,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="schritt-1-eine-funktion-wird-zur-seite-im-browser" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-1-eine-funktion-wird-zur-seite-im-browser">Schritt 1: Eine Funktion wird zur Seite im Browser</h2>
-<p>Eine Gradio-App mit Blocks hat drei Bausteine: eine Funktion, die rechnet, Komponenten, die auf der Seite erscheinen, und einen Event-Listener, der beide verbindet. Das erste Beispiel zeigt alle drei an einer sehr kleinen App: Name eingeben, Knopf drücken, Begrüßung lesen.</p>
+<p>Eine Gradio-App mit Blocks hat drei Bausteine: eine Funktion, die rechnet, Komponenten, die auf der Seite erscheinen, und einen Event-Listener, der beide verbindet. Das erste Beispiel zeigt alle drei an einer sehr kleinen App: Name eingeben, Button klicken, Begrüßung lesen.</p>
 <p>Im Explorer der IDE im Ordner <code>gradio_lernen</code> eine neue Datei <code>hallo.py</code> anlegen (Rechtsklick auf den Ordner, „Neue Datei“) und diesen Code abtippen:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -341,10 +341,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Name"</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    knopf <span class="op">=</span> gr.Button(<span class="st">"Begrüßen"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    button <span class="op">=</span> gr.Button(<span class="st">"Begrüßen"</span>)</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ausgabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Begrüßung"</span>)</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    knopf.click(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>begruessen,</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>eingabe,</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>ausgabe,</span>
@@ -378,31 +378,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="die-seite">Die Seite</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Name"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    knopf <span class="op">=</span> gr.Button(<span class="st">"Begrüßen"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    button <span class="op">=</span> gr.Button(<span class="st">"Begrüßen"</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    ausgabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Begrüßung"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>gr.Blocks()</code> legt eine leere App an. <code>as demo</code> gibt ihr den Namen <code>demo</code>. Diesen Namen verwenden fast alle Beispiele in der Dokumentation von Gradio.</li>
 <li><code>with ... :</code> öffnet einen Block. Alles, was darunter um vier Leerzeichen eingerückt ist, gehört zur App.</li>
-<li><code>gr.Textbox</code> und <code>gr.Button</code> sind Komponenten, also Elemente der Seite: ein Textfeld und ein Knopf. <code>label</code> ist die Beschriftung über dem Textfeld. Beim Knopf steht die Aufschrift direkt in den Klammern.</li>
-<li>Die Reihenfolge im Code ist die Reihenfolge auf der Seite. Oben steht das Feld „Name“, darunter der Knopf, darunter das Feld „Begrüßung“.</li>
-<li>Links vom Gleichheitszeichen stehen Variablennamen: <code>eingabe</code>, <code>knopf</code>, <code>ausgabe</code>. Eine Variable ist ein Name für einen Wert, hier für ein Element der Seite. Die Namen sind frei gewählt und erscheinen nicht auf der Seite. Mit ihnen lassen sich die Elemente später ansprechen.</li>
+<li><code>gr.Textbox</code> und <code>gr.Button</code> sind Komponenten, also Elemente der Seite: ein Textfeld und ein Button. <code>label</code> ist die Beschriftung über dem Textfeld. Beim Button steht die Aufschrift direkt in den Klammern.</li>
+<li>Die Reihenfolge im Code ist die Reihenfolge auf der Seite. Oben steht das Feld „Name“, darunter der Button, darunter das Feld „Begrüßung“.</li>
+<li>Links vom Gleichheitszeichen stehen Variablennamen: <code>eingabe</code>, <code>button</code>, <code>ausgabe</code>. Eine Variable ist ein Name für einen Wert, hier für ein Element der Seite. Die Namen sind frei gewählt und erscheinen nicht auf der Seite. Mit ihnen lassen sich die Elemente später ansprechen.</li>
 </ul>
 </section>
 <section id="der-event-listener" class="level3">
 <h3 class="anchored" data-anchor-id="der-event-listener">Der Event-Listener</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    knopf.click(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>begruessen,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>eingabe,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>ausgabe,</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ein Event ist ein Ereignis auf der Seite, etwa ein Klick oder die Eingabetaste. Ein Event-Listener (Ereignis-Zuhörer) wartet auf ein solches Ereignis und ruft dann eine Funktion auf.</p>
 <ul>
-<li><code>knopf.click(...)</code> legt fest, was beim Klick auf <code>knopf</code> passiert.</li>
+<li><code>button.click(...)</code> legt fest, was beim Klick auf <code>button</code> passiert.</li>
 <li><code>fn=begruessen</code> nennt die Funktion. Sie steht ohne Klammern, denn hier wird sie nur genannt. Aufrufen wird sie Gradio beim Klick.</li>
 <li><code>inputs=eingabe</code> nennt die Komponente, aus der Gradio den Wert holt.</li>
 <li><code>outputs=ausgabe</code> nennt die Komponente, in die Gradio das Ergebnis schreibt.</li>
 <li>Der Aufruf ist auf mehrere Zeilen verteilt, eine Angabe je Zeile. Innerhalb von Klammern erlaubt Python Zeilenumbrüche, auch das Komma nach der letzten Angabe ist erlaubt.</li>
-<li><code>knopf.click(</code> ist eingerückt, weil der Event-Listener zur App gehört.</li>
+<li><code>button.click(</code> ist eingerückt, weil der Event-Listener zur App gehört.</li>
 </ul>
 <p>Beim Klick läuft damit Folgendes ab:</p>
 <ol type="1">
@@ -448,12 +448,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        feld_kosten <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Kosten in €"</span>)</span>
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        feld_klicks <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Klicks"</span>)</span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        feld_reservierungen <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Reservierungen"</span>)</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    knopf <span class="op">=</span> gr.Button(<span class="st">"Berechnen"</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    button <span class="op">=</span> gr.Button(<span class="st">"Berechnen"</span>)</span>
 <span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
 <span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>        feld_je_klick <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"€ je Klick"</span>)</span>
 <span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        feld_je_reservierung <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"€ je Reservierung"</span>)</span>
 <span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    knopf.click(</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>rechnen,</span>
 <span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[feld_kosten, feld_klicks, feld_reservierungen],</span>
 <span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[feld_je_klick, feld_je_reservierung],</span>
@@ -487,11 +487,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>with gr.Row():</code> stellt die Elemente darin nebeneinander in eine Reihe. Ohne <code>gr.Row</code> stehen sie untereinander.</li>
 <li>Die drei Zahlenfelder sind deshalb um acht Leerzeichen eingerückt: Sie gehören zur Reihe, und die Reihe gehört zur App.</li>
 </ul>
-<p>Der Knopf danach steht wieder mit vier Leerzeichen. Er liegt damit außerhalb der Reihe, also unter den drei Feldern. Die zweite <code>gr.Row</code> stellt die beiden Ergebnisfelder nebeneinander.</p>
+<p>Der Button danach steht wieder mit vier Leerzeichen. Er liegt damit außerhalb der Reihe, also unter den drei Feldern. Die zweite <code>gr.Row</code> stellt die beiden Ergebnisfelder nebeneinander.</p>
 </section>
 <section id="mehrere-werte-im-event-listener" class="level3">
 <h3 class="anchored" data-anchor-id="mehrere-werte-im-event-listener">Mehrere Werte im Event-Listener</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    knopf.click(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>rechnen,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[feld_kosten, feld_klicks, feld_reservierungen],</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[feld_je_klick, feld_je_reservierung],</span>
@@ -506,7 +506,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Prüfen:</strong> Die App mit <code>uv run gradio gradio_lernen/kennzahlen.py</code> starten und die Zahlen von Instagram eintragen: Kosten 216, Klicks 1200, Reservierungen 51. Nach dem Klick auf „Berechnen“ steht im Feld „€ je Klick“ 0.18 und im Feld „€ je Reservierung“ 4.24. Für Suchanzeigen (384, 640, 80) ergeben sich 0.6 und 4.8.</p>
 <p>Gradio zeigt Zahlen wie Python mit Dezimalpunkt, 0.18 bedeutet also 0,18 €.</p>
 <p>Der Rechner macht dieselbe Rechnung wie das Werkzeug <code>kennzahlen</code> aus Kapitel 1: Klickpreis = Kosten ÷ Klicks, Kosten je Reservierung = Kosten ÷ Reservierungen. Der Unterschied liegt darin, wer die Funktion startet.</p>
-<p>Im Rechner startet der Klick auf den Knopf die Funktion <code>rechnen</code>, und ein Mensch tippt die Zahlen ein. Im Agenten entscheidet das Modell, ob <code>kennzahlen</code> läuft und mit welchem Kanal.</p>
+<p>Im Rechner startet der Klick auf den Button die Funktion <code>rechnen</code>, und ein Mensch tippt die Zahlen ein. Im Agenten entscheidet das Modell, ob <code>kennzahlen</code> läuft und mit welchem Kanal.</p>
 </section>
 </section>
 <section id="schritt-3-ein-chatfenster" class="level2">
@@ -567,7 +567,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>.submit</code> ist das Event „Eingabetaste im Textfeld gedrückt“. Ein Knopf ist dafür nicht nötig.</li>
+<li><code>.submit</code> ist das Event „Eingabetaste im Textfeld gedrückt“. Ein Button ist dafür nicht nötig.</li>
 <li><code>eingabe</code> und <code>chatbot</code> stehen in <code>inputs</code> und in <code>outputs</code>. Die Funktion liest beide und schreibt beide neu: das Feld leer, den Verlauf um zwei Nachrichten länger.</li>
 </ul>
 <p><strong>Prüfen:</strong> Die App mit <code>uv run gradio gradio_lernen/chat.py</code> starten, „Hallo“ eintippen und Enter drücken. Rechts erscheint „Hallo“, links „Sie haben gefragt: Hallo“, und das Eingabefeld ist leer. Nach einer zweiten Frage zeigt das Chatfenster vier Nachrichten.</p>
@@ -602,7 +602,7 @@ flowchart TD
 </section>
 <section id="die-datei-app.py" class="level3">
 <h3 class="anchored" data-anchor-id="die-datei-app.py">Die Datei app.py</h3>
-<p>Im Projektordner neben <code>my_agent</code> eine neue Datei <code>app.py</code> anlegen. Den Code mit dem Kopierknopf oben rechts am Codeblock kopieren, einfügen und speichern.</p>
+<p>Im Projektordner neben <code>my_agent</code> eine neue Datei <code>app.py</code> anlegen. Den Code mit dem Kopier-Button oben rechts am Codeblock kopieren, einfügen und speichern.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>load_dotenv(<span class="st">"my_agent/.env"</span>)</span>
