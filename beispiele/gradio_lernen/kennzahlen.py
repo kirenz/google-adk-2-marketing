@@ -13,12 +13,12 @@ with gr.Blocks() as demo:
         feld_kosten = gr.Number(label="Kosten in €")
         feld_klicks = gr.Number(label="Klicks")
         feld_reservierungen = gr.Number(label="Reservierungen")
-    knopf = gr.Button("Berechnen")
+    button = gr.Button("Berechnen")
     with gr.Row():
         feld_je_klick = gr.Number(label="€ je Klick")
         feld_je_reservierung = gr.Number(label="€ je Reservierung")
 
-    knopf.click(
+    button.click(
         fn=rechnen,
         inputs=[feld_kosten, feld_klicks, feld_reservierungen],
         outputs=[feld_je_klick, feld_je_reservierung],

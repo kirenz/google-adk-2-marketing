@@ -14,7 +14,7 @@ Bisher hat der Coding-Agent den Code geschrieben. In diesem Kapitel entsteht der
 
 | Schritt | Datei | Was im Browser erscheint |
 |---|---|---|
-| 1 | `gradio_lernen/hallo.py` | ein Feld für den Namen, ein Knopf, eine Begrüßung |
+| 1 | `gradio_lernen/hallo.py` | ein Feld für den Namen, ein Button, eine Begrüßung |
 | 2 | `gradio_lernen/kennzahlen.py` | ein Rechner für die Kosten je Klick und je Reservierung |
 | 3 | `gradio_lernen/chat.py` | ein Chatfenster, das jede Frage wiederholt |
 | 4 | `app.py` | ein Chatfenster, in dem der eigene Agent antwortet |
@@ -65,7 +65,7 @@ gwa26-agent-<nachname>/
 
 ## Schritt 1: Eine Funktion wird zur Seite im Browser
 
-Eine Gradio-App mit Blocks hat drei Bausteine: eine Funktion, die rechnet, Komponenten, die auf der Seite erscheinen, und einen Event-Listener, der beide verbindet. Das erste Beispiel zeigt alle drei an einer sehr kleinen App: Name eingeben, Knopf drücken, Begrüßung lesen.
+Eine Gradio-App mit Blocks hat drei Bausteine: eine Funktion, die rechnet, Komponenten, die auf der Seite erscheinen, und einen Event-Listener, der beide verbindet. Das erste Beispiel zeigt alle drei an einer sehr kleinen App: Name eingeben, Button klicken, Begrüßung lesen.
 
 Im Explorer der IDE im Ordner `gradio_lernen` eine neue Datei `hallo.py` anlegen (Rechtsklick auf den Ordner, „Neue Datei“) und diesen Code abtippen:
 
@@ -79,10 +79,10 @@ def begruessen(name):
 
 with gr.Blocks() as demo:
     eingabe = gr.Textbox(label="Name")
-    knopf = gr.Button("Begrüßen")
+    button = gr.Button("Begrüßen")
     ausgabe = gr.Textbox(label="Begrüßung")
 
-    knopf.click(
+    button.click(
         fn=begruessen,
         inputs=eingabe,
         outputs=ausgabe,
@@ -124,20 +124,20 @@ Für sich allein tut die Funktion nichts. Sie läuft erst, wenn jemand sie aufru
 ```python
 with gr.Blocks() as demo:
     eingabe = gr.Textbox(label="Name")
-    knopf = gr.Button("Begrüßen")
+    button = gr.Button("Begrüßen")
     ausgabe = gr.Textbox(label="Begrüßung")
 ```
 
 - `gr.Blocks()` legt eine leere App an. `as demo` gibt ihr den Namen `demo`. Diesen Namen verwenden fast alle Beispiele in der Dokumentation von Gradio.
 - `with ... :` öffnet einen Block. Alles, was darunter um vier Leerzeichen eingerückt ist, gehört zur App.
-- `gr.Textbox` und `gr.Button` sind Komponenten, also Elemente der Seite: ein Textfeld und ein Knopf. `label` ist die Beschriftung über dem Textfeld. Beim Knopf steht die Aufschrift direkt in den Klammern.
-- Die Reihenfolge im Code ist die Reihenfolge auf der Seite. Oben steht das Feld „Name“, darunter der Knopf, darunter das Feld „Begrüßung“.
-- Links vom Gleichheitszeichen stehen Variablennamen: `eingabe`, `knopf`, `ausgabe`. Eine Variable ist ein Name für einen Wert, hier für ein Element der Seite. Die Namen sind frei gewählt und erscheinen nicht auf der Seite. Mit ihnen lassen sich die Elemente später ansprechen.
+- `gr.Textbox` und `gr.Button` sind Komponenten, also Elemente der Seite: ein Textfeld und ein Button. `label` ist die Beschriftung über dem Textfeld. Beim Button steht die Aufschrift direkt in den Klammern.
+- Die Reihenfolge im Code ist die Reihenfolge auf der Seite. Oben steht das Feld „Name“, darunter der Button, darunter das Feld „Begrüßung“.
+- Links vom Gleichheitszeichen stehen Variablennamen: `eingabe`, `button`, `ausgabe`. Eine Variable ist ein Name für einen Wert, hier für ein Element der Seite. Die Namen sind frei gewählt und erscheinen nicht auf der Seite. Mit ihnen lassen sich die Elemente später ansprechen.
 
 ### Der Event-Listener
 
 ```python
-    knopf.click(
+    button.click(
         fn=begruessen,
         inputs=eingabe,
         outputs=ausgabe,
@@ -146,12 +146,12 @@ with gr.Blocks() as demo:
 
 Ein Event ist ein Ereignis auf der Seite, etwa ein Klick oder die Eingabetaste. Ein Event-Listener (Ereignis-Zuhörer) wartet auf ein solches Ereignis und ruft dann eine Funktion auf.
 
-- `knopf.click(...)` legt fest, was beim Klick auf `knopf` passiert.
+- `button.click(...)` legt fest, was beim Klick auf `button` passiert.
 - `fn=begruessen` nennt die Funktion. Sie steht ohne Klammern, denn hier wird sie nur genannt. Aufrufen wird sie Gradio beim Klick.
 - `inputs=eingabe` nennt die Komponente, aus der Gradio den Wert holt.
 - `outputs=ausgabe` nennt die Komponente, in die Gradio das Ergebnis schreibt.
 - Der Aufruf ist auf mehrere Zeilen verteilt, eine Angabe je Zeile. Innerhalb von Klammern erlaubt Python Zeilenumbrüche, auch das Komma nach der letzten Angabe ist erlaubt.
-- `knopf.click(` ist eingerückt, weil der Event-Listener zur App gehört.
+- `button.click(` ist eingerückt, weil der Event-Listener zur App gehört.
 
 Beim Klick läuft damit Folgendes ab:
 
@@ -209,12 +209,12 @@ with gr.Blocks() as demo:
         feld_kosten = gr.Number(label="Kosten in €")
         feld_klicks = gr.Number(label="Klicks")
         feld_reservierungen = gr.Number(label="Reservierungen")
-    knopf = gr.Button("Berechnen")
+    button = gr.Button("Berechnen")
     with gr.Row():
         feld_je_klick = gr.Number(label="€ je Klick")
         feld_je_reservierung = gr.Number(label="€ je Reservierung")
 
-    knopf.click(
+    button.click(
         fn=rechnen,
         inputs=[feld_kosten, feld_klicks, feld_reservierungen],
         outputs=[feld_je_klick, feld_je_reservierung],
@@ -253,12 +253,12 @@ def rechnen(kosten, klicks, reservierungen):
 - `with gr.Row():` stellt die Elemente darin nebeneinander in eine Reihe. Ohne `gr.Row` stehen sie untereinander.
 - Die drei Zahlenfelder sind deshalb um acht Leerzeichen eingerückt: Sie gehören zur Reihe, und die Reihe gehört zur App.
 
-Der Knopf danach steht wieder mit vier Leerzeichen. Er liegt damit außerhalb der Reihe, also unter den drei Feldern. Die zweite `gr.Row` stellt die beiden Ergebnisfelder nebeneinander.
+Der Button danach steht wieder mit vier Leerzeichen. Er liegt damit außerhalb der Reihe, also unter den drei Feldern. Die zweite `gr.Row` stellt die beiden Ergebnisfelder nebeneinander.
 
 ### Mehrere Werte im Event-Listener
 
 ```python
-    knopf.click(
+    button.click(
         fn=rechnen,
         inputs=[feld_kosten, feld_klicks, feld_reservierungen],
         outputs=[feld_je_klick, feld_je_reservierung],
@@ -278,7 +278,7 @@ Gradio zeigt Zahlen wie Python mit Dezimalpunkt, 0.18 bedeutet also 0,18 €.
 
 Der Rechner macht dieselbe Rechnung wie das Werkzeug `kennzahlen` aus Kapitel 1: Klickpreis = Kosten ÷ Klicks, Kosten je Reservierung = Kosten ÷ Reservierungen. Der Unterschied liegt darin, wer die Funktion startet.
 
-Im Rechner startet der Klick auf den Knopf die Funktion `rechnen`, und ein Mensch tippt die Zahlen ein. Im Agenten entscheidet das Modell, ob `kennzahlen` läuft und mit welchem Kanal.
+Im Rechner startet der Klick auf den Button die Funktion `rechnen`, und ein Mensch tippt die Zahlen ein. Im Agenten entscheidet das Modell, ob `kennzahlen` läuft und mit welchem Kanal.
 
 ## Schritt 3: Ein Chatfenster
 
@@ -348,7 +348,7 @@ def antworten(nachricht, verlauf):
     )
 ```
 
-- `.submit` ist das Event „Eingabetaste im Textfeld gedrückt“. Ein Knopf ist dafür nicht nötig.
+- `.submit` ist das Event „Eingabetaste im Textfeld gedrückt“. Ein Button ist dafür nicht nötig.
 - `eingabe` und `chatbot` stehen in `inputs` und in `outputs`. Die Funktion liest beide und schreibt beide neu: das Feld leer, den Verlauf um zwei Nachrichten länger.
 
 **Prüfen:** Die App mit `uv run gradio gradio_lernen/chat.py` starten, „Hallo“ eintippen und Enter drücken. Rechts erscheint „Hallo“, links „Sie haben gefragt: Hallo“, und das Eingabefeld ist leer. Nach einer zweiten Frage zeigt das Chatfenster vier Nachrichten.
@@ -378,7 +378,7 @@ Das Wort Event hat hier eine andere Bedeutung als in Schritt 1. Dort war ein Eve
 
 ### Die Datei app.py
 
-Im Projektordner neben `my_agent` eine neue Datei `app.py` anlegen. Den Code mit dem Kopierknopf oben rechts am Codeblock kopieren, einfügen und speichern.
+Im Projektordner neben `my_agent` eine neue Datei `app.py` anlegen. Den Code mit dem Kopier-Button oben rechts am Codeblock kopieren, einfügen und speichern.
 
 ```python
 from dotenv import load_dotenv
