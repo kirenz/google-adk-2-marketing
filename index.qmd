@@ -1,38 +1,59 @@
-# Worum es geht {.unnumbered}
+---
+toc: false
+---
 
-Ein Sprachmodell schreibt gute Texte, rechnet aber unzuverlässig und kennt die Zahlen eines Unternehmens nicht. Ein Agent schließt diese Lücke. Er verbindet das Modell mit Regeln (der Instruction) und mit Werkzeugen, also Python-Funktionen, die Daten lesen und rechnen.
+# Übersicht {.unnumbered}
 
-Das Modell entscheidet, wann ein Werkzeug gebraucht wird. Gerechnet wird in Python.
+[HdM Stuttgart · Generative AI & Web Analytics · WS 2026/27]{.eyebrow}
 
-Dieses Buch baut solche Agenten mit Google ADK 2, dem Agent Development Kit von Google, Schritt für Schritt an einem Marketingfall. Jedes Kapitel hat ein lauffähiges Beispiel und eine Übung, die das Beispiel auf ein eigenes Unternehmen überträgt.
+## Wo lohnt sich Werbung für ein Kaffee-Abo? {#der-fall-rösterei-morgenrot .case-title}
 
-Programmierkenntnisse sind keine Voraussetzung: Den Code schreibt ein Coding-Agent, etwa Antigravity oder Visual Studio Code mit Copilot. Beide funktionieren gleich, die Aufträge im Buch lassen sich in jeden der beiden Chats kopieren.
+[Die Rösterei Morgenrot zahlt auf Instagram 18 Cent pro Klick, bei Suchanzeigen 60 Cent. Wie viel bleibt von diesem Vorteil, wenn eine Reservierung zählt?]{.lead}
 
-Die eigene Aufgabe ist, den Code zu verstehen, Aufträge zu geben und Ergebnisse zu prüfen. Wie IDE, Coding-Agent, uv, Google ADK und GitHub zusammenhängen, zeigt die Seite [Werkzeuge im Überblick](https://kirenz.github.io/genai-web-analytics-ws2627/bausteine.html) auf der Kursseite.
+```{=html}
+<div data-lesson="vergleich"></div>
+<script src="lernbeispiele.js" defer></script>
+```
 
-## Der Fall: Rösterei Morgenrot
+::: {.callout-note collapse="true"}
+## Die Kampagnendaten
 
-Zwei Gründerinnen verkaufen frisch gerösteten Kaffee im Abo, eine Lieferung kostet 27 Euro. Vor dem Start haben sie sechs Wochen lang Suchanzeigen und Instagram getestet. Die Zahlen liegen in `daten/kampagne.csv` und sind erfunden.
+Die fiktive Rösterei Morgenrot hat vor dem Start sechs Wochen lang Werbung getestet. Eine Lieferung kostet 27 €. Die Tabelle enthält Reservierungen. Wie viele davon zu bezahlten Abos wurden, ist offen.
 
-| Kanal | Kosten | Impressionen | Klicks | Reservierungen |
-|---|---:|---:|---:|---:|
-| Suchanzeigen | 384 € | 16.000 | 640 | 80 |
-| Instagram | 216 € | 150.000 | 1.200 | 51 |
+| Kennzahl | Suchanzeigen | Instagram |
+|:---|---:|---:|
+| Kosten | 384 € | 216 € |
+| Impressionen | 16.000 | 150.000 |
+| Klicks | 640 | 1.200 |
+| Reservierungen | 80 | 51 |
 
-Die Gründerin hält Instagram für den besseren Kanal, weil der Klick nur 0,18 Euro kostet. Die Mitgründerin will Zahlen sehen, bevor mehr Geld fließt. Der Agent in diesem Buch hilft bei genau dieser Frage.
+[Beispieldaten herunterladen](daten/kampagne.csv)
+:::
 
-## Die Kapitel
+## Vom Beispiel zum eigenen Agenten {#die-kapitel}
 
-| Kapitel | Inhalt | Stand |
-|---|---|---|
-| 1 | [Der erste Agent mit einem Werkzeug](kapitel/01-erster-agent.qmd) | fertig |
-| 2 | [Ein Workflow aus festen Schritten](kapitel/02-workflow.qmd) | fertig |
-| 3 | [Ein Werkzeug, das einen Webdienst abfragt](kapitel/03-webdienst.qmd) | fertig |
-| 4 | [Der Agent als App mit Gradio](kapitel/04-gradio-app.qmd) | fertig |
-| 5 | Ergebnisse prüfen | folgt |
+Mit dem Agent Development Kit (ADK) von Google entsteht ein Agent für ein eigenes Unternehmen. Das Sprachmodell wählt ein Werkzeug aus. Eine Python-Funktion liest die Kampagnendaten und rechnet. Ob die Antwort stimmt, zeigt der Vergleich mit der Rückgabe.
 
-## Start
+Die Reihenfolge folgt dem [Semesterprojekt](https://kirenz.github.io/genai-web-analytics-ws2627/projekt.html#die-schritte). Die App in Kapitel 4 lässt sich bereits mit dem ersten Werkzeug nutzen.
 
-**Im Kurs Generative AI & Web Analytics** arbeiten Sie im eigenen Projektordner `gwa26-agent-<nachname>`. Wie er startklar wird, steht auf der Seite [Einrichtung](https://kirenz.github.io/genai-web-analytics-ws2627/einrichtung.html#adk) des Kurses, die Schritte mit empfohlenen Daten auf der Seite [Semesterprojekt](https://kirenz.github.io/genai-web-analytics-ws2627/projekt.html). Jedes Kapitel zeigt zuerst das Morgenrot-Beispiel zum Lesen und überträgt es dann mit Aufträgen an den Coding-Agenten auf das eigene Unternehmen. Wer feststeckt, bucht einen [Besprechungstermin](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J) (15 Minuten, online über Google Meet).
+| Kapitel | Ergebnis im eigenen Projekt |
+|:---|:---|
+| [1 · Agent und Werkzeug](kapitel/01-erster-agent.qmd) | Ein Agent beantwortet Fragen zu einer CSV-Datei. |
+| [2 · Workflow](kapitel/02-workflow.qmd) | Ein Bericht entsteht in drei festen Schritten. |
+| [4 · Gradio-App](kapitel/04-gradio-app.qmd) | Ein Chatfenster zeigt Werkzeugaufrufe und Antworten. |
+| [3 · Webdienst](kapitel/03-webdienst.qmd) | Ein zweites Werkzeug holt externe Daten. |
+| [5 · Ergebnisse prüfen](kapitel/05-ergebnisse-pruefen.qmd) | Drei dokumentierte Läufe, Prüfprotokoll und README liegen vor. |
 
-Die Beispiele nutzen google-adk 2.13.0 und Python 3.13. Im eigenen Projekt installiert `uv add google-adk` die aktuelle Version, die Befehle im Buch funktionieren damit genauso.
+## Einstieg {#start}
+
+Das Beispiel Morgenrot dient zum Nachvollziehen. Die Abgabe entsteht im eigenen privaten Repository `gwa26-agent-<nachname>`. Ein Coding-Agent in Antigravity oder VS Code mit Copilot kann beim Schreiben des Codes helfen. Die Prüfung der Ergebnisse gehört zur eigenen Arbeit.
+
+[Einrichtung](https://kirenz.github.io/genai-web-analytics-ws2627/einrichtung.html#adk){.btn .btn-outline-primary} [Werkzeuge im Überblick](https://kirenz.github.io/genai-web-analytics-ws2627/bausteine.html){.btn .btn-outline-primary} [Zum ersten Agenten](kapitel/01-erster-agent.qmd){.btn .btn-primary}
+
+## Prüfung
+
+[Verstehen]{.badge-ga} Die E-Klausur umfasst 70 Punkte. Dieses Buch behandelt unter anderem Kennzahlen, Modell, Kontext, Werkzeuge und das Prüfen von Ergebnissen. Alle Themen stehen auf der [Prüfungsseite](https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html).
+
+[Umsetzen]{.badge-wa} Für den Agenten im Semesterprojekt gibt es 30 Punkte. Die Buchstaben am Kapitelende verweisen auf die Kriterien der Prüfungsseite. Die Selbsttests dienen zum Üben.
+
+Bei technischen Fragen hilft ein [Besprechungstermin](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J) mit der Fehlermeldung. Die Buchbeispiele verwenden Python 3.13 und `google-adk==2.13.0`.

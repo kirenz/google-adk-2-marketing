@@ -1,0 +1,37 @@
+/*-- scss:defaults --*/
+// Dunkelmodus für docs-theme.scss
+
+$body-bg:          #0d0d0d;
+$body-color:       #ececf1;
+$primary:          #ececf1;
+$link-color:       #ececf1;
+$link-hover-color: #ffffff;
+$secondary:        #a0a0ad;
+$border-color:     #2a2a30;
+
+$code-bg:       #18181b;
+$code-color:    #ececf1;
+$code-block-bg: #18181b;
+
+$navbar-bg:  #0d0d0d;
+$navbar-fg:  #ececf1;
+$sidebar-bg: #0d0d0d;
+$sidebar-fg: #a0a0ad;
+$footer-bg:  #0d0d0d;
+$footer-fg:  #8e8ea0;
+
+/*-- scss:rules --*/
+
+:root {
+  --ink:        #ececf1;
+  --ink-soft:   #a0a0ad;
+  --ink-faint:  #7d7d8a;
+  --rule:       #2a2a30;
+  --surface:    #18181b;
+  --surface-hi: #0d0d0d;
+  --link:       #8ab4ff;
+  --badge-ga-bg: #1c2540;
+  --badge-ga-fg: #9db4ff;
+  --badge-wa-bg: #10291f;
+  --badge-wa-fg: #6fd8b0;
+}

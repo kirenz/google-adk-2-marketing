@@ -1,71 +1,112 @@
-/* Fließtext luftiger */
-main.content p,
-main.content li {
-  line-height: 1.75;
-}
-main.content p {
-  margin-bottom: 1.25rem;
-}
-main.content h2 {
-  margin-top: 2.75rem;
-}
-main.content h3 {
-  margin-top: 2rem;
+/* Buchnavigation und Lesebreite im Docs-Theme */
+#übersicht > h1, .quarto-title-meta:empty {display: none}
+main:has(#übersicht) #title-block-header {margin-bottom: .35rem}
+.eyebrow {color: var(--ink-soft); font-size: .85rem}
+h2.case-title {margin-top: 1.65rem; font-size: 1.5rem; text-wrap: balance}
+main.content, main.content section, main.content .callout-body-container {min-width: 0}
+main.content :is(h1,h2,h3) {text-wrap: balance}
+main.content :is(p,li,td,th,code) {overflow-wrap: anywhere}
+main.content :not(pre) > code {white-space: pre-wrap}
+main.content pre {max-width: 100%; overflow-x: auto}
+main.content pre:not(.sourceCode) code {font-size: .85rem}
+main.content .callout pre {white-space: pre-wrap}
+main.content pre.prompt {white-space: pre-wrap}
+pre.prompt::before {padding-right: 5.5rem; min-height: 1.6rem}
+pre.prompt code {line-height: 1.65; display: block}
+pre.prompt .prompt-copy:hover {color: var(--surface-hi)}
+main.content table {max-width: 100%}
+main.content .callout-header[data-bs-toggle] {cursor: pointer}
+main.content .callout-header:focus-visible {outline: 2px solid var(--link); outline-offset: 3px}
+main.content .callout .callout-title {font-weight: 550}
+main.content .callout .callout-header {padding-block: .65rem}
+main.content .callout {margin-block: 1rem}
+main.content div.sourceCode pre.sourceCode {border: none}
+main.content strong {font-weight: 600}
+main.content .lead {display: block}
+main.content a.btn {margin-right: .25rem}
+#verstehen-und-umsetzen {padding-bottom: .7rem}
+#verstehen-und-umsetzen > p > strong:first-child {display: block; margin-bottom: .25rem}
+#quarto-sidebar .sidebar-item {margin-bottom: .35rem}
+#quarto-sidebar .sidebar-link {line-height: 1.45}
+#quarto-sidebar .sidebar-item-text {padding-block: .4rem}
+#quarto-margin-sidebar #TOC a {line-height: 1.4}
+#quarto-margin-sidebar #TOC li {margin-bottom: .42rem}
+@media (max-width: 680px) {
+  main.content table {display: block; overflow-x: auto}
+  main.content table th {min-width: 5.6rem; overflow-wrap: normal; hyphens: auto}
+  main.content table td {min-width: 5.6rem}
+  main.content table td:first-child {min-width: 7rem}
+  main.content pre.prompt code {font-size: .88rem}
+  .navbar-title {font-size: .86rem !important}
+  .navbar-brand {margin-right: .5rem}
 }
 
-/* Prompt-Box: Auftrag an den Coding-Agenten, mit Kopierknopf */
-pre.prompt {
-  background: #eef4ff !important;
-  border: 1px solid #b6ccf5;
-  border-left: 4px solid #1a56db;
-  border-radius: 6px;
-  padding: 0.9rem 1rem 1rem 1rem !important;
-  margin: 1rem 0 1.5rem;
+/* Interaktive Beispiele */
+[data-lesson]:not(:empty) {
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  margin: 1.4rem 0 1rem;
+  display: grid;
+  gap: 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  font-size: .92rem;
+  line-height: 1.55;
+  container-type: inline-size;
 }
-pre.prompt::before {
-  content: "Auftrag an den Coding-Agenten";
-  display: block;
-  font-family: var(--bs-body-font-family, system-ui, sans-serif);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #1a56db;
-  margin-bottom: 0.5rem;
+[data-lesson] * {min-width: 0; overflow-wrap: anywhere}
+.auswahl {display: flex; flex-wrap: wrap; gap: .45rem}
+.auswahl button {
+  background: var(--surface-hi);
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--surface-hi));
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 500;
+  padding: .45rem .85rem;
+  line-height: 1.35;
 }
-pre.prompt,
-pre.prompt code {
-  white-space: pre-wrap !important;
-  word-break: normal;
-  overflow-wrap: anywhere;
-  overflow-x: visible;
+.auswahl button:hover {background: var(--surface)}
+.auswahl button[aria-pressed=true] {background: var(--ink); color: var(--surface-hi); border-color: var(--ink)}
+.auswahl button:focus-visible {outline: 2px solid var(--link); outline-offset: 3px}
+.ergebnis {display: grid; gap: .7rem; font-variant-numeric: tabular-nums}
+.ergebnis:empty {display: none}
+.ergebnis .station {font-size: 1.05rem; font-weight: 550; line-height: 1.5}
+.ergebnis code.station {white-space: pre-wrap; font-size: .85rem; padding: .7rem}
+.ergebnis .befund {margin: .2rem 0 0; padding: .85rem 1rem; background: var(--surface); border-radius: var(--radius)}
+.kanal {display: grid; grid-template-columns: 1fr auto; column-gap: .4rem; align-items: center}
+.kanal b {grid-area: 1/2/3/3; letter-spacing: -.03em; font-weight: 600; font-size: 1.48rem}
+.kanal .rechnung, [data-lesson] small {font-size: .82rem; color: var(--ink-soft)}
+.kanal .balken {grid-column: 1/-1; background: var(--surface); height: .64rem; border-radius: 3px; margin: .35rem 0 .45rem}
+.kanal .balken::before {content: ""; display: block; height: 100%; border-radius: inherit; background: var(--ink); width: var(--anteil)}
+.kanal + .kanal .balken::before {background: var(--badge-wa-fg)}
+@media (prefers-reduced-motion: no-preference) {
+  .kanal .balken::before {transition: width .36s ease}
 }
-pre.prompt code {
-  font-family: var(--bs-body-font-family, system-ui, sans-serif) !important;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #1f2937;
+.selbsttest {display: grid; gap: .55rem}
+.ergebnis + .selbsttest, .ablauf + .selbsttest {border-top: 1px solid var(--rule); padding-top: 1rem}
+.selbsttest .ergebnis {border-left: 3px solid var(--ink-soft); padding-left: .8rem; margin-top: .3rem}
+.selbsttest .geloest {border-color: var(--accent)}
+.ablauf {display: flex; gap: 1.55rem; margin: 0 0 .25rem; padding: 0; list-style: none}
+.ablauf li {flex: 1; background: var(--surface); padding: .7rem .8rem; border-radius: var(--radius); position: relative; font-size: .85rem}
+.ablauf small {display: block; margin-bottom: .2rem}
+.ablauf li + li::before {content: "→"; position: absolute; left: -1.22rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft)}
+.rechner {display: block; position: relative; background: white; border-radius: 7px; overflow: hidden}
+.rechner img {width: 100%; height: auto; display: block}
+.rechner::after {content: ""; position: absolute; inset: 15% 0 54%; border: 2px solid #1268c9; border-radius: 6px; box-shadow: 0 0 0 100vmax #ffffff70}
+.rechner[data-zone="1"]::after {inset-block: 50.5% 35.5%}
+.rechner[data-zone="2"]::after {inset-block: 69% 0}
+@container (max-width: 495px) {
+  .ablauf {flex-direction: column; gap: 1.4rem}
+  .ablauf li + li::before {content: "↓"; top: -.72rem; left: 1rem}
+  .auswahl {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .auswahl button {padding: .5rem .3rem; font-size: .79rem; min-height: 44px}
+  .auswahl button:last-child:nth-child(odd) {grid-column: 1/-1}
+  [data-lesson="workflow"] > .auswahl {grid-template-columns: 1fr}
+  .kanal b {font-size: 1.18rem}
+  .kanal .rechnung {grid-column: 1/-1}
+  .kanal b {grid-row: 1}
 }
-div.sourceCode:has(> pre.prompt) {
-  background: transparent;
-  border: none;
-}
-pre.prompt {
-  position: relative;
-}
-pre.prompt .prompt-copy {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  font: 600 0.75rem var(--bs-body-font-family, system-ui, sans-serif);
-  color: #1a56db;
-  background: #fff;
-  border: 1px solid #b6ccf5;
-  border-radius: 4px;
-  padding: 0.2rem 0.6rem;
-  cursor: pointer;
-}
-pre.prompt .prompt-copy:hover {
-  background: #1a56db;
-  color: #fff;
+@media (pointer: coarse) {
+  .auswahl button {min-height: 44px}
 }
