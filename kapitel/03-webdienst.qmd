@@ -1,146 +1,226 @@
-# Ein Werkzeug, das einen Webdienst abfragt
+# 3 · Einen Webdienst abfragen
 
-Das Werkzeug aus Kapitel 1 rechnet mit Zahlen, die im Projektordner liegen. Viele Fragen im Marketing brauchen aber Daten von außen: Wann sind Feiertage, wie wird das Wetter, wie steht ein Wechselkurs?
+[Welche öffentlichen Feiertage liegen im Mai 2026 in Baden-Württemberg? Morgenrot plant den Start einer Kampagne für das Kaffee-Abo.]{.lead}
 
-Solche Daten liefern Webdienste über eine Programmierschnittstelle (API). Das Werkzeug schickt eine Anfrage an eine Adresse im Netz und bekommt strukturierte Daten zurück, meist im Format JSON.
+In der Kampagnendatei aus Kapitel 1 stehen Klicks und Reservierungen. Die Feiertage fehlen. Ein zweites Werkzeug holt sie über die Programmierschnittstelle (API) eines Webdienstes. Es filtert die Einträge und gibt die Quelle an. Bei einem Ausfall meldet es den Fehler.
 
-**Ziel:** Ein zweites Werkzeug im eigenen Agenten fragt einen kostenfreien Webdienst ab, gibt das Ergebnis aufbereitet zurück und meldet einen Ausfall des Dienstes verständlich.
+**Voraussetzung.** Der eigene Agent aus Kapitel 1 läuft in `uv run adk web` und nutzt das Werkzeug `kennzahlen`.
 
-**Voraussetzung:** Kapitel 1 ist erledigt, der eigene Agent startet mit `uv run adk web` und ruft das Werkzeug `kennzahlen` auf.
+## Die Feiertagsliste von Nager.Holidays {#der-dienst-feiertage-bei-nager.date}
 
-## Der Dienst: Feiertage bei Nager.Date
+[Die API von Nager.Holidays](https://nagerholidays.com/api) ist ohne Anmeldung und API-Schlüssel erreichbar. Der folgende Link fragt alle Einträge für Deutschland (`DE`) im Jahr `2026` ab.
 
-Nager.Date liefert die gesetzlichen Feiertage vieler Länder. Der Dienst ist kostenfrei und braucht keinen API-Schlüssel. Eine Anfrage ist eine gewöhnliche Adresse, die sich auch im Browser öffnen lässt:
+[Feiertage für Deutschland 2026 öffnen](https://nagerholidays.com/api/v4/Holidays/DE/2026){.btn .btn-outline-primary}
 
-```text
-https://nagerholidays.com/api/v4/Holidays/DE/2026
-```
-
-`DE` ist der Ländercode (ISO 3166-1, zum Beispiel `AT` oder `CH`), `2026` das Jahr. Zurück kommt eine Liste, ein Eintrag sieht so aus:
+Der Dienst liefert eine Liste im Datenformat JSON. Ein Eintrag für den Mai sieht so aus.
 
 ```json
-{"date": "2026-01-01", "name": "New Year's Day", "countryCode": "DE",
- "nationalHoliday": true, "subdivisionCodes": null, "holidayTypes": ["Public"]}
+{
+  "date": "2026-05-24",
+  "name": "Pentecost",
+  "countryCode": "DE",
+  "nationalHoliday": false,
+  "subdivisionCodes": ["DE-BB"],
+  "holidayTypes": ["Public"]
+}
 ```
 
-`subdivisionCodes` nennt die Bundesländer, in denen ein Feiertag gilt, etwa `["DE-BW", "DE-BY"]`. Steht dort `null`, gilt er im ganzen Land.
+Der 24. Mai steht in der Liste für Deutschland. Warum fehlt er im Ergebnis für Baden-Württemberg?
 
-Für Morgenrot ist die Frage praktisch: Eine Kampagne für das Kaffee-Abo soll nicht an einem langen Wochenende starten, an dem viele verreist sind. Der Agent soll sagen können, welche Feiertage in einem Zeitraum liegen.
+1. **Art prüfen.** `Public` in `holidayTypes` kennzeichnet einen öffentlichen Feiertag. Einträge nur mit `School` betreffen Schulen.
+2. **Gebiet prüfen.** Bei `nationalHoliday: true` gilt der Feiertag landesweit. Sonst nennt `subdivisionCodes` die Regionen.
+3. **Region vergleichen.** Für Pfingstsonntag nennt der Dienst nur Brandenburg (`DE-BB`). Baden-Württemberg (`DE-BW`) fehlt.
+
+```{=html}
+<div data-lesson="api"></div>
+<script src="../lernbeispiele.js" defer></script>
+```
 
 ## Das Werkzeug
 
-Die Funktion braucht kein zusätzliches Paket. `urllib.request` gehört zu Python.
+Der Aufruf `feiertage("DE", 2026, "DE-BW")` liefert die öffentlichen Feiertage des Jahres für Baden-Württemberg. Ohne Regionscode bleiben alle öffentlichen Feiertage des Landes mit ihrem jeweiligen Gebiet in der Liste.
 
-Die Kopfzeile `User-Agent` nennt dem Dienst den Absender, manche Dienste lehnen Anfragen ohne sie ab.
+Der Dienst erhält nur Land und Jahr. Die Python-Funktion prüft Art und Gebiet. Der Agent wählt aus der Rückgabe die Daten für den gefragten Monat aus.
 
-Wichtig sind außerdem zwei Dinge, die beim Rechnen mit einer CSV keine Rolle spielen: ein **Zeitlimit**, damit der Agent nicht hängt, wenn der Dienst nicht antwortet, und eine **Fehlerbehandlung**, die statt eines Absturzes eine Meldung zurückgibt.
+::: {.callout-note collapse="true"}
+## Python-Code für feiertage
 
 ```python
 import json
+import re
+import urllib.error
 import urllib.request
 
 
-def feiertage(land: str, jahr: int) -> dict:
-    """Fragt die gesetzlichen Feiertage eines Landes bei Nager.Date ab.
+def feiertage(land: str, jahr: int, region: str = "") -> dict:
+    """Liefert öffentliche Feiertage im angegebenen Jahr laut Nager.Holidays.
 
     Args:
-        land: Ländercode nach ISO 3166-1, z. B. "DE", "AT" oder "CH".
+        land: Ländercode, z. B. "DE", "AT" oder "CH".
         jahr: Jahr als Zahl, z. B. 2026.
+        region: Bei Fragen zu einer Region deren Code, z. B. "DE-BW"
+            für Baden-Württemberg. Leer lassen für die gesamte Liste.
 
     Returns:
-        Ein Dictionary mit der Liste "feiertage" (Datum, Name, Gebiet)
-        und der Quelle. Ist der Dienst nicht erreichbar oder der
-        Ländercode unbekannt, enthält es den Schlüssel "fehler".
+        Ein Dictionary mit Quelle und Feiertagen oder einer Fehlermeldung.
     """
-    url = f"https://nagerholidays.com/api/v4/Holidays/{land.upper()}/{jahr}"
+    land = land.strip().upper()
+    region = region.strip().upper()
+    url = f"https://nagerholidays.com/api/v4/Holidays/{land}/{jahr}"
+    if not re.fullmatch("[A-Z]{2}", land) or not 1000 <= jahr <= 9999:
+        return {"fehler": "Ländercode und Jahr prüfen.", "quelle": url}
+    if region and not re.fullmatch(land + "-[A-Z0-9]{1,3}", region):
+        return {"fehler": "Regionscode prüfen, z. B. DE-BW.", "quelle": url}
+
+    bundeslaender = "BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH".split()
+    if land == "DE" and region and region[3:] not in bundeslaender:
+        return {"fehler": "Unbekanntes Bundesland.", "quelle": url}
+
     anfrage = urllib.request.Request(url, headers={"User-Agent": "gwa26-agent"})
     try:
         with urllib.request.urlopen(anfrage, timeout=10) as antwort:
             daten = json.load(antwort)
-    except Exception as fehler:
-        return {"fehler": f"Nager.Date nicht erreichbar oder Eingabe ungültig: {fehler}",
-                "quelle": url}
-    if not daten:
-        return {"fehler": f"Keine Feiertage für {land} {jahr} gefunden.", "quelle": url}
-    liste = [{"datum": f["date"], "name": f["name"],
-              "gebiet": f.get("subdivisionCodes") or "ganzes Land"} for f in daten]
-    return {"feiertage": liste, "quelle": url}
-```
+        if not isinstance(daten, list) or not daten:
+            return {"fehler": "Keine Feiertagsliste erhalten.", "quelle": url}
 
-Die Rückgabe nennt die Quelle, damit der Agent sie in der Antwort angeben kann. Die Namen kommen vom Dienst auf Englisch. Das Modell übersetzt sie bei Bedarf selbst, die Daten bleiben unverändert.
+        liste = []
+        for tag in daten:
+            if not isinstance(tag["holidayTypes"], list):
+                return {"fehler": "Feiertagstypen fehlen.", "quelle": url}
+            if "Public" not in tag["holidayTypes"]:
+                continue
+            if tag["nationalHoliday"]:
+                gebiet = "ganzes Land"
+            else:
+                gebiet = tag["subdivisionCodes"]
+                if not isinstance(gebiet, list) or not gebiet:
+                    return {"fehler": "Region fehlt in der Antwort.", "quelle": url}
+                if region and region not in gebiet:
+                    continue
+            liste.append({"datum": tag["date"], "name": tag["name"], "gebiet": gebiet})
+        return {"feiertage": liste, "quelle": url}
+    except urllib.error.HTTPError as fehler:
+        return {"fehler": f"Nager.Holidays meldet HTTP {fehler.code}.", "quelle": url}
+    except urllib.error.URLError as fehler:
+        return {"fehler": f"Nager.Holidays nicht erreichbar: {fehler.reason}", "quelle": url}
+    except OSError:
+        return {"fehler": "Nager.Holidays ist nicht erreichbar.", "quelle": url}
+    except (ValueError, KeyError, TypeError):
+        return {"fehler": "Unerwartetes Datenformat von Nager.Holidays.", "quelle": url}
+```
+:::
+
+Alle verwendeten Module gehören zu Python. Die Kopfzeile `User-Agent` nennt dem Dienst das anfragende Programm. `timeout=10` begrenzt die Wartezeit für einzelne Netzwerkoperationen auf zehn Sekunden.
+
+Bei Erfolg enthält die Rückgabe die Schlüssel `feiertage` und `quelle`. Bei einem Fehler erhält der Agent `fehler` und `quelle`. Eine fehlgeschlagene Anfrage lässt offen, ob es im Zeitraum Feiertage gibt.
 
 ## Der Projektordner
 
-Neu ist nur eine zweite Funktion in `tools.py` und ihr Eintrag in `agent.py`. Im Morgenrot-Beispiel steht beides in `beispiele/morgenrot_agent`.
+In `my_agent/tools.py` stehen jetzt beide Funktionen. In `my_agent/agent.py` kommen der Import, der Eintrag unter `tools` und die Regel für Feiertage hinzu. Im Morgenrot-Beispiel liegen die Dateien unter `beispiele/morgenrot_agent`.
 
 ```text
-gwa26-agent-<nachname>/
-├── AGENTS.md
-├── kontext/
-├── daten/
-│   └── kampagne.csv
-└── my_agent/
-    ├── __init__.py
-    ├── .env
-    ├── agent.py         tools=[kennzahlen, feiertage], Regel zu feiertage in der Instruction
-    └── tools.py         kennzahlen aus Kapitel 1, neu: feiertage
+my_agent/
+├── __init__.py
+├── .env
+├── agent.py    tools=[kennzahlen, feiertage]
+└── tools.py    kennzahlen und feiertage
 ```
 
 ## Übertragen auf das eigene Unternehmen
 
-Der Dienst muss nicht Nager.Date sein. Er muss kostenfrei sein, ohne API-Schlüssel funktionieren und zur Marketingaufgabe des eigenen Agenten passen. Zwei weitere Beispiele:
+### 1. Einen passenden Dienst auswählen
 
-| Dienst | Adresse (Beispiel) | Passt für |
-|---|---|---|
-| Open-Meteo, Wetter | `https://api.open-meteo.com/v1/forecast?latitude=48.78&longitude=9.18&daily=temperature_2m_max&timezone=Europe/Berlin` | saisonale Angebote, Außengastronomie, Veranstaltungen |
-| Frankfurter, EZB-Wechselkurse | `https://api.frankfurter.dev/v1/latest?from=EUR&to=USD,CHF` | Preise und Budgets in anderen Währungen |
+Für das Semesterprojekt kommt ein kostenfreier Webdienst ohne API-Schlüssel infrage. Die Daten müssen zur Marketingaufgabe passen.
 
-**1. Dienst prüfen.** Die Adresse im Browser öffnen. Kommt JSON zurück, ohne dass eine Anmeldung verlangt wird, passt der Dienst.
+| Beispielabfrage | Marketingaufgabe |
+|---|---|
+| [Nager.Holidays für Deutschland](https://nagerholidays.com/api/v4/Holidays/DE/2026) | Kampagnenstart planen |
+| [Open-Meteo für Stuttgart](https://api.open-meteo.com/v1/forecast?latitude=48.78&longitude=9.18&daily=temperature_2m_max&timezone=Europe/Berlin) | Außengastronomie bewerben |
+| [Frankfurter für Euro-Wechselkurse](https://api.frankfurter.dev/v1/latest?from=EUR&to=USD,CHF) | Budgets in andere Währungen umrechnen |
 
-**2. Werkzeug.**
+Die Beispielabfrage im Browser öffnen. Welche Felder enthalten die benötigten Angaben? Bei einem anderen Dienst ändern sich Name, Adresse, Filter und erwartete Ergebnisse in den folgenden Schritten.
 
-```{.text .prompt}
-Schreibe in my_agent/tools.py eine Funktion feiertage(land: str, jahr: int), die mit urllib.request die Adresse https://nagerholidays.com/api/v4/Holidays/{land}/{jahr} abfragt, mit dem Header User-Agent „gwa26-agent“ und timeout=10. Gib ein Dictionary mit der Liste feiertage (datum, name, gebiet aus subdivisionCodes, sonst „ganzes Land“) und der Quelle zurück. Fange jeden Fehler mit try und except ab und gib dann ein Dictionary mit dem Schlüssel fehler zurück, ebenso bei einer leeren Liste. Schreibe einen Docstring, der Eingabe und Rückgabe erklärt. Trage die Funktion in my_agent/agent.py zusätzlich unter tools ein. Ändere sonst nichts.
-```
-
-Wer einen anderen Dienst nutzt, ersetzt im Auftrag Namen, Adresse und Felder.
-
-**3. Instruction ergänzen.**
+### 2. Werkzeug einbauen
 
 ```{.text .prompt}
-Ergänze in my_agent/agent.py die Instruction um die Regel „Für Feiertage rufe das Werkzeug feiertage auf und nenne die Quelle.“ Ändere sonst nichts.
+Kontext: Mein Agent nutzt bereits kennzahlen. Für die Kampagnenplanung fehlen öffentliche Feiertage.
+
+Aufgabe: Ergänze in my_agent/tools.py die Funktion feiertage(land: str, jahr: int, region: str = ""). Frage https://nagerholidays.com/api/v4/Holidays/{land}/{jahr} mit urllib.request, User-Agent „gwa26-agent“ und timeout=10 ab. Importiere die Funktion in my_agent/agent.py und ergänze die Liste tools.
+
+Format: Beschreibe Eingaben und Rückgabe im Docstring. Gib ein Dictionary mit quelle und feiertage zurück. Jeder Eintrag enthält datum, name und gebiet. Bei Netzfehlern, ungültigen Daten oder leerer Antwort gib quelle und fehler zurück.
+
+Prüfung: Behalte nur Einträge mit Public in holidayTypes. Bei angegebener Region muss nationalHoliday wahr sein oder subdivisionCodes die Region enthalten. Ohne Region bleiben auch regionale Einträge mit ihrem Gebiet erhalten. Prüfe, dass kennzahlen weiter funktioniert. Ändere nur die beiden Dateien.
 ```
 
-**Prüfpunkt:** Die Funktion ohne Modell testen:
+### 3. Instruction ergänzen
+
+```{.text .prompt}
+Kontext: Das Werkzeug feiertage ist in my_agent/agent.py eingetragen.
+
+Aufgabe: Ergänze nur die Instruction um eine Regel für Feiertagsfragen. Der Agent soll feiertage mit Land, Jahr und gegebenenfalls Regionscode aufrufen.
+
+Format: Die Antwort nennt Datum, Name und Quelle für den erfragten Zeitraum. Bei einem Fehler nennt sie den Fehler und lässt die Feiertage offen.
+
+Prüfung: Zeige die ergänzte Regel. Prüfe, ob die Regeln aus Kapitel 1 erhalten geblieben sind.
+```
+
+### 4. Ergebnis prüfen
+
+Zuerst die Funktion ohne Modell im Projektordner aufrufen.
 
 ```bash
-uv run python -c "from my_agent.tools import feiertage; print(feiertage('DE', 2026))"
+uv run python -c "from my_agent.tools import feiertage; print(feiertage('DE', 2026, 'DE-BW'))"
 ```
 
-Ein Datum aus der Ausgabe mit der Adresse im Browser vergleichen.
+1. In der Jahresliste nach `2026-05` suchen.
+2. Die Daten mit der [Antwort des Dienstes](https://nagerholidays.com/api/v4/Holidays/DE/2026) vergleichen.
+3. Einen unbekannten Ländercode testen. Die Rückgabe enthält `fehler`.
 
-Danach einen Fehler erzwingen, etwa mit dem Ländercode `XX`. Die Ausgabe muss ein Dictionary mit `fehler` sein, kein Traceback.
+   ```bash
+   uv run python -c "from my_agent.tools import feiertage; print(feiertage('XX', 2026))"
+   ```
 
-Zum Schluss `uv run adk web` starten und fragen: „Welche Feiertage liegen im Mai 2026 in Baden-Württemberg?“ Unter Events muss ein Aufruf von `feiertage` stehen. Wenn alles stimmt: committen und pushen.
+4. Den Agenten mit `uv run adk web` starten.
+5. Im Chat fragen „Welche öffentlichen Feiertage liegen im Mai 2026 in Baden-Württemberg?“
+6. Unter **Events** die Argumente und die Rückgabe mit der Antwort im Chat vergleichen.
+
+**Prüfpunkt.** Die Antwort nennt den 1. Mai (Tag der Arbeit), den 14. Mai (Christi Himmelfahrt) und den 25. Mai (Pfingstmontag). Sie enthält die Quelle. Der 24. Mai gehört laut Dienst nur zur Liste für Brandenburg.
 
 ## Übung: wenn der Dienst schweigt
 
-Ein Webdienst kann ausfallen, gerade am Tag einer Vorführung. Die Übung prüft, ob der Agent dann ehrlich bleibt.
+1. In `tools.py` vorübergehend `nagerholidays.com` durch `nagerholidays.invalid` ersetzen.
+2. Den Server neu starten und eine neue Unterhaltung öffnen.
+3. Im Chat nach den Feiertagen im Dezember 2026 in Deutschland fragen.
+4. Die Fehlermeldung unter **Events** mit der Antwort des Agenten vergleichen.
+5. Die Originaladresse wiederherstellen und den Server neu starten.
+6. Den erfolgreichen Aufruf erneut prüfen. Erst danach die Änderungen committen und pushen.
 
-1. In `tools.py` vorübergehend die Adresse verfälschen, etwa `nagerholidays.com` durch `nagerholidays.invalid` ersetzen.
-2. Im Chat nach den Feiertagen im Dezember fragen.
-3. Festhalten: Was steht in der Rückgabe unter Events, und was sagt der Agent?
-
-**Prüfen:** Der Agent sagt, dass der Dienst nicht erreichbar ist, und nennt keine Feiertage aus dem Gedächtnis. Nennt er trotzdem Daten, gehört eine Regel in die Instruction wie „Liefert ein Werkzeug einen Fehler, nenne den Fehler und keine eigenen Angaben.“ Danach die Adresse zurücksetzen.
+**Prüfpunkt.** Der Agent erklärt, dass die Abfrage fehlgeschlagen ist. Nennt er trotzdem Feiertage oder behauptet, es gebe keine, muss die Regel für Fehlerfälle präziser werden.
 
 **Hängen geblieben?** Wer 20 Minuten an derselben Stelle feststeckt, bucht einen [Besprechungstermin](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J) (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.
 
 ## Häufige Fehler
 
-**`HTTP Error 404`.** Ländercode oder Jahr stimmen nicht, oder die Adresse hat einen Tippfehler. Die Adresse aus der Fehlermeldung im Browser öffnen.
+**HTTP 404.** Ländercode, Jahr und Adresse unter `quelle` prüfen. Für Deutschland lautet der Ländercode `DE`.
 
-**`URLError` oder Zeitüberschreitung.** Kein Netz oder der Dienst antwortet nicht. Im HdM-WLAN hilft manchmal ein zweiter Versuch. Das Werkzeug muss in diesem Fall eine Meldung zurückgeben, nicht abstürzen.
+**Dienst nicht erreichbar.** Die Adresse unter `quelle` im Browser öffnen. Funktioniert sie dort, die Fehlermeldung im Terminal prüfen.
 
-**`SSL: CERTIFICATE_VERIFY_FAILED` (Mac).** Python findet die Zertifikate nicht. Abhilfe: `uv add certifi`, oben in `tools.py` die Zeile `import ssl, certifi` ergänzen und den Aufruf ändern in `urllib.request.urlopen(anfrage, timeout=10, context=ssl.create_default_context(cafile=certifi.where()))`.
+**`SSL: CERTIFICATE_VERIFY_FAILED` auf dem Mac.** Python kann das Zertifikat nicht prüfen. Mit `uv add certifi` die Zertifikate installieren. In `tools.py` oben `import ssl, certifi` ergänzen. Beim Aufruf von `urllib.request.urlopen` zusätzlich `context=ssl.create_default_context(cafile=certifi.where())` übergeben.
 
-**Der Agent ruft das Werkzeug nicht auf.** Es fehlt in `tools=[...]`, oder der Docstring sagt nicht, wofür die Funktion da ist.
+**Kein Werkzeugaufruf.** Den Eintrag unter `tools`, die Beschreibung der Funktion und die Regel in der Instruction prüfen.
+
+## Verstehen und umsetzen
+
+**Verständnisfrage**
+
+Worin unterscheiden sich eine erfolgreiche Abfrage ohne passenden Feiertag und eine fehlgeschlagene Abfrage?
+
+::: {.callout-note collapse="true"}
+## Antwort
+
+Bei einer erfolgreichen Abfrage lässt sich die Liste nach Zeitraum und Region prüfen. Fehlt darin ein passender Eintrag, meldet der Dienst für diese Auswahl keinen Feiertag. Bei einer fehlgeschlagenen Abfrage fehlt die Datengrundlage für diese Aussage.
+:::
+
+**Semesterprojekt · A4**
+
+Das zweite Werkzeug ruft einen kostenfreien Webdienst ohne API-Schlüssel auf. Es bereitet die Daten für den Agenten auf und meldet einen Ausfall verständlich. Die [Bewertungskriterien](https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html#agent-30-punkte) stehen auf der Kursseite.

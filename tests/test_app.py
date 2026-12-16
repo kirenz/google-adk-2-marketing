@@ -3,20 +3,20 @@ import asyncio
 import importlib
 from types import SimpleNamespace
 from typing import AsyncGenerator
+from unittest.mock import patch
 
-from google.adk import Agent
+from google.adk import Agent, Event
 from google.adk.models.base_llm import BaseLlm
 from google.adk.models.llm_response import LlmResponse
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 import gradio as gr
-import pytest
 
 from beispiele.morgenrot_agent.tools import kennzahlen
 
 # app.py endet mit demo.launch(); beim Import im Test darf kein Server starten.
-gr.Blocks.launch = lambda self, *args, **kwargs: None
-app = importlib.import_module("beispiele.app")
+with patch.object(gr.Blocks, "launch"):
+    app = importlib.import_module("beispiele.app")
 
 
 class Ersatzmodell(BaseLlm):
@@ -61,10 +61,12 @@ def test_app_eine_sitzung_je_tab(monkeypatch):
     alles("zweite Frage", "tab-1")
     alles("andere Frage", "tab-2")
 
-    async def ereignisse(tab):
+    async def fragen(tab):
         s = await runner.session_service.get_session(app_name=app.APP, user_id=app.NUTZER, session_id=tab)
-        return len(s.events)
-    assert asyncio.run(ereignisse("tab-1")) == 2 * asyncio.run(ereignisse("tab-2"))
+        return [e.content.parts[0].text for e in s.events if e.author == "user"]
+
+    assert asyncio.run(fragen("tab-1")) == ["erste Frage", "zweite Frage"]
+    assert asyncio.run(fragen("tab-2")) == ["andere Frage"]
 
 
 def test_app_mit_workflow(monkeypatch):
@@ -72,3 +74,31 @@ def test_app_mit_workflow(monkeypatch):
     monkeypatch.setattr(app, "runner", InMemoryRunner(agent=workflow, app_name=app.APP))
     ausgabe = alles("Bericht", "tab-w")
     assert "Günstigster Kanal je Reservierung: Instagram" in ausgabe[-1]["content"]
+
+
+def test_nur_sichtbare_teile_der_finalen_antwort(monkeypatch):
+    async def events(**kwargs):
+        yield Event(author="agent", partial=True, content=types.Content(parts=[types.Part(text="Entwurf")]))
+        yield Event(author="agent", content=types.Content(parts=[]))
+        yield Event(author="agent", content=types.Content(parts=[
+            types.Part(text="Intern", thought=True),
+            types.Part(text="Instagram "),
+            types.Part(inline_data=types.Blob(mime_type="image/png", data=b"bild")),
+            types.Part(text="4,24 €"),
+        ]))
+        yield Event(author="agent")
+
+    monkeypatch.setattr(app.runner, "run_async", events)
+    ausgabe = alles("Kosten?", "tab-mehrteilig")
+    assert ausgabe[1:] == [{"role": "assistant", "content": "Instagram 4,24 €"}]
+
+
+def test_hinweis_bei_fehlender_textantwort(monkeypatch):
+    async def events(**kwargs):
+        yield Event(author="agent", content=types.Content())
+        yield Event(author="agent", content=types.Content(parts=[types.Part(text=" ")]))
+        yield Event(author="agent", content=types.Content(parts=[types.Part(text="Intern", thought=True)]))
+
+    monkeypatch.setattr(app.runner, "run_async", events)
+    ausgabe = alles("Kosten?", "tab-leer")
+    assert ausgabe[1:] == [{"role": "assistant", "content": "Der Agent hat keine Textantwort geliefert."}]

@@ -5,8 +5,10 @@ project:
     - daten/*.csv
     - beispiele/**/*.py
     - .env.example
-    - pyproject.toml
+    - /pyproject.toml
     - uv.lock
+    - lernbeispiele.js
+    - kapitel/bilder/04-rechner.png
   preview:
     port: 4203
     browser: false
@@ -17,26 +19,43 @@ execute:
 
 book:
   title: "Google ADK 2 im Marketing"
-  subtitle: "Agenten, Werkzeuge und Workflows am Fall Morgenrot"
-  author: "Jan Kirenz"
   repo-url: https://github.com/kirenz/google-adk-2-marketing
-  repo-actions: [source, issue]
-  search: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    background: light
+    pinned: true
+  sidebar:
+    style: floating
   page-footer:
-    left: "© Jan Kirenz, 2026"
-    right: "Python · Google ADK 2 · uv"
+    left: "© Jan Kirenz, 2026 · HdM Stuttgart"
+    right: "[Quellcode](https://github.com/kirenz/google-adk-2-marketing)"
   chapters:
     - index.qmd
     - kapitel/01-erster-agent.qmd
     - kapitel/02-workflow.qmd
-    - kapitel/03-webdienst.qmd
     - kapitel/04-gradio-app.qmd
+    - kapitel/03-webdienst.qmd
+    - kapitel/05-ergebnisse-pruefen.qmd
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: [cosmo, docs-theme.scss]
+      dark: [cosmo, docs-theme.scss, docs-theme-dark.scss]
+    respect-user-color-scheme: true
     toc: true
+    toc-title: "Auf dieser Seite"
+    toc-depth: 2
     code-copy: true
+    code-overflow: wrap
+    author-meta: Jan Kirenz
+    callout-appearance: simple
+    grid:
+      sidebar-width: 250px
+      body-width: 760px
+      margin-width: 220px
     css: styles.css
     include-after-body: prompt-copy.html
     number-sections: false

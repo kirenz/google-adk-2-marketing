@@ -34,6 +34,7 @@ async def antworten(nachricht, verlauf, request: gr.Request):
     frage = types.Content(
         role="user", parts=[types.Part(text=nachricht)]
     )
+    text_gezeigt = False
     async for event in runner.run_async(
         user_id=NUTZER, session_id=sitzung, new_message=frage
     ):
@@ -45,9 +46,21 @@ async def antworten(nachricht, verlauf, request: gr.Request):
             ))
             yield "", verlauf
         if event.is_final_response() and event.content:
-            antwort = event.content.parts[0].text
-            verlauf.append({"role": "assistant", "content": antwort})
-            yield "", verlauf
+            antwort = "".join(
+                teil.text for teil in event.content.parts or []
+                if teil.text and not teil.thought
+            )
+            if antwort.strip():
+                verlauf.append({"role": "assistant", "content": antwort})
+                text_gezeigt = True
+                yield "", verlauf
+
+    if not text_gezeigt:
+        verlauf.append({
+            "role": "assistant",
+            "content": "Der Agent hat keine Textantwort geliefert.",
+        })
+        yield "", verlauf
 
 
 with gr.Blocks() as demo:

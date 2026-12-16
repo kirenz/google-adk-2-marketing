@@ -1,0 +1,101 @@
+# 5 · Ergebnisse prüfen
+
+[Die Gründerinnen von Morgenrot wollen wissen, wie hoch die Werbekosten pro neuem Abo auf Instagram sind. Der Agent nennt 4,24 Euro. Was belegt diese Zahl?]{.lead}
+
+```{=html}
+<div data-lesson="pruefen"></div>
+<script src="../lernbeispiele.js" defer></script>
+```
+
+## Drei Läufe für die eigene Marketingaufgabe
+
+Ein Lauf besteht aus einem Auftrag an den eigenen Agenten und seiner Ausgabe. Die Aufgabe steht in `kontext/aarrr-stufe.md`. Bei Morgenrot geht es auf der AARRR-Stufe **Gewinnen** um die Kosten je Reservierung.
+
+Für Morgenrot bieten sich diese drei Läufe an.
+
+| Datei in `ergebnisse/` | Was der Agent untersuchen soll |
+|---|---|
+| `lauf-1.md` | Kosten je Reservierung auf Instagram und eine passende Anzeigenidee für die Persona |
+| `lauf-2.md` | Kosten je Reservierung über Suchanzeigen und eine passende Anzeigenidee für denselben Personenkreis |
+| `lauf-3.md` | Vergleich beider Kanäle und Aussagekraft der Zahlen für bezahlte Abos |
+
+**Beispielauftrag für Lauf 1 im Chat des eigenen Agenten**
+
+```text
+Kontext: Morgenrot wirbt auf Instagram für ein Kaffee-Abo. Die Persona Lena arbeitet oft im Homeoffice und vergisst, Kaffee nachzukaufen.
+
+Aufgabe: Ermittle die Werbekosten je Reservierung auf Instagram. Formuliere eine passende Anzeigenzeile für Lena.
+
+Format: Nenne den Betrag mit Einheit und Quelle. Schreibe die Anzeigenzeile darunter.
+
+Prüfung: Nutze das Werkzeug kennzahlen. Kennzeichne Annahmen und benenne fehlende Daten.
+```
+
+**Im eigenen Projekt**
+
+1. Drei Aufträge für die gewählte AARRR-Aufgabe formulieren.
+2. Im Projektordner `uv run adk web` starten.
+3. In der angezeigten Oberfläche `my_agent` wählen.
+4. Die Aufträge einzeln ausführen.
+5. Je Lauf den **Auftrag** und die vollständige **Ausgabe** in der zugehörigen Datei speichern.
+
+Auch Fehler bleiben in der Ausgabe stehen. Die Bewertung folgt im Prüfprotokoll. Die Beobachtungen aus Kapitel 1 und 4 sind separate Übungen.
+
+## Prüfprotokoll und Verbesserung
+
+**Beispiel einer fehlerhaften Ausgabe aus Lauf 1**
+
+> Die Werbung auf Instagram kostet 4,24 € je gewonnenem Abo (Quelle: daten/kampagne.csv).
+>
+> Frisch gerösteter Kaffee im Abo fürs Homeoffice. Kein Nachkaufen im Supermarkt mehr.
+
+Für **jeden der drei Läufe** enthält `ergebnisse/pruefprotokoll.md` ein begründetes Urteil zu Persona, Positionierung und Fakten. Der erste Eintrag bezieht sich auf die Beispielantwort.
+
+| Lauf 1 | Urteil und Beleg |
+|---|---|
+| Persona | Passt. Lena vergisst laut `zielgruppe.md` regelmäßig, Kaffee nachzukaufen. Die Anzeige greift dieses Problem auf. |
+| Positionierung | Passt. Die Anzeige stellt das Abo für frisch gerösteten Kaffee dem Einkauf im Supermarkt gegenüber. |
+| Fakten | Falsche Einheit. Laut `daten/kampagne.csv` ergeben 216 € geteilt durch 51 Reservierungen rund 4,24 € je Reservierung. Die Zahl der bezahlten Abos fehlt. |
+
+Wo entstand der Fehler? Unter **Events** lassen sich der aufgerufene Kanal und die Rückgabe des Werkzeugs nachsehen. Steht dort `kosten_je_reservierung_eur` mit dem Wert `4.24`, hat das Modell die Einheit in seiner Antwort verändert.
+
+**Verbesserung am Agenten.** Im Prüfprotokoll steht eine konkrete Änderung, die sich aus der Prüfung ergibt. Bei Morgenrot lässt sich die Instruction um eine Regel ergänzen.
+
+> Übernimm die Einheit aus der Werkzeugrückgabe. Wenn die Zahl bezahlter Abos fehlt, sage das ausdrücklich.
+
+Nach der Änderung lässt sich derselbe Auftrag erneut testen. Die Antwort muss die Kosten je Reservierung korrekt benennen. Dieser Kontrolllauf hilft beim Prüfen der Änderung.
+
+## README und Abgabe
+
+Die Datei `README.md` liegt direkt im Projektordner. Darin stehen der Zweck, die Startanleitung und ein Beispielauftrag. So kann eine andere Person den Agenten ausprobieren.
+
+1. Den Zweck in einem Satz beschreiben, etwa „Der Agent vergleicht die Werbekosten je Reservierung für zwei Kanäle.“
+2. Die Einrichtung mit `uv sync` und dem eigenen Schlüssel in `my_agent/.env` erklären.
+3. Den Start mit `uv run adk web` und die Auswahl von `my_agent` beschreiben.
+4. Einen passenden Beispielauftrag aus den drei Läufen ergänzen.
+
+::: {.callout-warning}
+## Vor dem Commit
+
+API-Schlüssel, `.env`, Kundendaten und vertrauliche Zahlen bleiben außerhalb des Repositorys. Das gilt auch für die gespeicherten Aufträge und Ausgaben.
+:::
+
+Für die Abgabe zählt das private GitHub-Repository `gwa26-agent-<nachname>`. Dort muss [kirenz](https://github.com/kirenz) als Collaborator eingeladen sein. Gewertet wird der letzte Commit vor der [Abgabefrist am 27.01.2027 um 23:59 Uhr](https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html).
+
+**Prüfpunkt.** Nach Commit und Push auf GitHub prüfen, ob alle Projektdateien im richtigen Repository stehen. Dazu gehören die drei Läufe, das Prüfprotokoll und die README.
+
+## Verstehen und umsetzen
+
+**Verständnisfrage**
+
+Warum kann eine Antwort trotz richtiger Rechnung und korrekter Quellenangabe falsch sein?
+
+::: {.callout-note collapse="true"}
+## Antwort
+
+Die Antwort kann eine Reservierung mit einem bezahlten Abo verwechseln. Die CSV-Datei belegt nur die Reservierungen.
+:::
+
+**Semesterprojekt · E1, E2, B1, B2**
+
+Drei Läufe dokumentieren, jeden Lauf prüfen und eine Verbesserung benennen. Die README erklärt den Start. Das Repository bleibt frei von Zugangsdaten, personenbezogenen Daten und vertraulichen Zahlen.

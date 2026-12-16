@@ -28,6 +28,9 @@ def zahl(wert: float) -> str:
 
 def berichten(node_input: list[dict]):
     """Schreibt eine Tabelle und nennt den Kanal mit den niedrigsten Kosten je Reservierung."""
+    if not node_input or any("fehler" in k for k in node_input):
+        yield Event(message="Kein vollständiger Vergleich möglich. Bitte daten/kampagne.csv prüfen.")
+        return
     zeilen = ["| Kanal | CTR | CPC | CR | Kosten je Reservierung |", "|---|---:|---:|---:|---:|"]
     for k in node_input:
         zeilen.append(
