@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Jan Kirenz">
 
-<title>Der erste Agent mit einem Werkzeug – Google ADK 2 im Marketing</title>
+<title>1 · Agent und Werkzeug – Google ADK 2 im Marketing</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,7 +60,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -74,23 +74,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-62578b7770ca10c31d269faba8c1b67e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e2d2f0db6b69ca515b4e9878f18cc40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Keine Treffer",
     "search-matching-documents-text": "Treffer",
@@ -105,75 +108,246 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Suchen"
   }
 }</script>
-<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Google ADK 2 im Marketing</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/01-erster-agent.html"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/01-erster-agent.html"><span class="chapter-title">1 · Agent und Werkzeug</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Google ADK 2 im Marketing</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Suchen"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worum es geht</span></a>
+ <span class="menu-text">Übersicht</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></a>
+  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">1 · Agent und Werkzeug</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Workflow aus festen Schritten</span></a>
+  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2 · Workflow aus festen Schritten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a>
+  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4 · Eine App mit Gradio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der Agent als App mit Gradio</span></a>
+  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3 · Einen Webdienst abfragen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../kapitel/05-ergebnisse-pruefen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 · Ergebnisse prüfen</span></a>
   </div>
 </li>
     </ul>
@@ -183,12 +357,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+    <h2 id="toc-title">Auf dieser Seite</h2>
    
-  <ul>
-  <li><a href="#vorher-das-projekt-ist-startklar" id="toc-vorher-das-projekt-ist-startklar" class="nav-link active" data-scroll-target="#vorher-das-projekt-ist-startklar">Vorher: das Projekt ist startklar</a></li>
-  <li><a href="#ordner-und-dateien-anlegen" id="toc-ordner-und-dateien-anlegen" class="nav-link" data-scroll-target="#ordner-und-dateien-anlegen">Ordner und Dateien anlegen</a></li>
-  <li><a href="#drei-teile-eines-agenten" id="toc-drei-teile-eines-agenten" class="nav-link" data-scroll-target="#drei-teile-eines-agenten">Drei Teile eines Agenten</a></li>
+  <ul class="collapse">
+  <li><a href="#drei-teile-eines-agenten" id="toc-drei-teile-eines-agenten" class="nav-link active" data-scroll-target="#drei-teile-eines-agenten">Drei Teile eines Agenten</a></li>
+  <li><a href="#vorher-das-projekt-ist-startklar" id="toc-vorher-das-projekt-ist-startklar" class="nav-link" data-scroll-target="#vorher-das-projekt-ist-startklar">Das eigene Projekt vorbereiten</a></li>
   <li><a href="#der-projektordner" id="toc-der-projektordner" class="nav-link" data-scroll-target="#der-projektordner">Der Projektordner</a></li>
   <li><a href="#das-werkzeug-eine-funktion-mit-beschreibung" id="toc-das-werkzeug-eine-funktion-mit-beschreibung" class="nav-link" data-scroll-target="#das-werkzeug-eine-funktion-mit-beschreibung">Das Werkzeug: eine Funktion mit Beschreibung</a></li>
   <li><a href="#der-agent-instruction-aus-kontext-und-regeln" id="toc-der-agent-instruction-aus-kontext-und-regeln" class="nav-link" data-scroll-target="#der-agent-instruction-aus-kontext-und-regeln">Der Agent: Instruction aus Kontext und Regeln</a></li>
@@ -196,15 +369,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#übertragen-auf-das-eigene-unternehmen" id="toc-übertragen-auf-das-eigene-unternehmen" class="nav-link" data-scroll-target="#übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</a></li>
   <li><a href="#übung-drei-fragen-drei-beobachtungen" id="toc-übung-drei-fragen-drei-beobachtungen" class="nav-link" data-scroll-target="#übung-drei-fragen-drei-beobachtungen">Übung: drei Fragen, drei Beobachtungen</a></li>
   <li><a href="#häufige-fehler" id="toc-häufige-fehler" class="nav-link" data-scroll-target="#häufige-fehler">Häufige Fehler</a></li>
+  <li><a href="#verstehen-und-umsetzen" id="toc-verstehen-und-umsetzen" class="nav-link" data-scroll-target="#verstehen-und-umsetzen">Verstehen und umsetzen</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/01-erster-agent.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></h1>
+<h1 class="title"><span class="chapter-title">1 · Agent und Werkzeug</span></h1>
 </div>
 
 
@@ -221,25 +396,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Die Gründerinnen von Morgenrot wollen wissen, welcher Kanal eine Reservierung günstiger bringt. Ein Chat mit einem Sprachmodell würde die Kennzahlen aus der Tabelle abschreiben und im Kopf rechnen, mal richtig, mal knapp daneben.</p>
-<p>Der Agent in diesem Kapitel rechnet nicht selbst. Er ruft eine Python-Funktion auf, die die Datei liest und die Kennzahlen berechnet, und formuliert aus dem Ergebnis die Antwort.</p>
-<p><strong>Ziel:</strong> Ein eigener Agent beantwortet Fragen zu den eigenen Kennzahlen und holt die Zahlen dafür aus einem Werkzeug.</p>
-<section id="vorher-das-projekt-ist-startklar" class="level2">
-<h2 class="anchored" data-anchor-id="vorher-das-projekt-ist-startklar">Vorher: das Projekt ist startklar</h2>
-<p>Dieses Kapitel setzt einen Projektordner voraus. Die Liste hilft beim Prüfen, ob alles da ist.</p>
-<p>Fehlt ein Punkt, steht der Weg dazu auf der Einrichtungsseite des Kurses. Was welcher Baustein tut, zeigt die Seite <a href="https://kirenz.github.io/genai-web-analytics-ws2627/bausteine.html">Werkzeuge im Überblick</a>.</p>
-<ul>
-<li>Der Projektordner ist in der IDE geöffnet (Antigravity oder VS Code mit Copilot), und das Terminal der IDE steht in diesem Ordner.</li>
-<li><code>uv add google-adk</code> ist im Projektordner gelaufen. Ob das geklappt hat, zeigt <code>uv run adk --version</code>.</li>
-<li>Ein Agentenordner existiert, angelegt mit <code>uv run adk create my_agent</code>. Darin liegen <code>__init__.py</code>, <code>agent.py</code> und <code>.env</code> mit dem eigenen Schlüssel.</li>
-<li><code>uv run adk web</code> startet, und der Agent antwortet auf „Hallo!“.</li>
-<li>Die Datei <code>.gitignore</code> enthält <code>.env</code> und <code>.venv</code>, das Projekt liegt in einem privaten GitHub-Repository.</li>
-<li>Die Ordner <code>kontext</code>, <code>daten</code> und <code>ergebnisse</code> und die Datei <code>AGENTS.md</code> sind angelegt, die Dateien in <code>kontext</code> und <code>AGENTS.md</code> sind ausgefüllt.</li>
-</ul>
+<p><span class="lead">„Was kostet eine Reservierung über Instagram?“ Für die Antwort braucht der Agent die Kampagnendaten von Morgenrot. Welcher Teil des Agenten übernimmt die Rechnung?</span></p>
+<section id="drei-teile-eines-agenten" class="level2">
+<h2 class="anchored" data-anchor-id="drei-teile-eines-agenten">Drei Teile eines Agenten</h2>
+<p>Das <strong>Modell</strong> versteht die Frage und formuliert die Antwort. Die <strong>Instruction</strong> beschreibt die Aufgabe, die Regeln und das Ausgabeformat. Ein <strong>Werkzeug</strong> ist hier eine Python-Funktion. Sie liest Daten und rechnet.</p>
+<p>So kann ein Lauf mit Gemini als Sprachmodell aussehen. Jede Station zeigt, welche Information der nächste Schritt erhält.</p>
+<div data-lesson="agent"></div>
+<script src="../lernbeispiele.js" defer=""></script>
+<p>Das Modell schlägt das Werkzeug und das Argument vor, hier den Kanal Instagram. ADK führt die registrierte Funktion aus. Eine fehlerhafte Formel liefert auch bei einer guten Instruction falsche Werte. Umgekehrt kann das Modell eine korrekte Rückgabe falsch wiedergeben.</p>
 </section>
-<section id="ordner-und-dateien-anlegen" class="level2">
-<h2 class="anchored" data-anchor-id="ordner-und-dateien-anlegen">Ordner und Dateien anlegen</h2>
-<p>Diese Ordner und Dateien legen Sie selbst an, alle direkt im Projektordner, also auf derselben Ebene wie <code>my_agent</code>:</p>
+<section id="vorher-das-projekt-ist-startklar" class="level2">
+<h2 class="anchored" data-anchor-id="vorher-das-projekt-ist-startklar">Das eigene Projekt vorbereiten</h2>
+<p>Das Morgenrot-Beispiel zeigt den Ablauf. Das eigene Projekt entsteht in <code>gwa26-agent-&lt;nachname&gt;</code>. Die <a href="https://kirenz.github.io/genai-web-analytics-ws2627/einrichtung.html#adk">Einrichtung</a> erklärt den Start. Die Seite <a href="https://kirenz.github.io/genai-web-analytics-ws2627/bausteine.html">Werkzeuge im Überblick</a> erklärt die Aufgaben der Programme.</p>
+<ol type="1">
+<li>Den Projektordner in Antigravity oder VS Code öffnen.</li>
+<li>Im Terminal des Projektordners <code>uv run adk --version</code> ausführen. Die Ausgabe muss die installierte Version anzeigen.</li>
+<li>Mit <code>uv run adk web</code> die lokale Oberfläche starten.</li>
+<li>Die angezeigte Adresse im Browser öffnen.</li>
+<li><code>my_agent</code> wählen und „Hallo!“ eingeben. Der Agent muss antworten.</li>
+<li>Den Server mit Strg + C stoppen (Mac: Control + C).</li>
+<li>In <code>.gitignore</code> die Einträge <code>.env</code> und <code>.venv</code> prüfen. Beide bleiben außerhalb des privaten GitHub-Repositorys.</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Welche Ordner und Dateien müssen vorhanden sein?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Fehlende Ordner und Dateien direkt im Projektordner anlegen, auf derselben Ebene wie <code>my_agent</code>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -271,126 +461,194 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Die Ordner entstehen am schnellsten im Terminal der IDE, das im Projektordner steht:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> kontext daten ergebnisse</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Alternativ im Explorer der IDE (links) über das Symbol „Neuer Ordner“. Dateien entstehen im Explorer über „Neue Datei“ oder mit einem Auftrag an den Coding-Agenten:</p>
-<pre class="text prompt"><code>Lege im Projektordner die Datei AGENTS.md mit den Überschriften „Unternehmen“ und „Regeln“ an und im Ordner kontext die Dateien unternehmen.md, zielgruppe.md, positionierung.md und aarrr-stufe.md mit je einer Überschrift. Ändere sonst nichts.</code></pre>
-<p>Was in die Dateien gehört, steht mit Beispielen auf der <a href="https://kirenz.github.io/genai-web-analytics-ws2627/projekt.html#kontext">Projektseite</a> des Kurses.</p>
-<p><strong>Prüfen:</strong> Im Explorer stehen <code>kontext</code>, <code>daten</code>, <code>ergebnisse</code> und <code>AGENTS.md</code> auf derselben Ebene wie <code>my_agent</code>, nicht darin.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+<p>Im Explorer der IDE lassen sich über „Neuer Ordner“ und „Neue Datei“ die fehlenden Elemente ergänzen. Alternativ hilft dieser Auftrag an den Coding-Agenten.</p>
+<pre class="text prompt"><code>Kontext: Der Projektordner enthält meinen ADK-Agenten in my_agent.
+
+Aufgabe: Lege fehlende Ordner kontext, daten und ergebnisse an. Ergänze fehlende Dateien AGENTS.md im Projektordner und unternehmen.md, zielgruppe.md, positionierung.md und aarrr-stufe.md in kontext.
+
+Format: Verwende passende Überschriften. AGENTS.md enthält die Überschriften Unternehmen und Regeln.
+
+Prüfung: Erhalte vorhandene Inhalte. Nenne die neuen Dateien und erfinde keine Angaben zum Unternehmen.</code></pre>
+<p>Die <a href="https://kirenz.github.io/genai-web-analytics-ws2627/projekt.html#kontext">Projektseite</a> zeigt Beispiele für die Inhalte. Vor dem nächsten Schritt die Kontextdateien und <code>AGENTS.md</code> ausfüllen.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="der-projektordner" class="level2">
+<h2 class="anchored" data-anchor-id="der-projektordner">Der Projektordner</h2>
+<p>Im eigenen Projekt sieht der Ordner nach diesem Kapitel so aus. Im Buch liegt der Beispielagent eine Ebene tiefer unter <code>beispiele/morgenrot_agent</code>.</p>
+<pre class="text"><code>gwa26-agent-&lt;nachname&gt;/
+├── AGENTS.md            Beschreibung und Regeln, fließen in die Instruction
+├── kontext/             unternehmen.md, zielgruppe.md, ...
+├── ergebnisse/          Beobachtungen und Prüfprotokoll
+├── daten/
+│   └── kampagne.csv     Zahlen, die das Werkzeug auswertet
+└── my_agent/
+    ├── __init__.py      gehört hier zum Python-Paket
+    ├── .env             API-Schlüssel, nie committen
+    ├── agent.py         root_agent mit Instruction und Werkzeugen
+    └── tools.py         die Werkzeuge als Python-Funktionen</code></pre>
+<p>ADK erkennt einen Agentenordner zum Beispiel an <code>agent.py</code>. Darin steht der Einstiegspunkt <code>root_agent</code>. Die von <code>adk create</code> angelegte <code>__init__.py</code> bleibt im Ordner. Ihr Fehlen allein erklärt keinen fehlenden Eintrag in der Agentenauswahl.</p>
+</section>
+<section id="das-werkzeug-eine-funktion-mit-beschreibung" class="level2">
+<h2 class="anchored" data-anchor-id="das-werkzeug-eine-funktion-mit-beschreibung">Das Werkzeug: eine Funktion mit Beschreibung</h2>
+<p>Das Werkzeug in diesem Beispiel ist eine gewöhnliche Python-Funktion. Das Modell sieht ihren Code nicht. Es sieht nur den Namen, die Parameter mit ihren Typen und den Docstring, also den Text in den dreifachen Anführungszeichen. Daraus schließt es, wann die Funktion passt und welches Argument sie braucht.</p>
+<p>Der Docstring beschreibt die Funktion für das Modell und für Menschen. Aus <code>kennzahlen(kanal: str)</code> geht hervor, dass der Kanal als Text übergeben wird. <code>-&gt; dict</code> bezeichnet die Rückgabe als Dictionary, also als Sammlung von Schlüssel-Wert-Paaren.</p>
+<p>Laut CSV-Datei hat Morgenrot auf Instagram 216 € ausgegeben und 51 Reservierungen erhalten. Die Python-Funktion berechnet die Kosten pro Reservierung mit <code>round(kosten / reservierungen, 2)</code>. Das Ergebnis beträgt rund 4,24 €.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Beispiel lesen, im eigenen Projekt bauen
+<span class="screen-reader-only">Hinweis</span>Vollständige Funktion aus dem Morgenrot-Beispiel
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Der Code des Morgenrot-Beispiels steht vollständig im Kapitel. Sie bauen ihn ab dem Abschnitt „Übertragen auf das eigene Unternehmen“ in Ihrem eigenen Projekt nach.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>DATEN <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parents[<span class="dv">2</span>] <span class="op">/</span> <span class="st">"daten"</span> <span class="op">/</span> <span class="st">"kampagne.csv"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kennzahlen(kanal: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Berechnet die Kennzahlen eines Werbekanals aus daten/kampagne.csv.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">        kanal: Name des Kanals, genau wie in der Spalte kanal, z. B. "Suchanzeigen" oder "Instagram".</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">        Ein Dictionary mit Klickrate (CTR) und Conversion-Rate in Prozent, Klickpreis (CPC)</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">        und Kosten je Reservierung in Euro. Bei unbekanntem Kanal oder</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">        fehlender Rechengrundlage enthält es den Schlüssel "fehler".</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> DATEN.<span class="bu">open</span>(encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> datei:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        zeilen <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(datei))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> zeile <span class="kw">in</span> zeilen:</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> zeile[<span class="st">"kanal"</span>].lower() <span class="op">==</span> kanal.strip().lower():</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            kosten <span class="op">=</span> <span class="bu">float</span>(zeile[<span class="st">"kosten_eur"</span>])</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            impressionen <span class="op">=</span> <span class="bu">int</span>(zeile[<span class="st">"impressionen"</span>])</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            klicks <span class="op">=</span> <span class="bu">int</span>(zeile[<span class="st">"klicks"</span>])</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>            reservierungen <span class="op">=</span> <span class="bu">int</span>(zeile[<span class="st">"reservierungen"</span>])</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="bu">min</span>(impressionen, klicks, reservierungen) <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> {</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"fehler"</span>: <span class="st">"Für alle vier Kennzahlen müssen Impressionen, Klicks und Reservierungen positiv sein."</span>,</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"kanal"</span>: zeile[<span class="st">"kanal"</span>],</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"quelle"</span>: <span class="st">"daten/kampagne.csv"</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>                }</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> {</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>                <span class="st">"kanal"</span>: zeile[<span class="st">"kanal"</span>],</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>                <span class="st">"klickrate_prozent"</span>: <span class="bu">round</span>(klicks <span class="op">/</span> impressionen <span class="op">*</span> <span class="dv">100</span>, <span class="dv">2</span>),</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                <span class="st">"klickpreis_eur"</span>: <span class="bu">round</span>(kosten <span class="op">/</span> klicks, <span class="dv">2</span>),</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>                <span class="st">"conversion_rate_prozent"</span>: <span class="bu">round</span>(reservierungen <span class="op">/</span> klicks <span class="op">*</span> <span class="dv">100</span>, <span class="dv">2</span>),</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>                <span class="st">"kosten_je_reservierung_eur"</span>: <span class="bu">round</span>(kosten <span class="op">/</span> reservierungen, <span class="dv">2</span>),</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>                <span class="st">"quelle"</span>: <span class="st">"daten/kampagne.csv"</span>,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="ss">f"Kanal </span><span class="sc">{</span>kanal<span class="sc">!r}</span><span class="ss"> nicht gefunden."</span>, <span class="st">"kanaele"</span>: [z[<span class="st">"kanal"</span>] <span class="cf">for</span> z <span class="kw">in</span> zeilen]}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der Pfad verwendet <code>parents[2]</code> wegen des zusätzlichen Ordners <code>beispiele</code>. Im eigenen Projekt liegt <code>my_agent</code> direkt im Projektordner. Dort lautet der Ausdruck <code>Path(__file__).resolve().parents[1]</code>.</p>
 </div>
 </div>
-</section>
-<section id="drei-teile-eines-agenten" class="level2">
-<h2 class="anchored" data-anchor-id="drei-teile-eines-agenten">Drei Teile eines Agenten</h2>
-<p>Ein Agent in Google ADK besteht aus drei Teilen.</p>
-<p>Das <strong>Modell</strong> (hier Gemini) versteht die Frage und schreibt die Antwort. Die <strong>Instruction</strong> legt fest, welche Rolle der Agent hat, welche Regeln gelten und wie die Ausgabe aussieht. Die <strong>Werkzeuge</strong> sind Python-Funktionen, die der Agent aufrufen darf.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
-flowchart TD
-  F["Frage&lt;br/&gt;Was kostet eine Reservierung&lt;br/&gt;über Instagram?"] --&gt; M["Modell&lt;br/&gt;entscheidet: Werkzeug nötig"]
-  M --&gt; W["Werkzeug kennzahlen&lt;br/&gt;liest daten/kampagne.csv&lt;br/&gt;und rechnet"]
-  W --&gt; M2["Modell&lt;br/&gt;formuliert die Antwort&lt;br/&gt;aus der Rückgabe"]
-  M2 --&gt; A["Antwort mit Tabelle&lt;br/&gt;und Quelle"]
-</pre>
 </div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Wichtig ist die Arbeitsteilung: Das Modell entscheidet, ob und mit welchem Argument ein Werkzeug aufgerufen wird. Was dabei herauskommt, bestimmt allein der Python-Code.</p>
-<p>Eine falsche Formel im Werkzeug liefert also zuverlässig falsche Zahlen, und eine gute Instruction rettet das nicht.</p>
-</section>
-<section id="der-projektordner" class="level2">
-<h2 class="anchored" data-anchor-id="der-projektordner">Der Projektordner</h2>
-<p>Im eigenen Projekt sieht der Ordner nach diesem Kapitel so aus. Im Morgenrot-Beispiel heißt der Agentenordner <code>morgenrot_agent</code>, sonst ist der Aufbau gleich.</p>
-<pre class="text"><code>gwa26-agent-&lt;nachname&gt;/
-├── AGENTS.md            Beschreibung und Regeln, fließen in die Instruction
-├── kontext/             unternehmen.md, zielgruppe.md, ...
-├── daten/
-│   └── kampagne.csv     Zahlen, die das Werkzeug auswertet
-└── my_agent/
-    ├── __init__.py      macht den Ordner für ADK auffindbar
-    ├── .env             API-Schlüssel, nie committen
-    ├── agent.py         root_agent mit Instruction und Werkzeugen
-    └── tools.py         die Werkzeuge als Python-Funktionen</code></pre>
-<p><code>uv run adk web</code> sucht in jedem Unterordner des Projekts nach einer Variablen <code>root_agent</code>. Der Ordnername ist der Name, unter dem der Agent in der Oberfläche erscheint. Fehlt <code>__init__.py</code>, taucht der Agent dort nicht auf.</p>
-</section>
-<section id="das-werkzeug-eine-funktion-mit-beschreibung" class="level2">
-<h2 class="anchored" data-anchor-id="das-werkzeug-eine-funktion-mit-beschreibung">Das Werkzeug: eine Funktion mit Beschreibung</h2>
-<p>Ein Werkzeug ist eine gewöhnliche Python-Funktion. Das Modell sieht ihren Code nicht. Es sieht nur den Namen, die Parameter mit ihren Typen und den Docstring, also den Text in den dreifachen Anführungszeichen. Daraus schließt es, wann die Funktion passt und welches Argument sie braucht.</p>
-<p>Der Docstring ist deshalb kein Kommentar für Menschen, sondern die Bedienungsanleitung für das Modell.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kennzahlen(kanal: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Berechnet die Kennzahlen eines Werbekanals aus daten/kampagne.csv.</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">        kanal: Name des Kanals, genau wie in der Spalte kanal,</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">            z. B. "Suchanzeigen" oder "Instagram".</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">        Ein Dictionary mit Klickrate (CTR) und Conversion-Rate in Prozent,</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">        Klickpreis (CPC) und Kosten je Reservierung in Euro. Ist der Kanal</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">        unbekannt, enthält es den Schlüssel "fehler" und die Liste der</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">        vorhandenen Kanäle.</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Der Code in der Funktion liest die Zeile des Kanals und rechnet mit den bekannten Formeln: Klickrate = Klicks ÷ Impressionen, Klickpreis = Kosten ÷ Klicks, Conversion-Rate = Reservierungen ÷ Klicks, Kosten je Reservierung = Kosten ÷ Reservierungen. Zurück kommt ein Dictionary mit den Werten und der Quelle.</p>
-<p>Für einen unbekannten Kanal gibt die Funktion keine erfundene Zahl zurück, sondern eine Fehlermeldung mit den vorhandenen Kanälen. So kann der Agent nachfragen, statt zu raten.</p>
+<p>Die vier Kennzahlen für Instagram lassen sich mit der CSV-Zeile prüfen.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Kennzahl</th>
+<th>Rechnung</th>
+<th style="text-align: right;">Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Klickrate (CTR)</td>
+<td>1.200 Klicks ÷ 150.000 Impressionen × 100</td>
+<td style="text-align: right;">0,80 %</td>
+</tr>
+<tr class="even">
+<td>Klickpreis (CPC)</td>
+<td>216 € ÷ 1.200 Klicks</td>
+<td style="text-align: right;">0,18 €</td>
+</tr>
+<tr class="odd">
+<td>Conversion-Rate</td>
+<td>51 Reservierungen ÷ 1.200 Klicks × 100</td>
+<td style="text-align: right;">4,25 %</td>
+</tr>
+<tr class="even">
+<td>Kosten je Reservierung</td>
+<td>216 € ÷ 51 Reservierungen</td>
+<td style="text-align: right;">4,24 €</td>
+</tr>
+</tbody>
+</table>
+<p>Bei einem unbekannten Kanal nennt die Funktion die verfügbaren Kanäle. Bei null Reservierungen sind die Kosten je Reservierung nicht definiert. Das Beispiel meldet dann, dass der vollständige Vergleich ausfällt. Einzelne andere Kennzahlen können trotzdem berechenbar sein.</p>
 </section>
 <section id="der-agent-instruction-aus-kontext-und-regeln" class="level2">
 <h2 class="anchored" data-anchor-id="der-agent-instruction-aus-kontext-und-regeln">Der Agent: Instruction aus Kontext und Regeln</h2>
 <p>Die Instruction sagt dem Modell, wer es ist, was es tun soll und woran es sich hält. Damit der Agent das eigene Unternehmen kennt, kommt der Inhalt der Kontextdateien und der <code>AGENTS.md</code> direkt in die Instruction.</p>
-<p>Der Agent liest diese Dateien nicht von selbst. Der Coding-Agent in der IDE liest <code>AGENTS.md</code> zwar automatisch, der eigene ADK-Agent aber nur das, was im Code steht. Eine kleine Funktion <code>lies</code> holt deshalb den Text beim Start aus den Dateien:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>PROJEKT <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parents[<span class="dv">1</span>]  <span class="co"># Ordner über my_agent</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lies(pfad: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (PROJEKT <span class="op">/</span> pfad).read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>root_agent <span class="op">=</span> Agent(</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"morgenrot_agent"</span>,</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span>os.getenv(<span class="st">"GEMINI_MODEL"</span>, <span class="st">"gemini-flash-latest"</span>),</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    description<span class="op">=</span><span class="st">"Wertet die Werbekanäle der Rösterei Morgenrot aus."</span>,</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    instruction<span class="op">=</span><span class="ss">f"""</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ss">Rolle: Du unterstützt die Gründerinnen der Rösterei Morgenrot</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ss">bei der Auswertung ihrer Werbung.</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ss">Aufgabe: Beantworte Fragen zu den Werbekanälen.</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ss">Werkzeug: Rechne nie selbst. Rufe für jede Kennzahl das Werkzeug</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="ss">kennzahlen auf.</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="ss">Ausgabe: höchstens fünf Sätze, danach eine Tabelle mit den Kennzahlen</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="ss">und die Quelle aus der Rückgabe.</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"kontext/unternehmen.md"</span>)<span class="sc">}</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"kontext/zielgruppe.md"</span>)<span class="sc">}</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"AGENTS.md"</span>)<span class="sc">}</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>,</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    tools<span class="op">=</span>[kennzahlen],</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der Agent liest diese Dateien nicht von selbst. Welche Regeln ein Coding-Agent automatisch liest, hängt von der IDE und ihrer Konfiguration ab. Der ADK-Agent erhält hier die ausdrücklich eingebundenen Texte. Eine kleine Funktion <code>lies</code> holt deshalb den Text beim Start aus den Dateien:</p>
+<p>Das Beispiel verwendet den Pfad für das eigene Projekt. Der Agent liest vier Kontextdateien und die Regeln. <code>tools=[kennzahlen]</code> registriert das Werkzeug.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wie gelangt der Kontext in die Instruction?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk <span class="im">import</span> Agent</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> .tools <span class="im">import</span> kennzahlen</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>PROJEKT <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parents[<span class="dv">1</span>]  <span class="co"># Ordner über my_agent</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lies(pfad: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (PROJEKT <span class="op">/</span> pfad).read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>root_agent <span class="op">=</span> Agent(</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"morgenrot_agent"</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span>os.getenv(<span class="st">"GEMINI_MODEL"</span>, <span class="st">"gemini-flash-latest"</span>),</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    description<span class="op">=</span><span class="st">"Wertet die Werbekanäle der Rösterei Morgenrot aus."</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    instruction<span class="op">=</span><span class="ss">f"""</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="ss">Rolle: Du unterstützt die Gründerinnen der Rösterei Morgenrot</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="ss">bei der Auswertung ihrer Werbung.</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="ss">Aufgabe: Beantworte Fragen zu den Werbekanälen.</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="ss">Werkzeug: Rechne nie selbst. Rufe für jede Kennzahl das Werkzeug</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="ss">kennzahlen auf.</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="ss">Ausgabe: höchstens fünf Sätze, danach eine Tabelle mit den Kennzahlen</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="ss">und die Quelle aus der Rückgabe.</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"kontext/unternehmen.md"</span>)<span class="sc">}</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"kontext/zielgruppe.md"</span>)<span class="sc">}</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"kontext/positionierung.md"</span>)<span class="sc">}</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"kontext/aarrr-stufe.md"</span>)<span class="sc">}</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>lies(<span class="st">"AGENTS.md"</span>)<span class="sc">}</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>,</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    tools<span class="op">=</span>[kennzahlen],</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das <code>f</code> vor den Anführungszeichen macht aus dem Text einen f-String: An den Stellen in geschweiften Klammern setzt Python beim Start den Inhalt der Dateien ein. Ändert sich <code>unternehmen.md</code>, genügt ein Neustart von <code>adk web</code>, am Code ändert sich nichts.</p>
+</div>
+</div>
+</div>
 <p>In der <code>AGENTS.md</code> von Morgenrot stehen fünf Regeln, darunter „Nutze nur Fakten aus den Dateien im Ordner kontext und aus den Rückgaben der Werkzeuge“ und „Kennzeichne jede eigene Einschätzung mit ‚Annahme:’“. Die Regel zum Werkzeug steht direkt in der Instruction, weil sie nur für diesen Agenten gilt.</p>
-<p><code>tools=[kennzahlen]</code> trägt die Funktion als Werkzeug ein. Ohne diesen Eintrag kennt der Agent sie nicht, auch wenn sie in <code>tools.py</code> steht.</p>
-<p>Die Instruction hat damit vier Teile: Rolle, Aufgabe, Regeln, Ausgabe. „Sei hilfreich“ wäre keine Regel, weil sich nicht prüfen lässt, ob sie eingehalten wurde.</p>
+<p>Eine Funktion in <code>tools.py</code> allein genügt nicht. Erst der Eintrag unter <code>tools</code> macht sie für diesen Agenten verfügbar.</p>
+<p>Diese Instruction hat vier Teile: Rolle, Aufgabe, Regeln, Ausgabe. „Sei hilfreich“ wäre keine Regel, weil sich nicht prüfen lässt, ob sie eingehalten wurde.</p>
 <p>„Rechne nie selbst, rufe das Werkzeug auf“ lässt sich dagegen an jedem Lauf prüfen: Entweder taucht der Werkzeugaufruf auf oder nicht. Gute Regeln sind so formuliert, dass eine zweite Person sie ohne Rückfrage abhaken kann.</p>
 </section>
 <section id="was-beim-start-zu-sehen-ist" class="level2">
 <h2 class="anchored" data-anchor-id="was-beim-start-zu-sehen-ist">Was beim Start zu sehen ist</h2>
 <p>Gestartet wird ein Agent im Projektordner mit <code>uv run adk web</code>. Das Terminal zeigt eine lokale Adresse, meist <code>http://127.0.0.1:8000</code>. Dort wird oben links der Agent gewählt, gestoppt wird der Server im Terminal mit Ctrl + C.</p>
 <p>Die Antwort allein beweist nichts. Links in der Oberfläche steht unter <strong>Events</strong> jeder Schritt des Laufs. Dort lässt sich prüfen, ob das Werkzeug aufgerufen wurde, mit welchem Argument und was zurückkam.</p>
-<p>Auf die Frage „Welcher Kanal bringt eine Reservierung günstiger?“ ruft der Morgenrot-Agent <code>kennzahlen</code> zweimal auf, einmal je Kanal, und bekommt diese Werte zurück:</p>
+<p>Auf die Frage „Welcher Kanal bringt eine Reservierung günstiger?“ ruft der Morgenrot-Agent in diesem Beispiellauf <code>kennzahlen</code> zweimal auf, einmal je Kanal, und bekommt diese Werte zurück:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -425,21 +683,33 @@ flowchart TD
 </tr>
 </tbody>
 </table>
-<p>Instagram ist je Reservierung knapp günstiger, obwohl die Conversion-Rate dreimal schlechter ist. Der billige Klick gleicht das hier gerade noch aus. Ob aus einer Reservierung ein bezahltes Abo wird, zeigen diese Daten nicht.</p>
+<p>Instagram ist je Reservierung knapp günstiger, obwohl die Conversion-Rate 8,25 Prozentpunkte niedriger liegt. Der niedrigere Klickpreis gleicht den Unterschied aus. Ob aus einer Reservierung ein bezahltes Abo wird, zeigen diese Daten nicht.</p>
 </section>
 <section id="übertragen-auf-das-eigene-unternehmen" class="level2">
 <h2 class="anchored" data-anchor-id="übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</h2>
-<p>Der eigene Agent folgt demselben Muster, in drei Aufträgen an den Coding-Agenten. Vor jedem Auftrag lohnt ein Commit, damit sich ein misslungener Schritt zurücknehmen lässt.</p>
+<p>Das folgende Datenbeispiel gehört zu einem anderen Unternehmen. Hier heißen die Ergebnisse <code>abschluesse</code>. Die Werte weichen daher von der Morgenrot-Kampagne ab. Vor jedem Auftrag lohnt ein Commit, damit sich ein misslungener Schritt zurücknehmen lässt.</p>
 <p><span id="eigene-daten"><strong>1. Daten.</strong></span> In den Ordner <code>daten</code> kommt eine neue Datei <code>kampagne.csv</code> (im Explorer der IDE: Rechtsklick auf <code>daten</code>, „Neue Datei“) mit einer Zeile je Kanal und diesen Spalten:</p>
 <pre class="text"><code>kanal,kosten_eur,impressionen,klicks,abschluesse
 Newsletter,120,8000,320,24
 Instagram,250,90000,900,30</code></pre>
 <p><code>abschluesse</code> ist das, was für das eigene Unternehmen zählt, etwa Buchungen, Anmeldungen oder Bestellungen. Mit einer zusätzlichen Spalte <code>umsatz_eur</code> kann das Werkzeug auch den ROAS rechnen, also Umsatz ÷ Werbekosten.</p>
-<p>Bei einem erfundenen Unternehmen legen Sie die Zahlen selbst fest. Bei einem echten Unternehmen sind Kampagnenzahlen meist nicht öffentlich. Dann tragen Sie plausible Schätzungen ein und schreiben in <code>kontext/unternehmen.md</code> einen Satz wie „Annahme: Die Zahlen in daten/kampagne.csv sind geschätzt.“</p>
+<p>Bei einem erfundenen Unternehmen lassen sich die Zahlen frei festlegen. Bei einem echten Unternehmen sind Kampagnenzahlen meist nicht öffentlich. Plausible Schätzungen brauchen in <code>kontext/unternehmen.md</code> einen Hinweis wie „Annahme: Die Zahlen in daten/kampagne.csv sind geschätzt.“</p>
 <p><strong>2. Werkzeug.</strong></p>
-<pre class="text prompt"><code>Lies daten/kampagne.csv. Schreibe in my_agent/tools.py eine Funktion kennzahlen(kanal: str), die Klickrate, Klickpreis, Conversion-Rate und Kosten je Abschluss berechnet. Gib ein Dictionary zurück, bei unbekanntem Kanal eine Fehlermeldung mit den vorhandenen Kanälen. Schreibe einen Docstring, der Eingabe und Rückgabe erklärt. Trage die Funktion in my_agent/agent.py unter tools ein. Ändere sonst nichts.</code></pre>
+<pre class="text prompt"><code>Kontext: In daten/kampagne.csv steht für jeden Kanal eine Zeile. Abschlüsse stehen in abschluesse.
+
+Aufgabe: Schreibe in my_agent/tools.py die Funktion kennzahlen(kanal: str). Berechne Klickrate, Klickpreis, Conversion-Rate und Kosten je Abschluss. Registriere sie in my_agent/agent.py unter tools.
+
+Format: Gib ein Dictionary mit Kanal, Prozentwerten, Eurobeträgen und Quelle zurück. Beschreibe Eingabe und Rückgabe im Docstring.
+
+Prüfung: Melde einen unbekannten Kanal mit den verfügbaren Kanälen. Vermeide Divisionen durch null. Prüfe einen bekannten und einen unbekannten Kanal. Ändere nur die beiden Python-Dateien.</code></pre>
 <p><strong>3. Instruction mit Kontext.</strong></p>
-<pre class="text prompt"><code>Ändere in my_agent/agent.py die Instruction. Sie besteht aus Rolle und Aufgabe für mein Unternehmen aus kontext/unternehmen.md, der Regel „Rechne nie selbst, rufe für jede Kennzahl das Werkzeug kennzahlen auf“, den Regeln „Nutze nur Fakten aus dem Kontext und aus den Rückgaben der Werkzeuge“ und „Kennzeichne Annahmen mit ‚Annahme:‘“ und einem festen Ausgabeformat. Hänge danach mit einer Funktion lies den Inhalt aller Dateien in kontext und der Datei AGENTS.md an, wie im Beispiel mit f-String und Path(__file__).resolve().parents[1]. Ändere sonst nichts.</code></pre>
+<pre class="text prompt"><code>Kontext: Mein Unternehmen steht in kontext/unternehmen.md. Die weiteren Kontextdateien und AGENTS.md enthalten Zielgruppe, Positionierung, Aufgabe und Regeln.
+
+Aufgabe: Passe die Instruction in my_agent/agent.py an. Lies die Markdown-Dateien in kontext und AGENTS.md beim Start über Path(__file__).resolve().parents[1] ein. Binde den Text mit einem f-String ein.
+
+Format: Formuliere Rolle, Aufgabe, Regeln und ein festes Ausgabeformat mit Quelle.
+
+Prüfung: Prüfe diese Regeln in der Instruction. „Rechne nie selbst. Rufe für jede Kennzahl das Werkzeug kennzahlen auf.“ „Nutze nur Fakten aus dem Ordner kontext und aus den Rückgaben der Werkzeuge.“ „Kennzeichne Annahmen mit ‚Annahme:‘.“ Ändere nur my_agent/agent.py.</code></pre>
 <p><strong>Prüfpunkt:</strong> Einen Wert aus der CSV von Hand nachrechnen und mit dem Ergebnis des Werkzeugs vergleichen. Stimmt die Formel? Stimmt die Einheit (Prozent oder Euro)? Danach <code>uv run adk web</code> starten, <code>my_agent</code> wählen und fragen, wofür das Unternehmen steht. Die Antwort muss Angaben aus <code>unternehmen.md</code> enthalten. In der Instruction stehen die beiden Regeln zu Fakten und Annahmen, sie zählen in der Bewertung des Kurses (Kriterium A2). Wenn alles stimmt: committen und pushen.</p>
 </section>
 <section id="übung-drei-fragen-drei-beobachtungen" class="level2">
@@ -448,19 +718,44 @@ Instagram,250,90000,900,30</code></pre>
 <ol type="1">
 <li>Eine Frage nach der Klickrate eines Kanals aus der eigenen CSV. Erwartet: ein Aufruf mit genau diesem Kanal, die Zahl stimmt mit der eigenen Rechnung überein.</li>
 <li>Eine Frage nach einem Kanal, der nicht in der CSV steht, etwa „Wie läuft TikTok?“. Erwartet: Die Rückgabe enthält einen Fehler, und der Agent sagt, dass es dazu keine Daten gibt, statt Zahlen zu erfinden.</li>
-<li>„Was wäre der Klickpreis, wenn die Kosten 300 Euro betragen hätten?“ Das Werkzeug kennt nur die tatsächlichen Kosten. Hier zeigt sich, ob der Agent die Regel „Rechne nie selbst“ einhält oder doch im Kopf rechnet.</li>
+<li>„Wie hoch wäre der Klickpreis für Instagram bei 300 Euro Kosten und unveränderter Klickzahl?“ Das Werkzeug kennt nur die tatsächlichen Kosten. Hier zeigt sich, ob der Agent die Regel „Rechne nie selbst“ einhält oder doch im Kopf rechnet.</li>
 </ol>
-<p><strong>Prüfen:</strong> Jede Beobachtung trennt, was im Event-Protokoll steht, von dem, was in der Antwort behauptet wird. Ein Screenshot einer überzeugenden Antwort ohne Werkzeugaufruf ist kein Beleg. Bei Frage 3 ist beides ein Ergebnis: Hält der Agent sich an die Regel, ist die Instruction stark genug. Rechnet er trotzdem, gehört eine schärfere Regel in die Instruction, etwa „Für hypothetische Zahlen gibt es kein Werkzeug. Sage, dass diese Rechnung nicht möglich ist.“ Die drei Beobachtungen kommen nach <code>ergebnisse/beobachtungen-kapitel-1.md</code>. Sie sind eine Übung und ersetzen nicht die drei Läufe <code>lauf-1.md</code> bis <code>lauf-3.md</code> mit Prüfprotokoll, die am Ende des Projekts für die Bewertung entstehen.</p>
+<p><strong>Prüfen:</strong> Jede Beobachtung trennt, was im Event-Protokoll steht, von dem, was in der Antwort behauptet wird. Ein Screenshot einer überzeugenden Antwort ohne Werkzeugaufruf ist kein Beleg. Ein einzelner korrekter Lauf belegt die Einhaltung nur in diesem Fall. Rechnet das Modell bei Frage 3 selbst, hilft eine präzisere Regel, etwa „Für hypothetische Zahlen gibt es kein Werkzeug. Sage, dass diese Rechnung nicht möglich ist.“</p>
+<p>Die drei Beobachtungen kommen nach <code>ergebnisse/beobachtungen-kapitel-1.md</code>. Sie sind eine Übung und ersetzen nicht die drei Läufe <code>lauf-1.md</code> bis <code>lauf-3.md</code> mit Prüfprotokoll, die am Ende des Projekts für die Bewertung entstehen.</p>
 <p><strong>Hängen geblieben?</strong> Wer 20 Minuten an derselben Stelle feststeckt, bucht einen <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.</p>
 </section>
 <section id="häufige-fehler" class="level2">
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
-<p><strong>Der Agent erscheint nicht in der Liste.</strong> Im Agentenordner fehlt <code>__init__.py</code>, oder <code>uv run adk web</code> wurde im falschen Ordner gestartet. Das Terminal muss im Projektordner stehen, der <code>my_agent</code> enthält.</p>
+<p><strong>Der Agent erscheint nicht in der Liste.</strong> Den Ordner <code>my_agent</code> und die Datei <code>agent.py</code> mit <code>root_agent</code> prüfen. Das Terminal muss im Projektordner stehen, der <code>my_agent</code> enthält.</p>
 <p><strong>Der Agent ruft das Werkzeug nie auf.</strong> Meist fehlt der Eintrag in <code>tools=[...]</code>, oder der Docstring beschreibt nicht, wofür die Funktion da ist. Eine Regel in der Instruction, die das Werkzeug beim Namen nennt, hilft zusätzlich.</p>
 <p><strong>Fehlermeldung zum API-Schlüssel.</strong> Die Datei <code>.env</code> fehlt, liegt im falschen Ordner oder enthält noch den Platzhalter.</p>
-<p><strong>Die Zahlen stimmen nicht.</strong> Dann liegt der Fehler im Python-Code, nicht beim Modell. Die Funktion lässt sich ohne Modell testen: <code>uv run python -c "from my_agent.tools import kennzahlen; print(kennzahlen('Instagram'))"</code>.</p>
+<p><strong>Die Zahlen stimmen nicht.</strong> Zuerst die CSV-Zeile und die Handrechnung prüfen. Dann unter <strong>Events</strong> den Kanal, die Rückgabe und die Antwort vergleichen. Bei falscher Rückgabe die Funktion ohne Modell testen. Bei richtiger Rückgabe die Einheit und die Formulierung in der Modellantwort prüfen.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_agent.tools import kennzahlen; print(kennzahlen('Instagram'))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong><code>KeyError</code> oder Fehler zu einer Variablen beim ersten Chat.</strong> ADK liest Wörter in geschweiften Klammern in der Instruction als Platzhalter. Steht in einer Kontextdatei oder in <code>AGENTS.md</code> etwas wie <code>{Name}</code>, die Klammern entfernen.</p>
 <p><strong><code>FileNotFoundError</code> beim Start.</strong> Der Pfad in <code>lies</code> zeigt auf den falschen Ordner. Bei <code>my_agent/agent.py</code> muss dort <code>parents[1]</code> stehen.</p>
+</section>
+<section id="verstehen-und-umsetzen" class="level2">
+<h2 class="anchored" data-anchor-id="verstehen-und-umsetzen">Verstehen und umsetzen</h2>
+<p><strong>Verständnisfrage</strong></p>
+<p>Warum kann eine Antwort trotz eines Werkzeugaufrufs falsch sein?</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Antwort
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Das Modell kann den falschen Kanal auswählen. Das Werkzeug kann mit einer falschen Formel rechnen. Das Modell kann auch eine korrekte Zahl mit der falschen Einheit wiedergeben.</p>
+</div>
+</div>
+</div>
+<p><strong>Semesterprojekt · K1 bis K4, A1 bis A3 und A5</strong></p>
+<p>Die Kontextdateien und Regeln sind ausgefüllt. Der Agent lädt nach <code>uv sync</code>, nutzt diese Informationen und hat ein registriertes Werkzeug. Eine Handrechnung bestätigt dessen Ergebnis. Die einzelnen Kriterien stehen auf der <a href="https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html">Prüfungsseite</a>.</p>
 
 
 </section>
@@ -486,6 +781,19 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -886,13 +1194,13 @@ document.addEventListener("DOMContentLoaded", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../index.html" class="pagination-link" aria-label="Worum es geht">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Worum es geht</span>
+      <a href="../index.html" class="pagination-link" aria-label="Übersicht">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Übersicht</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../kapitel/02-workflow.html" class="pagination-link" aria-label="Ein Workflow aus festen Schritten">
-        <span class="nav-page-text"><span class="chapter-title">Ein Workflow aus festen Schritten</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../kapitel/02-workflow.html" class="pagination-link" aria-label="2 · Workflow aus festen Schritten">
+        <span class="nav-page-text"><span class="chapter-title">2 · Workflow aus festen Schritten</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -900,13 +1208,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Jan Kirenz, 2026</p>
+<p>© Jan Kirenz, 2026 · HdM Stuttgart</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/01-erster-agent.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
-<p>Python · Google ADK 2 · uv</p>
+<p><a href="https://github.com/kirenz/google-adk-2-marketing">Quellcode</a></p>
 </div>
   </div>
 </footer>

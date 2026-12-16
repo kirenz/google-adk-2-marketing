@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Jan Kirenz">
 
-<title>Ein Workflow aus festen Schritten – Google ADK 2 im Marketing</title>
+<title>2 · Workflow aus festen Schritten – Google ADK 2 im Marketing</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,13 +60,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../kapitel/03-webdienst.html" rel="next">
+<link href="../kapitel/04-gradio-app.html" rel="next">
 <link href="../kapitel/01-erster-agent.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -74,23 +74,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-62578b7770ca10c31d269faba8c1b67e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e2d2f0db6b69ca515b4e9878f18cc40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Keine Treffer",
     "search-matching-documents-text": "Treffer",
@@ -105,75 +108,246 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Suchen"
   }
 }</script>
-<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Google ADK 2 im Marketing</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/02-workflow.html"><span class="chapter-title">Ein Workflow aus festen Schritten</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/02-workflow.html"><span class="chapter-title">2 · Workflow aus festen Schritten</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Google ADK 2 im Marketing</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Suchen"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worum es geht</span></a>
+ <span class="menu-text">Übersicht</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></a>
+  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1 · Agent und Werkzeug</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Ein Workflow aus festen Schritten</span></a>
+  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">2 · Workflow aus festen Schritten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a>
+  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4 · Eine App mit Gradio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der Agent als App mit Gradio</span></a>
+  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3 · Einen Webdienst abfragen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../kapitel/05-ergebnisse-pruefen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 · Ergebnisse prüfen</span></a>
   </div>
 </li>
     </ul>
@@ -183,24 +357,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+    <h2 id="toc-title">Auf dieser Seite</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#agent-oder-workflow" id="toc-agent-oder-workflow" class="nav-link active" data-scroll-target="#agent-oder-workflow">Agent oder Workflow</a></li>
   <li><a href="#knoten-und-kanten" id="toc-knoten-und-kanten" class="nav-link" data-scroll-target="#knoten-und-kanten">Knoten und Kanten</a></li>
   <li><a href="#was-der-morgenrot-workflow-ausgibt" id="toc-was-der-morgenrot-workflow-ausgibt" class="nav-link" data-scroll-target="#was-der-morgenrot-workflow-ausgibt">Was der Morgenrot-Workflow ausgibt</a></li>
   <li><a href="#übertragen-auf-das-eigene-projekt" id="toc-übertragen-auf-das-eigene-projekt" class="nav-link" data-scroll-target="#übertragen-auf-das-eigene-projekt">Übertragen auf das eigene Projekt</a></li>
   <li><a href="#übung-ein-schritt-mehr" id="toc-übung-ein-schritt-mehr" class="nav-link" data-scroll-target="#übung-ein-schritt-mehr">Übung: ein Schritt mehr</a></li>
   <li><a href="#häufige-fehler" id="toc-häufige-fehler" class="nav-link" data-scroll-target="#häufige-fehler">Häufige Fehler</a></li>
+  <li><a href="#verstehen-und-umsetzen" id="toc-verstehen-und-umsetzen" class="nav-link" data-scroll-target="#verstehen-und-umsetzen">Verstehen und umsetzen</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/02-workflow.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Ein Workflow aus festen Schritten</span></h1>
+<h1 class="title"><span class="chapter-title">2 · Workflow aus festen Schritten</span></h1>
 </div>
 
 
@@ -217,71 +393,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Der Agent aus Kapitel 1 entscheidet selbst, ob und wann er das Werkzeug aufruft. Bei einer offenen Frage ist das gewollt.</p>
-<p>Ein Wochenbericht soll aber jedes Mal gleich entstehen: Daten laden, Kennzahlen rechnen, Tabelle schreiben. Hier soll nichts entscheiden, sondern eine feste Reihenfolge ablaufen. Dafür gibt es in Google ADK 2 den <strong>Workflow</strong>.</p>
-<p><strong>Ziel:</strong> Ein Workflow im eigenen Projekt erzeugt aus <code>daten/kampagne.csv</code> einen Bericht, ohne Modell und ohne API-Schlüssel.</p>
-<p><strong>Voraussetzung:</strong> Kapitel 1 ist erledigt, <code>my_agent/tools.py</code> enthält ein Werkzeug, das richtig rechnet. Wie in Kapitel 1 wird das Morgenrot-Beispiel gelesen und im eigenen Projekt nachgebaut.</p>
+<p><span class="lead">Die Gründerinnen brauchen jede Woche einen Bericht. Er soll immer beide Kanäle enthalten, auch wenn die Nachricht im Chat nur einen davon nennt.</span></p>
+<p>Ein <strong>Workflow</strong> verbindet mehrere Schritte. Im Beispiel legen drei Python-Funktionen den Ablauf fest. Die Nachricht startet die Verarbeitung. Der Bericht entsteht ohne Modell und ohne API-Schlüssel.</p>
+<p><strong>Voraussetzung.</strong> Das Werkzeug <code>kennzahlen</code> aus <a href="../kapitel/01-erster-agent.html">Kapitel 1</a> wertet <code>daten/kampagne.csv</code> korrekt aus.</p>
 <section id="agent-oder-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="agent-oder-workflow">Agent oder Workflow</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Agent</th>
-<th>Workflow</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Wer bestimmt die Schritte?</td>
-<td>das Modell, bei jedem Lauf neu</td>
-<td>der Code, immer gleich</td>
-</tr>
-<tr class="even">
-<td>Braucht ein Modell?</td>
-<td>ja</td>
-<td>nur, wenn ein Schritt eines aufruft</td>
-</tr>
-<tr class="odd">
-<td>Gut für</td>
-<td>offene Fragen, Texte, Rückfragen</td>
-<td>wiederkehrende Abläufe, Berichte, Prüfungen</td>
-</tr>
-<tr class="even">
-<td>Ergebnis bei gleicher Eingabe</td>
-<td>kann sich unterscheiden</td>
-<td>gleich</td>
-</tr>
-</tbody>
-</table>
-<p>Beides lässt sich verbinden: Ein Workflow kann einen Agenten als Schritt enthalten, etwa um am Ende einen Kommentar zum Bericht zu schreiben. Dieses Kapitel bleibt beim einfachsten Fall, einem Workflow nur aus Python-Funktionen.</p>
+<p>Wie reagieren beide Systeme auf dieselbe Nachricht? Die Auswahl wechselt den Auftrag für beide Beispiele.</p>
+<div data-lesson="workflow"></div>
+<script src="../lernbeispiele.js" defer=""></script>
+<p>Beim Agenten aus Kapitel 1 wählt das Modell passend zur Frage ein Werkzeug aus oder antwortet aus dem Kontext. Beim Wochenbericht bestimmt der Code die Reihenfolge.</p>
+<p>Ein <a href="https://adk.dev/workflows/">ADK-Workflow</a> kann auch verzweigen und Modelle aufrufen. Ob gleiche Eingaben gleiche Ergebnisse liefern, hängt von den einzelnen Schritten und Datenquellen ab.</p>
 </section>
 <section id="knoten-und-kanten" class="level2">
 <h2 class="anchored" data-anchor-id="knoten-und-kanten">Knoten und Kanten</h2>
 <p>Ein Workflow besteht aus <strong>Knoten</strong> und <strong>Kanten</strong>. Ein Knoten ist ein Schritt, hier eine Python-Funktion. Eine Kante legt fest, welcher Schritt danach kommt.</p>
 <p>Was eine Funktion zurückgibt, bekommt der nächste Schritt als Eingabe <code>node_input</code>.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
-flowchart LR
-  S[START] --&gt; L["laden&lt;br/&gt;CSV-Zeilen"]
-  L --&gt; R["rechnen&lt;br/&gt;Kennzahlen je Kanal"]
-  R --&gt; B["berichten&lt;br/&gt;Tabelle und Fazit"]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Der entscheidende Teil des Morgenrot-Workflows ist eine Zeile:</p>
+<p>Im Beispiel führt der Weg von <code>START</code> über <code>laden</code> und <code>rechnen</code> zu <code>berichten</code>. Die Zeile mit <code>edges</code> verbindet die Funktionen.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk <span class="im">import</span> Workflow</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk.workflow <span class="im">import</span> START</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -293,10 +420,22 @@ flowchart LR
 <p>Die drei Schritte sind bewusst klein:</p>
 <ul>
 <li><code>laden</code> liest die Zeilen aus der CSV-Datei und gibt sie als Liste zurück.</li>
-<li><code>rechnen</code> ruft für jeden Kanal das Werkzeug <code>kennzahlen</code> aus Kapitel 1 auf. Dieselbe Funktion ist im Agenten ein Werkzeug und im Workflow ein Schritt. Eine richtige Formel muss so nur einmal stimmen.</li>
+<li><code>rechnen</code> ruft für jeden Kanal <code>kennzahlen</code> aus Kapitel 1 als gewöhnliche Python-Funktion auf. Sie liest die Datei für jeden Kanal erneut. Damit verwenden Agent und Bericht dieselben Formeln.</li>
 <li><code>berichten</code> schreibt die Tabelle und nennt den Kanal mit den niedrigsten Kosten je Reservierung. Mit <code>yield Event(message=...)</code> erscheint der Text im Chat.</li>
 </ul>
-<p>So sieht der vollständige Morgenrot-Workflow aus. Er liegt in einer einzigen Datei <code>agent.py</code> im Ordner <code>morgenrot_workflow</code>, daneben eine <code>__init__.py</code> mit der Zeile <code>from . import agent</code>, genau wie beim Agenten aus Kapitel 1:</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Vollständiger Workflow für Morgenrot
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Der Code steht in <code>beispiele/morgenrot_workflow/agent.py</code>. Daneben liegt die Datei <code>__init__.py</code> mit der Zeile <code>from . import agent</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Ein Workflow aus festen Schritten: kein Modell, kein API-Schlüssel."""</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -327,32 +466,60 @@ flowchart LR
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> berichten(node_input: <span class="bu">list</span>[<span class="bu">dict</span>]):</span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Schreibt eine Tabelle und nennt den Kanal mit den niedrigsten Kosten je Reservierung."""</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    zeilen <span class="op">=</span> [<span class="st">"| Kanal | CTR | CPC | CR | Kosten je Reservierung |"</span>, <span class="st">"|---|---:|---:|---:|---:|"</span>]</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> node_input:</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        zeilen.append(</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"| </span><span class="sc">{</span>k[<span class="st">'kanal'</span>]<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span>zahl(k[<span class="st">'klickrate_prozent'</span>])<span class="sc">}</span><span class="ss"> % | </span><span class="sc">{</span>zahl(k[<span class="st">'klickpreis_eur'</span>])<span class="sc">}</span><span class="ss"> € "</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"| </span><span class="sc">{</span>zahl(k[<span class="st">'conversion_rate_prozent'</span>])<span class="sc">}</span><span class="ss"> % | </span><span class="sc">{</span>zahl(k[<span class="st">'kosten_je_reservierung_eur'</span>])<span class="sc">}</span><span class="ss"> € |"</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    guenstigster <span class="op">=</span> <span class="bu">min</span>(node_input, key<span class="op">=</span><span class="kw">lambda</span> k: k[<span class="st">"kosten_je_reservierung_eur"</span>])</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    zeilen.append(<span class="st">""</span>)</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    zeilen.append(<span class="ss">f"Günstigster Kanal je Reservierung: </span><span class="sc">{</span>guenstigster[<span class="st">'kanal'</span>]<span class="sc">}</span><span class="ss">. Quelle: daten/kampagne.csv"</span>)</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> Event(message<span class="op">=</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(zeilen))</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> Event(output<span class="op">=</span>node_input)</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>root_agent <span class="op">=</span> Workflow(name<span class="op">=</span><span class="st">"morgenrot_workflow"</span>, edges<span class="op">=</span>[(START, laden, rechnen, berichten)])</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Jede der drei Funktionen bekommt <code>node_input</code> und gibt etwas zurück. <code>laden</code> braucht seine Eingabe nicht, weil es immer dieselbe Datei liest. <code>zahl</code> ist nur eine Hilfsfunktion für das Dezimalkomma und steht deshalb nicht in <code>edges</code>. Im eigenen Projekt lautet der Import des Werkzeugs <code>from my_agent.tools import kennzahlen</code>.</p>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> node_input <span class="kw">or</span> <span class="bu">any</span>(<span class="st">"fehler"</span> <span class="kw">in</span> k <span class="cf">for</span> k <span class="kw">in</span> node_input):</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> Event(message<span class="op">=</span><span class="st">"Kein vollständiger Vergleich möglich. Bitte daten/kampagne.csv prüfen."</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    zeilen <span class="op">=</span> [<span class="st">"| Kanal | CTR | CPC | CR | Kosten je Reservierung |"</span>, <span class="st">"|---|---:|---:|---:|---:|"</span>]</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> node_input:</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        zeilen.append(</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"| </span><span class="sc">{</span>k[<span class="st">'kanal'</span>]<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span>zahl(k[<span class="st">'klickrate_prozent'</span>])<span class="sc">}</span><span class="ss"> % | </span><span class="sc">{</span>zahl(k[<span class="st">'klickpreis_eur'</span>])<span class="sc">}</span><span class="ss"> € "</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f"| </span><span class="sc">{</span>zahl(k[<span class="st">'conversion_rate_prozent'</span>])<span class="sc">}</span><span class="ss"> % | </span><span class="sc">{</span>zahl(k[<span class="st">'kosten_je_reservierung_eur'</span>])<span class="sc">}</span><span class="ss"> € |"</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    guenstigster <span class="op">=</span> <span class="bu">min</span>(node_input, key<span class="op">=</span><span class="kw">lambda</span> k: k[<span class="st">"kosten_je_reservierung_eur"</span>])</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    zeilen.append(<span class="st">""</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    zeilen.append(<span class="ss">f"Günstigster Kanal je Reservierung: </span><span class="sc">{</span>guenstigster[<span class="st">'kanal'</span>]<span class="sc">}</span><span class="ss">. Quelle: daten/kampagne.csv"</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> Event(message<span class="op">=</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(zeilen))</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> Event(output<span class="op">=</span>node_input)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>root_agent <span class="op">=</span> Workflow(name<span class="op">=</span><span class="st">"morgenrot_workflow"</span>, edges<span class="op">=</span>[(START, laden, rechnen, berichten)])</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Jede der drei Funktionen bekommt <code>node_input</code> und gibt etwas zurück. <code>laden</code> braucht seine Eingabe nicht, weil es immer dieselbe Datei liest. <code>zahl</code> ist nur eine Hilfsfunktion für das Dezimalkomma und steht deshalb nicht in <code>edges</code>. Im eigenen Projekt lautet der Import des Werkzeugs <code>from my_agent.tools import kennzahlen</code>. Der Pfad beginnt dort mit <code>Path(__file__).resolve().parents[1]</code>, weil der Ordner <code>beispiele</code> entfällt.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="was-der-morgenrot-workflow-ausgibt" class="level2">
 <h2 class="anchored" data-anchor-id="was-der-morgenrot-workflow-ausgibt">Was der Morgenrot-Workflow ausgibt</h2>
 <p>Mit den Morgenrot-Zahlen liefert der Workflow diese Ausgabe:</p>
-<pre class="text"><code>| Kanal | CTR | CPC | CR | Kosten je Reservierung |
-|---|---:|---:|---:|---:|
-| Suchanzeigen | 4,00 % | 0,60 € | 12,50 % | 4,80 € |
-| Instagram | 0,80 % | 0,18 € | 4,25 % | 4,24 € |
-
-Günstigster Kanal je Reservierung: Instagram. Quelle: daten/kampagne.csv</code></pre>
-<p>Ein zweiter Lauf liefert exakt dieselbe Tabelle, und genau das ist der Unterschied zum Agenten.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Kanal</th>
+<th style="text-align: right;">CTR</th>
+<th style="text-align: right;">CPC</th>
+<th style="text-align: right;">CR</th>
+<th style="text-align: right;">Kosten je Reservierung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Suchanzeigen</td>
+<td style="text-align: right;">4,00 %</td>
+<td style="text-align: right;">0,60 €</td>
+<td style="text-align: right;">12,50 %</td>
+<td style="text-align: right;">4,80 €</td>
+</tr>
+<tr class="even">
+<td>Instagram</td>
+<td style="text-align: right;">0,80 %</td>
+<td style="text-align: right;">0,18 €</td>
+<td style="text-align: right;">4,25 %</td>
+<td style="text-align: right;">4,24 €</td>
+</tr>
+</tbody>
+</table>
+<p>Günstigster Kanal je Reservierung: Instagram. Quelle: daten/kampagne.csv</p>
+<p>Der Bericht bleibt bei unveränderten Daten und Formeln gleich.</p>
 </section>
 <section id="übertragen-auf-das-eigene-projekt" class="level2">
 <h2 class="anchored" data-anchor-id="übertragen-auf-das-eigene-projekt">Übertragen auf das eigene Projekt</h2>
@@ -368,29 +535,64 @@ Günstigster Kanal je Reservierung: Instagram. Quelle: daten/kampagne.csv</code>
 ├── daten/
 │   └── kampagne.csv
 └── kontext/</code></pre>
-<p><strong>1. Workflow bauen lassen.</strong> Der Coding-Agent sieht das Morgenrot-Beispiel nicht. Deshalb beschreibt der Auftrag das Muster vollständig, also Ordner, Dateien, die drei Funktionen, die Kanten und die Importe:</p>
-<pre class="text prompt"><code>Lies my_agent/tools.py und daten/kampagne.csv. Lege den Ordner my_workflow neben my_agent an, mit den Dateien __init__.py und agent.py. In __init__.py steht nur die Zeile from . import agent. Baue in agent.py einen Workflow mit Google ADK 2 aus drei Funktionen, die jeweils den Parameter node_input haben: laden liest daten/kampagne.csv mit csv.DictReader und gibt die Zeilen als Liste zurück. rechnen bekommt diese Liste als node_input und ruft für jede Zeile die Funktion kennzahlen aus my_agent.tools mit dem Kanal auf. berichten bekommt die Ergebnisse als node_input, baut eine Markdown-Tabelle mit allen Kennzahlen aus der Rückgabe von kennzahlen und einen Satz mit dem günstigsten Kanal je Abschluss und der Quelle daten/kampagne.csv, und gibt den Text mit yield Event(message=text) aus. Am Ende steht root_agent = Workflow(name="my_workflow", edges=[(START, laden, rechnen, berichten)]). Importe: from google.adk import Event, Workflow und from google.adk.workflow import START. Ändere nichts in my_agent.</code></pre>
+<p><strong>1. Workflow bauen lassen.</strong> Der folgende Auftrag enthält alle Schritte für das eigene Projekt.</p>
+<pre class="text prompt"><code>Kontext: In my_agent/tools.py steht kennzahlen. Die Daten liegen in daten/kampagne.csv. Lies beide Dateien.
+
+Aufgabe: Lege neben my_agent den Ordner my_workflow mit __init__.py und agent.py an. Schreibe in __init__.py die Zeile from . import agent. Importiere in agent.py Event und Workflow aus google.adk, START aus google.adk.workflow und kennzahlen aus my_agent.tools.
+
+Format: Schreibe drei Funktionen mit dem Parameter node_input. laden liest die CSV mit csv.DictReader und gibt eine Liste zurück. Nutze Path(__file__).resolve().parents[1] als Projektordner. rechnen ruft kennzahlen für jeden Kanal auf. berichten erzeugt eine Markdown-Tabelle mit Kennzahlen, günstigstem Kanal je Abschluss und Quelle. Gib den Bericht mit yield Event(message=text) aus. Verbinde die Schritte mit root_agent = Workflow(name="my_workflow", edges=[(START, laden, rechnen, berichten)]).
+
+Prüfung: Teste den Workflow ohne Modell. Vergleiche die Werte mit kennzahlen und zeige Fehler verständlich an. Ändere nichts in my_agent.</code></pre>
 <p>Danach <code>my_workflow/agent.py</code> öffnen und mit dem Morgenrot-Code oben vergleichen. Es müssen die drei Funktionen und die Zeile mit <code>edges</code> darin stehen. Die Namen der Spalten dürfen anders heißen, weil sie aus dem eigenen Werkzeug kommen.</p>
 <p><strong>2. Ohne Chat prüfen.</strong> Der Workflow braucht kein Modell. Deshalb lassen sich die ersten beiden Schritte direkt im Terminal ausführen:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_workflow.agent import laden, rechnen; print(rechnen(laden('')))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_workflow.agent import laden, rechnen; print(rechnen(laden('')))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Die Ausgabe ist eine Liste mit einem Dictionary je Kanal. Die Werte müssen dieselben sein wie bei einem Aufruf von <code>kennzahlen</code> aus Kapitel 1.</p>
 <p><strong>3. Im Chat starten.</strong> Läuft noch ein Server aus Kapitel 1, diesen im Terminal mit Ctrl + C (Mac) oder Strg + C (Windows) stoppen. Dann neu starten:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run adk web</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die angezeigte Adresse öffnen und oben links <code>my_workflow</code> statt <code>my_agent</code> wählen. Eine beliebige Nachricht wie „Bericht“ startet den Lauf, die Nachricht selbst wird nicht ausgewertet. Im Chat erscheint die Tabelle. Unter <strong>Events</strong> steht jeder Knoten mit seiner Eingabe und Ausgabe, in der Reihenfolge <code>laden</code>, <code>rechnen</code>, <code>berichten</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run adk web</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Die angezeigte Adresse öffnen und oben links <code>my_workflow</code> statt <code>my_agent</code> wählen. Eine beliebige Nachricht wie „Bericht“ startet den Lauf, die Nachricht selbst wird nicht ausgewertet. Im Chat erscheint die Tabelle. Unter <strong>Events</strong> lässt sich der Lauf nachvollziehen. Die Reihenfolge ist <code>laden</code>, <code>rechnen</code>, <code>berichten</code>.</p>
 <p><strong>Prüfpunkt:</strong> Die Tabelle enthält alle Kanäle aus der eigenen CSV, und die Werte stimmen mit dem Werkzeug aus Kapitel 1 überein. Ein zweiter Lauf mit einer anderen Nachricht liefert dieselbe Tabelle. Wenn alles stimmt: committen und pushen.</p>
 </section>
 <section id="übung-ein-schritt-mehr" class="level2">
 <h2 class="anchored" data-anchor-id="übung-ein-schritt-mehr">Übung: ein Schritt mehr</h2>
 <p>Der Bericht soll zusätzlich eine Warnung ausgeben, wenn ein Kanal mehr als 5 Euro je Abschluss kostet. Dafür kommt zwischen <code>rechnen</code> und <code>berichten</code> ein neuer Schritt <code>pruefen</code>, der jedem Kanal ein Feld <code>warnung</code> (wahr oder falsch) hinzufügt. Ein Auftrag an den Coding-Agenten (Antigravity oder Copilot in VS Code) kann so lauten:</p>
-<pre class="text prompt"><code>Füge in my_workflow/agent.py zwischen rechnen und berichten einen Schritt pruefen ein. Er ergänzt bei jedem Kanal das Feld warnung, das wahr ist, wenn die Kosten je Abschluss größer als 5 Euro sind. berichten schreibt bei warnung ein „Achtung“ hinter den Kanal. Trage pruefen in edges ein. Ändere sonst nichts.</code></pre>
-<p><strong>Prüfen:</strong> Die Grenze so wählen, dass genau ein Kanal darüber liegt, zum Beispiel vorübergehend knapp unter dem teuersten Kanal. Dann muss genau bei diesem Kanal „Achtung“ erscheinen. Danach die Grenze auf 5 Euro zurücksetzen. Ein Schritt, der in <code>edges</code> fehlt, wird nie ausgeführt, auch wenn die Funktion im Code steht.</p>
+<pre class="text prompt"><code>Kontext: my_workflow/agent.py erzeugt den Bericht mit den Kosten je Abschluss.
+
+Aufgabe: Füge zwischen rechnen und berichten einen Schritt pruefen ein. Trage ihn in edges ein.
+
+Format: Ergänze für jeden Kanal das Feld warnung. Es ist wahr, wenn die Kosten je Abschluss größer als 5 Euro sind. berichten schreibt dann „Achtung“ hinter den Kanal.
+
+Prüfung: Teste 5,00 € ohne Warnung und 5,01 € mit Warnung. Ändere nur my_workflow/agent.py.</code></pre>
+<p><strong>Prüfpunkt.</strong> Bei den <a href="../kapitel/01-erster-agent.html#eigene-daten">Übungsdaten aus Kapitel 1</a> kostet ein Abschluss im Newsletter genau 5,00 € und auf Instagram rund 8,33 €. Nur Instagram erhält die Warnung. Bei den ursprünglichen Morgenrot-Daten bleiben beide Kanäle unter der Grenze.</p>
 <p><strong>Hängen geblieben?</strong> Wer 20 Minuten an derselben Stelle feststeckt, bucht einen <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.</p>
 </section>
 <section id="häufige-fehler" class="level2">
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
-<p><strong><code>TypeError</code> in einem Schritt.</strong> Der vorige Schritt gibt etwas anderes zurück, als der nächste erwartet, zum Beispiel eine einzelne Zahl statt einer Liste. Die Ausgabe jedes Knotens steht unter Events.</p>
-<p><strong>Der Bericht ist leer.</strong> <code>berichten</code> gibt seinen Text mit <code>return</code> statt mit <code>yield Event(message=...)</code> zurück.</p>
+<p><strong><code>TypeError</code> in einem Schritt.</strong> Der vorige Schritt gibt etwas anderes zurück, als der nächste erwartet, zum Beispiel eine einzelne Zahl statt einer Liste. Die Rückgaben von <code>laden</code> und <code>rechnen</code> lassen sich auch direkt im Terminal prüfen.</p>
+<p><strong>Der Bericht ist leer.</strong> Prüfen, ob <code>berichten</code> eine Chatnachricht mit <code>yield Event(message=...)</code> erzeugt.</p>
 <p><strong>Der neue Schritt läuft nicht.</strong> Er steht im Code, aber nicht in <code>edges</code>.</p>
+</section>
+<section id="verstehen-und-umsetzen" class="level2">
+<h2 class="anchored" data-anchor-id="verstehen-und-umsetzen">Verstehen und umsetzen</h2>
+<p><strong>Verständnisfrage</strong></p>
+<p>Warum ändert sich der Bericht bei einer anderen Nachricht im Chat nicht?</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Antwort
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>laden</code> verwendet den Nachrichtentext nicht. Der Knoten liest immer dieselbe Datei. Die folgenden Funktionen arbeiten nur mit den zurückgegebenen Daten.</p>
+</div>
+</div>
+</div>
+<p><strong>Semesterprojekt · W1</strong></p>
+<p>Ein eigener Workflow verbindet mindestens drei Schritte über <code>edges</code>. Er nutzt das eigene Werkzeug und gibt einen Bericht mit Tabelle und Quelle aus.</p>
 
 
 </section>
@@ -416,6 +618,19 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -816,13 +1031,13 @@ document.addEventListener("DOMContentLoaded", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../kapitel/01-erster-agent.html" class="pagination-link" aria-label="Der erste Agent mit einem Werkzeug">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></span>
+      <a href="../kapitel/01-erster-agent.html" class="pagination-link" aria-label="1 · Agent und Werkzeug">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">1 · Agent und Werkzeug</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../kapitel/03-webdienst.html" class="pagination-link" aria-label="Ein Werkzeug, das einen Webdienst abfragt">
-        <span class="nav-page-text"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../kapitel/04-gradio-app.html" class="pagination-link" aria-label="4 · Eine App mit Gradio">
+        <span class="nav-page-text"><span class="chapter-title">4 · Eine App mit Gradio</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -830,13 +1045,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Jan Kirenz, 2026</p>
+<p>© Jan Kirenz, 2026 · HdM Stuttgart</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/02-workflow.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
-<p>Python · Google ADK 2 · uv</p>
+<p><a href="https://github.com/kirenz/google-adk-2-marketing">Quellcode</a></p>
 </div>
   </div>
 </footer>

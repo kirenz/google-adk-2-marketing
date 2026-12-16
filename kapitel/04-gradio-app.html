@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Jan Kirenz">
 
-<title>Der Agent als App mit Gradio – Google ADK 2 im Marketing</title>
+<title>4 · Eine App mit Gradio – Google ADK 2 im Marketing</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,13 +60,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../kapitel/03-webdienst.html" rel="prev">
+<link href="../kapitel/03-webdienst.html" rel="next">
+<link href="../kapitel/02-workflow.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -73,23 +74,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-62578b7770ca10c31d269faba8c1b67e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e2d2f0db6b69ca515b4e9878f18cc40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Keine Treffer",
     "search-matching-documents-text": "Treffer",
@@ -104,75 +108,246 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Suchen"
   }
 }</script>
-<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Google ADK 2 im Marketing</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/04-gradio-app.html"><span class="chapter-title">Der Agent als App mit Gradio</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/04-gradio-app.html"><span class="chapter-title">4 · Eine App mit Gradio</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Google ADK 2 im Marketing</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Suchen"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worum es geht</span></a>
+ <span class="menu-text">Übersicht</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></a>
+  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1 · Agent und Werkzeug</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Workflow aus festen Schritten</span></a>
+  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2 · Workflow aus festen Schritten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a>
+  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">4 · Eine App mit Gradio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Der Agent als App mit Gradio</span></a>
+  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3 · Einen Webdienst abfragen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../kapitel/05-ergebnisse-pruefen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 · Ergebnisse prüfen</span></a>
   </div>
 </li>
     </ul>
@@ -182,59 +357,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+    <h2 id="toc-title">Auf dieser Seite</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#fünf-schritte-bis-zur-app" id="toc-fünf-schritte-bis-zur-app" class="nav-link active" data-scroll-target="#fünf-schritte-bis-zur-app">Fünf Schritte bis zur App</a></li>
   <li><a href="#gradio-installieren-und-ordner-anlegen" id="toc-gradio-installieren-und-ordner-anlegen" class="nav-link" data-scroll-target="#gradio-installieren-und-ordner-anlegen">Gradio installieren und Ordner anlegen</a></li>
-  <li><a href="#schritt-1-eine-funktion-wird-zur-seite-im-browser" id="toc-schritt-1-eine-funktion-wird-zur-seite-im-browser" class="nav-link" data-scroll-target="#schritt-1-eine-funktion-wird-zur-seite-im-browser">Schritt 1: Eine Funktion wird zur Seite im Browser</a>
-  <ul class="collapse">
-  <li><a href="#gradio-laden" id="toc-gradio-laden" class="nav-link" data-scroll-target="#gradio-laden">Gradio laden</a></li>
-  <li><a href="#die-funktion" id="toc-die-funktion" class="nav-link" data-scroll-target="#die-funktion">Die Funktion</a></li>
-  <li><a href="#die-seite" id="toc-die-seite" class="nav-link" data-scroll-target="#die-seite">Die Seite</a></li>
-  <li><a href="#der-event-listener" id="toc-der-event-listener" class="nav-link" data-scroll-target="#der-event-listener">Der Event-Listener</a></li>
-  <li><a href="#die-app-starten" id="toc-die-app-starten" class="nav-link" data-scroll-target="#die-app-starten">Die App starten</a></li>
-  </ul></li>
-  <li><a href="#schritt-2-mehrere-eingaben-mehrere-ausgaben" id="toc-schritt-2-mehrere-eingaben-mehrere-ausgaben" class="nav-link" data-scroll-target="#schritt-2-mehrere-eingaben-mehrere-ausgaben">Schritt 2: Mehrere Eingaben, mehrere Ausgaben</a>
-  <ul class="collapse">
-  <li><a href="#eine-funktion-mit-drei-parametern" id="toc-eine-funktion-mit-drei-parametern" class="nav-link" data-scroll-target="#eine-funktion-mit-drei-parametern">Eine Funktion mit drei Parametern</a></li>
-  <li><a href="#komponenten-nebeneinander" id="toc-komponenten-nebeneinander" class="nav-link" data-scroll-target="#komponenten-nebeneinander">Komponenten nebeneinander</a></li>
-  <li><a href="#mehrere-werte-im-event-listener" id="toc-mehrere-werte-im-event-listener" class="nav-link" data-scroll-target="#mehrere-werte-im-event-listener">Mehrere Werte im Event-Listener</a></li>
-  </ul></li>
-  <li><a href="#schritt-3-ein-chatfenster" id="toc-schritt-3-ein-chatfenster" class="nav-link" data-scroll-target="#schritt-3-ein-chatfenster">Schritt 3: Ein Chatfenster</a>
-  <ul class="collapse">
-  <li><a href="#der-verlauf-als-liste-von-nachrichten" id="toc-der-verlauf-als-liste-von-nachrichten" class="nav-link" data-scroll-target="#der-verlauf-als-liste-von-nachrichten">Der Verlauf als Liste von Nachrichten</a></li>
-  <li><a href="#die-funktion-1" id="toc-die-funktion-1" class="nav-link" data-scroll-target="#die-funktion-1">Die Funktion</a></li>
-  <li><a href="#enter-als-auslöser" id="toc-enter-als-auslöser" class="nav-link" data-scroll-target="#enter-als-auslöser">Enter als Auslöser</a></li>
-  </ul></li>
-  <li><a href="#schritt-4-den-agenten-anschließen" id="toc-schritt-4-den-agenten-anschließen" class="nav-link" data-scroll-target="#schritt-4-den-agenten-anschließen">Schritt 4: Den Agenten anschließen</a>
-  <ul class="collapse">
-  <li><a href="#was-zwischen-browser-und-agent-passiert" id="toc-was-zwischen-browser-und-agent-passiert" class="nav-link" data-scroll-target="#was-zwischen-browser-und-agent-passiert">Was zwischen Browser und Agent passiert</a></li>
-  <li><a href="#die-datei-app.py" id="toc-die-datei-app.py" class="nav-link" data-scroll-target="#die-datei-app.py">Die Datei app.py</a></li>
-  <li><a href="#schlüssel-und-agent-laden" id="toc-schlüssel-und-agent-laden" class="nav-link" data-scroll-target="#schlüssel-und-agent-laden">Schlüssel und Agent laden</a></li>
-  <li><a href="#runner-und-namen" id="toc-runner-und-namen" class="nav-link" data-scroll-target="#runner-und-namen">Runner und Namen</a></li>
-  <li><a href="#eine-funktion-die-warten-kann" id="toc-eine-funktion-die-warten-kann" class="nav-link" data-scroll-target="#eine-funktion-die-warten-kann">Eine Funktion, die warten kann</a></li>
-  <li><a href="#eine-sitzung-je-browser-tab" id="toc-eine-sitzung-je-browser-tab" class="nav-link" data-scroll-target="#eine-sitzung-je-browser-tab">Eine Sitzung je Browser-Tab</a></li>
-  <li><a href="#frage-zeigen-und-verpacken" id="toc-frage-zeigen-und-verpacken" class="nav-link" data-scroll-target="#frage-zeigen-und-verpacken">Frage zeigen und verpacken</a></li>
-  <li><a href="#events-abholen" id="toc-events-abholen" class="nav-link" data-scroll-target="#events-abholen">Events abholen</a></li>
-  <li><a href="#die-oberfläche" id="toc-die-oberfläche" class="nav-link" data-scroll-target="#die-oberfläche">Die Oberfläche</a></li>
-  </ul></li>
-  <li><a href="#schritt-5-zwischenstände-mit-yield" id="toc-schritt-5-zwischenstände-mit-yield" class="nav-link" data-scroll-target="#schritt-5-zwischenstände-mit-yield">Schritt 5: Zwischenstände mit yield</a>
-  <ul class="collapse">
-  <li><a href="#die-app-starten-1" id="toc-die-app-starten-1" class="nav-link" data-scroll-target="#die-app-starten-1">Die App starten</a></li>
-  </ul></li>
+  <li><a href="#schritt-1-eine-funktion-wird-zur-seite-im-browser" id="toc-schritt-1-eine-funktion-wird-zur-seite-im-browser" class="nav-link" data-scroll-target="#schritt-1-eine-funktion-wird-zur-seite-im-browser">Schritt 1: Eine Funktion wird zur Seite im Browser</a></li>
+  <li><a href="#schritt-2-mehrere-eingaben-mehrere-ausgaben" id="toc-schritt-2-mehrere-eingaben-mehrere-ausgaben" class="nav-link" data-scroll-target="#schritt-2-mehrere-eingaben-mehrere-ausgaben">Schritt 2: Mehrere Eingaben, mehrere Ausgaben</a></li>
+  <li><a href="#schritt-3-ein-chatfenster" id="toc-schritt-3-ein-chatfenster" class="nav-link" data-scroll-target="#schritt-3-ein-chatfenster">Schritt 3: Ein Chatfenster</a></li>
+  <li><a href="#schritt-4-den-agenten-anschließen" id="toc-schritt-4-den-agenten-anschließen" class="nav-link" data-scroll-target="#schritt-4-den-agenten-anschließen">Schritt 4: Den Agenten anschließen</a></li>
+  <li><a href="#schritt-5-zwischenstände-mit-yield" id="toc-schritt-5-zwischenstände-mit-yield" class="nav-link" data-scroll-target="#schritt-5-zwischenstände-mit-yield">Schritt 5: Zwischenstände mit yield</a></li>
   <li><a href="#übung-zwei-tabs-eine-folgefrage" id="toc-übung-zwei-tabs-eine-folgefrage" class="nav-link" data-scroll-target="#übung-zwei-tabs-eine-folgefrage">Übung: zwei Tabs, eine Folgefrage</a></li>
   <li><a href="#übertragen-auf-das-eigene-unternehmen" id="toc-übertragen-auf-das-eigene-unternehmen" class="nav-link" data-scroll-target="#übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</a></li>
   <li><a href="#häufige-fehler" id="toc-häufige-fehler" class="nav-link" data-scroll-target="#häufige-fehler">Häufige Fehler</a></li>
+  <li><a href="#verstehen-und-umsetzen" id="toc-verstehen-und-umsetzen" class="nav-link" data-scroll-target="#verstehen-und-umsetzen">Verstehen und umsetzen</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/04-gradio-app.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Der Agent als App mit Gradio</span></h1>
+<h1 class="title"><span class="chapter-title">4 · Eine App mit Gradio</span></h1>
 </div>
 
 
@@ -251,64 +397,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Die Gründerinnen von Morgenrot sollen den Agenten selbst fragen können. <code>uv run adk web</code> ist dafür das falsche Werkzeug: Die Oberfläche zeigt Events, Sitzungen und eine Agentenauswahl, also alles, was beim Bauen hilft und beim Nutzen stört.</p>
-<p>Eine eigene App zeigt nur ein Chatfenster mit Titel, Beispielfrage und den Antworten des Agenten. Gradio ist eine Python-Bibliothek (ein Paket mit fertigem Code), die solche Oberflächen aus wenigen Zeilen Python baut. Der Agent bleibt dabei unverändert.</p>
-<p><strong>Ziel:</strong> Eine Datei <code>app.py</code> im eigenen Projekt startet mit <code>uv run gradio app.py</code> ein Chatfenster im Browser, gibt jede Frage an den eigenen <code>root_agent</code> weiter und zeigt dessen Werkzeugaufrufe und Antwort.</p>
-<p><strong>Voraussetzung:</strong> Kapitel 1 ist erledigt, der eigene Agent antwortet in <code>uv run adk web</code> und ruft dabei sein Werkzeug auf. Python-Kenntnisse sind nicht nötig, jede Zeile wird erklärt.</p>
+<p><span class="lead">„Welcher Kanal bringt günstigere Reservierungen?“ Die Gründerinnen von Morgenrot möchten die Frage im Browser stellen und sehen, wie der Agent an seine Zahlen kommt.</span></p>
+<p><strong>Gradio</strong> ist eine Python-Bibliothek für Benutzeroberflächen. Aus dem Agenten aus <a href="../kapitel/01-erster-agent.html">Kapitel 1</a> wird mit einer zusätzlichen Datei <code>app.py</code> eine lokale Chat-App. Sie zeigt die Frage, die Werkzeugaufrufe und die Antwort. Für die genaue Prüfung der Werkzeugrückgaben gibt es weiterhin <code>uv run adk web</code>.</p>
 <section id="fünf-schritte-bis-zur-app" class="level2">
 <h2 class="anchored" data-anchor-id="fünf-schritte-bis-zur-app">Fünf Schritte bis zur App</h2>
-<p>Bisher hat der Coding-Agent den Code geschrieben. In diesem Kapitel entsteht der Code der ersten drei Schritte von Hand. Jeder Schritt ist eine kleine Datei, die sofort im Browser läuft.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Schritt</th>
-<th>Datei</th>
-<th>Was im Browser erscheint</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td><code>gradio_lernen/hallo.py</code></td>
-<td>ein Feld für den Namen, ein Button, eine Begrüßung</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td><code>gradio_lernen/kennzahlen.py</code></td>
-<td>ein Rechner für die Kosten je Klick und je Reservierung</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td><code>gradio_lernen/chat.py</code></td>
-<td>ein Chatfenster, das jede Frage wiederholt</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td><code>app.py</code></td>
-<td>ein Chatfenster, in dem der eigene Agent antwortet</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td><code>app.py</code></td>
-<td>Frage, Werkzeugaufruf und Antwort erscheinen nacheinander</td>
-</tr>
-</tbody>
-</table>
-<p>Die drei Lerndateien tippen Sie Zeile für Zeile ab. Beim Tippen fällt jede Zeile einmal auf, auch die Einrückung am Zeilenanfang. <code>app.py</code> ist länger und wird kopiert.</p>
-<p>Gradio kennt auch <code>gr.ChatInterface</code>, das ein fertiges Chatfenster in einer Zeile baut. Dieses Kapitel nutzt stattdessen <code>gr.Blocks</code>, weil dort jedes Element der Seite als eigene Zeile im Code steht. Grundlage ist die Anleitung <a href="https://www.gradio.app/guides/blocks-and-event-listeners">Blocks and Event Listeners</a> von Gradio.</p>
+<p>Die ersten drei Dateien entstehen Zeile für Zeile von Hand. Die vierte Datei lässt sich komplett kopieren.</p>
+<ol type="1">
+<li><a href="#schritt-1-eine-funktion-wird-zur-seite-im-browser">Begrüßung</a> · Ein Klick startet eine Funktion.</li>
+<li><a href="#schritt-2-mehrere-eingaben-mehrere-ausgaben">Rechner</a> · Drei Eingaben ergeben zwei Kennzahlen.</li>
+<li><a href="#schritt-3-ein-chatfenster">Chatfenster</a> · Ein Echo zeigt den bisherigen Verlauf.</li>
+<li><a href="#schritt-4-den-agenten-anschließen">Agent</a> · Der eigene Agent übernimmt die Antwort.</li>
+<li><a href="#schritt-5-zwischenstände-mit-yield">Zwischenstände</a> · Der Chat zeigt, wann der Agent ein Werkzeug aufruft.</li>
+</ol>
 </section>
 <section id="gradio-installieren-und-ordner-anlegen" class="level2">
 <h2 class="anchored" data-anchor-id="gradio-installieren-und-ordner-anlegen">Gradio installieren und Ordner anlegen</h2>
-<p>Gradio wird wie Google ADK mit uv installiert. Im Terminal der IDE, im Projektordner:</p>
+<p><strong>Übung in <a href="https://kirenz.github.io/genai-web-analytics-ws2627/wochen/w11.html">Termin 11</a>.</strong> Die Vorlage <code>gwa26-gradio-start</code> enthält den Beispielagenten von Morgenrot. Nach der Einrichtung mit <code>uv sync</code> und <code>my_agent/.env</code> geht es direkt mit Schritt 1 weiter. Bereits vorhandene Lerndateien lassen sich im Editor öffnen.</p>
+<p><strong>Semesterprojekt.</strong> Für die <a href="https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html">Bewertung</a> zählt das eigene Repository <code>gwa26-agent-&lt;nachname&gt;</code>. Der eigene Agent muss in <code>uv run adk web</code> antworten und sein Werkzeug aufrufen. Wer die Übung schon abgeschlossen hat, kann anschließend <a href="#übertragen-auf-das-eigene-unternehmen">die App übertragen</a>.</p>
+<p>Im Terminal des eigenen Projekts Gradio installieren, falls es in <code>pyproject.toml</code> fehlt.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add gradio</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die Lerndateien kommen in einen eigenen Ordner <code>gradio_lernen</code>:</p>
+<p>Für die drei Lerndateien bei Bedarf den Ordner anlegen.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> gradio_lernen</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nach diesem Kapitel sieht der Projektordner so aus. Neu sind der Ordner <code>gradio_lernen</code> und die Datei <code>app.py</code>, beide direkt im Projektordner neben <code>my_agent</code>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wo liegen die Dateien?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <pre class="text"><code>gwa26-agent-&lt;nachname&gt;/
 ├── AGENTS.md
 ├── app.py               Schritte 4 und 5: der eigene Agent im Chatfenster
@@ -325,13 +446,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 │   ├── agent.py         root_agent, bleibt unverändert
 │   └── tools.py
 └── pyproject.toml       enthält nach uv add gradio auch gradio</code></pre>
-<p><code>app.py</code> liegt bewusst außerhalb von <code>my_agent</code>. So bleibt der Agentenordner, wie er ist, und <code>uv run adk web</code> funktioniert weiter wie bisher. Im Morgenrot-Beispiel liegen die Dateien unter <code>beispiele/gradio_lernen/</code> und <code>beispiele/app.py</code>.</p>
-<p><strong>Prüfen:</strong> In <code>pyproject.toml</code> steht unter <code>dependencies</code> eine Zeile mit <code>gradio</code>. Im Explorer der IDE steht <code>gradio_lernen</code> auf derselben Ebene wie <code>my_agent</code>.</p>
+<p>Der Ausschnitt zeigt die Dateien für die App. Weitere Projektordner wie <code>my_workflow</code> bleiben erhalten.</p>
+</div>
+</div>
+</div>
+<p><strong>Prüfpunkt</strong></p>
+<p>In <code>pyproject.toml</code> steht <code>gradio</code> unter <code>dependencies</code>. Die Ordner <code>gradio_lernen</code> und <code>my_agent</code> liegen nebeneinander.</p>
 </section>
 <section id="schritt-1-eine-funktion-wird-zur-seite-im-browser" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-1-eine-funktion-wird-zur-seite-im-browser">Schritt 1: Eine Funktion wird zur Seite im Browser</h2>
-<p>Eine Gradio-App mit Blocks hat drei Bausteine: eine Funktion, die rechnet, Komponenten, die auf der Seite erscheinen, und einen Event-Listener, der beide verbindet. Das erste Beispiel zeigt alle drei an einer sehr kleinen App: Name eingeben, Button klicken, Begrüßung lesen.</p>
-<p>Im Explorer der IDE im Ordner <code>gradio_lernen</code> eine neue Datei <code>hallo.py</code> anlegen (Rechtsklick auf den Ordner, „Neue Datei“) und diesen Code abtippen:</p>
+<p>Gradio verbindet drei Bausteine. <strong>Komponenten</strong> zeigen Felder und Buttons an. Eine <strong>Funktion</strong> verarbeitet den eingegebenen Namen. Der <strong>Event-Listener</strong> legt fest, welche Funktion beim Klick startet und wo das Ergebnis erscheint.</p>
+<p>In <code>gradio_lernen/hallo.py</code> den folgenden Code eintragen.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -351,7 +476,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die Erläuterung geht die Datei von oben nach unten durch.</p>
+<p>Beim Klick auf „Begrüßen“ liest Gradio den Wert aus <code>eingabe</code> und ruft <code>begruessen</code> auf. Das Ergebnis erscheint in <code>ausgabe</code>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wie hängen Funktion, Eingabefeld und Button zusammen?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <section id="gradio-laden" class="level3">
 <h3 class="anchored" data-anchor-id="gradio-laden">Gradio laden</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
@@ -368,7 +505,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><code>def</code> leitet die Funktion ein, <code>begruessen</code> ist ihr Name.</li>
 <li><code>name</code> in den Klammern ist ein Parameter, also ein Platzhalter. Beim Aufruf steht dort der Wert, den die Funktion bekommt, zum Beispiel <code>"Lena"</code>.</li>
-<li>Der Doppelpunkt am Zeilenende kündigt den Inhalt der Funktion an. Dieser Inhalt ist um vier Leerzeichen eingerückt. Python erkennt an der Einrückung, welche Zeilen zur Funktion gehören.</li>
+<li>Der Doppelpunkt am Zeilenende kündigt den Inhalt der Funktion an. In diesem Beispiel ist der Inhalt um vier Leerzeichen eingerückt. Python erkennt an der Einrückung, welche Zeilen zur Funktion gehören.</li>
 <li><code>return</code> gibt das Ergebnis zurück und beendet die Funktion.</li>
 <li><code>f"Hallo, {name}!"</code> ist ein f-String wie in der Instruction aus Kapitel 1: An der Stelle in geschweiften Klammern setzt Python den Wert von <code>name</code> ein. Für <code>"Lena"</code> ergibt sich <code>"Hallo, Lena!"</code>.</li>
 </ul>
@@ -404,68 +541,85 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Der Aufruf ist auf mehrere Zeilen verteilt, eine Angabe je Zeile. Innerhalb von Klammern erlaubt Python Zeilenumbrüche, auch das Komma nach der letzten Angabe ist erlaubt.</li>
 <li><code>button.click(</code> ist eingerückt, weil der Event-Listener zur App gehört.</li>
 </ul>
-<p>Beim Klick läuft damit Folgendes ab:</p>
+<p>So verarbeitet die App den Namen „Lena“.</p>
 <ol type="1">
 <li>Gradio liest den Text aus <code>eingabe</code>, etwa „Lena“.</li>
 <li>Gradio ruft <code>begruessen</code> mit diesem Text auf.</li>
 <li>Gradio schreibt den Rückgabewert „Hallo, Lena!“ in <code>ausgabe</code>.</li>
 </ol>
+<p>Die letzte Zeile <code>demo.launch()</code> steht außerhalb des Blocks. Beim direkten Start mit Python startet sie den lokalen Webserver. Der Befehl <code>uv run gradio</code> lädt die App im Entwicklungsmodus nach jeder Änderung automatisch neu.</p>
+<p>Grundlage ist die Anleitung <a href="https://www.gradio.app/guides/blocks-and-event-listeners">Blocks and Event Listeners</a> von Gradio.</p>
 </section>
+</div>
+</div>
+</div>
 <section id="die-app-starten" class="level3">
 <h3 class="anchored" data-anchor-id="die-app-starten">Die App starten</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die letzte Zeile ist nicht eingerückt und steht damit außerhalb des Blocks. <code>demo.launch()</code> startet die App als kleinen Webserver auf dem eigenen Rechner.</p>
-<p>Gestartet wird die Datei im Terminal der IDE, im Projektordner:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run gradio gradio_lernen/hallo.py</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>uv run</code> führt den Befehl in der Umgebung des Projekts aus, in der Gradio installiert ist. Der Befehl <code>gradio</code> startet die App im Reload-Modus: Nach jedem Speichern der Datei lädt Gradio die App neu.</p>
-<p>Im Terminal erscheint die Zeile <code>* Running on local URL:  http://127.0.0.1:7860</code>. Diese Adresse im Browser öffnen.</p>
-<p><code>127.0.0.1</code> steht für den eigenen Rechner. <code>7860</code> ist der Port, eine Nummer, über die der Browser genau diese App erreicht. Der Port ist sozusagen die „Zimmernummer“ der App auf dem Rechner.</p>
-<p>Gestoppt wird die App im Terminal mit Ctrl + C. Vor dem Start der nächsten Datei wird die laufende App so beendet.</p>
-<p><strong>Prüfen:</strong></p>
+<p>Im Terminal des Projektordners die Datei starten.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run gradio gradio_lernen/hallo.py</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Die Adresse aus dem Terminal im Browser öffnen, meist <code>http://127.0.0.1:7860</code>. Die Adresse <code>127.0.0.1</code> bezeichnet den eigenen Rechner. Die Zahl dahinter ist der Port, über den die App erreichbar ist.</p>
 <ol type="1">
-<li>In das Feld „Name“ einen Namen eintippen und auf „Begrüßen“ klicken. Im Feld „Begrüßung“ erscheint „Hallo, Lena!“ mit dem eingegebenen Namen.</li>
-<li>In <code>hallo.py</code> das Wort „Hallo“ durch „Guten Tag“ ersetzen und speichern. Im Terminal erscheint <code>Changes detected in:</code> mit dem Dateinamen, und der Browser lädt die Seite neu.</li>
-<li>Den Namen erneut eintippen und klicken. Die Begrüßung lautet jetzt „Guten Tag, Lena!“.</li>
+<li>„Lena“ eingeben und auf „Begrüßen“ klicken.</li>
+<li>In <code>hallo.py</code> das Wort „Hallo“ durch „Guten Tag“ ersetzen und speichern.</li>
+<li>Nach dem automatischen Neuladen die Eingabe wiederholen.</li>
 </ol>
+<p><strong>Prüfpunkt</strong></p>
+<p>Zuerst erscheint „Hallo, Lena!“, danach „Guten Tag, Lena!“.</p>
+<p>Vor jedem Wechsel zur nächsten Datei die laufende App im Terminal mit Strg + C stoppen (Mac: Control + C).</p>
 </section>
 </section>
 <section id="schritt-2-mehrere-eingaben-mehrere-ausgaben" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-2-mehrere-eingaben-mehrere-ausgaben">Schritt 2: Mehrere Eingaben, mehrere Ausgaben</h2>
-<p>Der zweite Schritt rechnet mit den Zahlen aus <code>daten/kampagne.csv</code>. Die App nimmt Kosten, Klicks und Reservierungen eines Kanals an und gibt zwei Kennzahlen zurück: die Kosten je Klick (Klickpreis) und die Kosten je Reservierung.</p>
-<p>Neue Datei <code>gradio_lernen/kennzahlen.py</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rechnen(kosten, klicks, reservierungen):</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    je_klick <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> klicks, <span class="dv">2</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    je_reservierung <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> reservierungen, <span class="dv">2</span>)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> je_klick, je_reservierung</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"## Kennzahlen eines Werbekanals"</span>)</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        feld_kosten <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Kosten in €"</span>)</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        feld_klicks <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Klicks"</span>)</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        feld_reservierungen <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Reservierungen"</span>)</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    button <span class="op">=</span> gr.Button(<span class="st">"Berechnen"</span>)</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>        feld_je_klick <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"€ je Klick"</span>)</span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        feld_je_reservierung <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"€ je Reservierung"</span>)</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>rechnen,</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[feld_kosten, feld_klicks, feld_reservierungen],</span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[feld_je_klick, feld_je_reservierung],</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Für die Instagram-Kampagne stehen in der <a href="../daten/kampagne.csv">Beispieldatei</a> 216 € Kosten, 1.200 Klicks und 51 Reservierungen. Der Rechner übernimmt die Werte aus drei Eingabefeldern. Er liest die Datei selbst nicht ein. Ein Klick auf das Bild öffnet den Rechner als Screenshot in Originalgröße.</p>
+<p><strong>Die Reihenfolge entscheidet.</strong> Gradio übergibt die Werte aus <code>inputs</code> der Reihe nach an die Parameter der Funktion. Sind Klicks und Reservierungen vertauscht, erscheinen die beiden Kennzahlen im jeweils falschen Feld. Python meldet dabei keinen Fehler.</p>
+<div data-lesson="gradio"></div>
+<script src="../lernbeispiele.js" defer=""></script>
+<p>In <code>gradio_lernen/kennzahlen.py</code> den folgenden Code eintragen.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rechnen(kosten, klicks, reservierungen):</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    je_klick <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> klicks, <span class="dv">2</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    je_reservierung <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> reservierungen, <span class="dv">2</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> je_klick, je_reservierung</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"## Kennzahlen eines Werbekanals"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        feld_kosten <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Kosten in €"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        feld_klicks <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Klicks"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        feld_reservierungen <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Reservierungen"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    button <span class="op">=</span> gr.Button(<span class="st">"Berechnen"</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        feld_je_klick <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"€ je Klick"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        feld_je_reservierung <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"€ je Reservierung"</span>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>rechnen,</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[feld_kosten, feld_klicks, feld_reservierungen],</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[feld_je_klick, feld_je_reservierung],</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wie ordnet Gradio drei Eingaben und zwei Ergebnisse zu?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <section id="eine-funktion-mit-drei-parametern" class="level3">
 <h3 class="anchored" data-anchor-id="eine-funktion-mit-drei-parametern">Eine Funktion mit drei Parametern</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rechnen(kosten, klicks, reservierungen):</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    je_klick <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> klicks, <span class="dv">2</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    je_reservierung <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> reservierungen, <span class="dv">2</span>)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> je_klick, je_reservierung</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rechnen(kosten, klicks, reservierungen):</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    je_klick <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> klicks, <span class="dv">2</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    je_reservierung <span class="op">=</span> <span class="bu">round</span>(kosten <span class="op">/</span> reservierungen, <span class="dv">2</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> je_klick, je_reservierung</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Die Funktion hat drei Parameter, getrennt durch Kommas.</li>
 <li><code>/</code> teilt. <code>kosten / klicks</code> sind also die Kosten je Klick.</li>
@@ -476,11 +630,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="komponenten-nebeneinander" class="level3">
 <h3 class="anchored" data-anchor-id="komponenten-nebeneinander">Komponenten nebeneinander</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"## Kennzahlen eines Werbekanals"</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        feld_kosten <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Kosten in €"</span>)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        feld_klicks <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Klicks"</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        feld_reservierungen <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Reservierungen"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"## Kennzahlen eines Werbekanals"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> gr.Row():</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        feld_kosten <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Kosten in €"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        feld_klicks <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Klicks"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        feld_reservierungen <span class="op">=</span> gr.Number(label<span class="op">=</span><span class="st">"Reservierungen"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>gr.Markdown</code> zeigt Text auf der Seite, formatiert mit Markdown. <code>##</code> macht daraus eine Überschrift. Der Text bekommt keinen Variablennamen, weil ihn später nichts anspricht.</li>
 <li><code>gr.Number</code> ist ein Feld für Zahlen.</li>
@@ -491,53 +645,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="mehrere-werte-im-event-listener" class="level3">
 <h3 class="anchored" data-anchor-id="mehrere-werte-im-event-listener">Mehrere Werte im Event-Listener</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>rechnen,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[feld_kosten, feld_klicks, feld_reservierungen],</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[feld_je_klick, feld_je_reservierung],</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>    button.click(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>rechnen,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[feld_kosten, feld_klicks, feld_reservierungen],</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[feld_je_klick, feld_je_reservierung],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Mehrere Komponenten stehen in einer Liste. Eine Liste steht in eckigen Klammern, die Einträge sind durch Kommas getrennt.</li>
 <li>Gradio liest die Werte aus <code>inputs</code> in dieser Reihenfolge und übergibt sie in derselben Reihenfolge an die Parameter: den ersten an <code>kosten</code>, den zweiten an <code>klicks</code>, den dritten an <code>reservierungen</code>.</li>
-<li>Gradio ordnet nach Position, nicht nach Namen. Deshalb dürfen die Komponenten <code>feld_kosten</code> heißen und der Parameter <code>kosten</code>. Die Vorsilbe <code>feld_</code> zeigt an, dass ein Element der Seite gemeint ist.</li>
+<li>Gradio ordnet die Komponenten nach ihrer Position zu. Die erste Komponente heißt hier <code>feld_kosten</code> und der erste Parameter <code>kosten</code>. Die Vorsilbe <code>feld_</code> zeigt an, dass ein Element der Seite gemeint ist.</li>
 <li>Die zwei Rückgabewerte gehen ebenso der Reihe nach an <code>outputs</code>: der erste in <code>feld_je_klick</code>, der zweite in <code>feld_je_reservierung</code>.</li>
 </ul>
-<p>Eine vertauschte Reihenfolge führt zu falschen Zahlen ohne Fehlermeldung. Stehen in <code>inputs</code> Klicks und Reservierungen vertauscht, rechnet die Funktion 216 ÷ 51 als Kosten je Klick und 216 ÷ 1.200 als Kosten je Reservierung. Der Rechner zeigt dann 4.24 und 0.18, also genau die vertauschten Werte.</p>
-<p><strong>Prüfen:</strong> Die App mit <code>uv run gradio gradio_lernen/kennzahlen.py</code> starten und die Zahlen von Instagram eintragen: Kosten 216, Klicks 1200, Reservierungen 51. Nach dem Klick auf „Berechnen“ steht im Feld „€ je Klick“ 0.18 und im Feld „€ je Reservierung“ 4.24. Für Suchanzeigen (384, 640, 80) ergeben sich 0.6 und 4.8.</p>
-<p>Gradio zeigt Zahlen wie Python mit Dezimalpunkt, 0.18 bedeutet also 0,18 €.</p>
-<p>Der Rechner macht dieselbe Rechnung wie das Werkzeug <code>kennzahlen</code> aus Kapitel 1: Klickpreis = Kosten ÷ Klicks, Kosten je Reservierung = Kosten ÷ Reservierungen. Der Unterschied liegt darin, wer die Funktion startet.</p>
-<p>Im Rechner startet der Klick auf den Button die Funktion <code>rechnen</code>, und ein Mensch tippt die Zahlen ein. Im Agenten entscheidet das Modell, ob <code>kennzahlen</code> läuft und mit welchem Kanal.</p>
 </section>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>Die App mit <code>uv run gradio gradio_lernen/kennzahlen.py</code> starten.</li>
+<li>In die Felder für Kosten, Klicks und Reservierungen <code>216</code>, <code>1200</code> und <code>51</code> eintragen.</li>
+<li>Auf „Berechnen“ klicken.</li>
+</ol>
+<p><strong>Prüfpunkt</strong></p>
+<p>Der Klick kostet 0,18 € (216 ÷ 1.200), die Reservierung rund 4,24 € (216 ÷ 51). Je nach Browsersprache erscheinen die Zahlen mit Dezimalkomma oder Dezimalpunkt. Bei den Suchanzeigen (384 €, 640 Klicks, 80 Reservierungen) ergeben sich 0,60 € und 4,80 €.</p>
+<p>Beim Rechner löst ein Klick die Berechnung aus. Beim Agenten entscheidet das Modell, ob es <code>kennzahlen</code> anfordert und für welchen Kanal.</p>
 </section>
 <section id="schritt-3-ein-chatfenster" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-3-ein-chatfenster">Schritt 3: Ein Chatfenster</h2>
-<p>Ein Chatfenster ist in Gradio eine Komponente wie ein Textfeld. Der dritte Schritt baut ein Chatfenster, das noch ohne Agent auskommt: Es wiederholt jede Frage. An diesem Echo lässt sich sehen, wie ein Chatverlauf aufgebaut ist.</p>
-<p>Neue Datei <code>gradio_lernen/chat.py</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> antworten(nachricht, verlauf):</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    antwort <span class="op">=</span> <span class="ss">f"Sie haben gefragt: </span><span class="sc">{</span>nachricht<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">""</span>, verlauf</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    chatbot <span class="op">=</span> gr.Chatbot(label<span class="op">=</span><span class="st">"Chat"</span>)</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Ihre Frage"</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Was muss ein Chatfenster können, bevor der Agent dazukommt? Es muss die neue Frage anzeigen, das Eingabefeld leeren und den bisherigen Verlauf behalten. Zum Ausprobieren wiederholt die App jede Frage.</p>
+<p>In <code>gradio_lernen/chat.py</code> den folgenden Code eintragen.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> antworten(nachricht, verlauf):</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    antwort <span class="op">=</span> <span class="ss">f"Sie haben gefragt: </span><span class="sc">{</span>nachricht<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">""</span>, verlauf</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    chatbot <span class="op">=</span> gr.Chatbot(label<span class="op">=</span><span class="st">"Chat"</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Ihre Frage"</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wie wächst der Chatverlauf mit jeder Eingabe?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <section id="der-verlauf-als-liste-von-nachrichten" class="level3">
 <h3 class="anchored" data-anchor-id="der-verlauf-als-liste-von-nachrichten">Der Verlauf als Liste von Nachrichten</h3>
 <p><code>gr.Chatbot</code> zeigt eine Liste von Nachrichten als Sprechblasen. Jede Nachricht ist ein Dictionary, also eine Sammlung von Paaren aus Schlüssel und Wert in geschweiften Klammern. Das Werkzeug aus Kapitel 1 gibt ebenfalls ein Dictionary zurück.</p>
-<p>Eine Nachricht hat zwei Schlüssel:</p>
+<p>Die App legt jede neue Nachricht mit zwei Schlüsseln an.</p>
 <ul>
 <li><code>"role"</code> nennt, wer spricht: <code>"user"</code> für die Person am Browser, <code>"assistant"</code> für die App. Nachrichten von <code>"user"</code> erscheinen rechts, Nachrichten von <code>"assistant"</code> links.</li>
 <li><code>"content"</code> enthält den Text.</li>
@@ -547,11 +719,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="die-funktion-1" class="level3">
 <h3 class="anchored" data-anchor-id="die-funktion-1">Die Funktion</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> antworten(nachricht, verlauf):</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    antwort <span class="op">=</span> <span class="ss">f"Sie haben gefragt: </span><span class="sc">{</span>nachricht<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">""</span>, verlauf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> antworten(nachricht, verlauf):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    antwort <span class="op">=</span> <span class="ss">f"Sie haben gefragt: </span><span class="sc">{</span>nachricht<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">""</span>, verlauf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>nachricht</code> ist der Text aus dem Eingabefeld, <code>verlauf</code> die Liste, die das Chatfenster gerade zeigt.</li>
 <li><code>verlauf.append(...)</code> hängt einen Eintrag ans Ende der Liste an. Die erste Zeile hängt die Frage an.</li>
@@ -561,130 +733,200 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="enter-als-auslöser" class="level3">
 <h3 class="anchored" data-anchor-id="enter-als-auslöser">Enter als Auslöser</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>.submit</code> ist das Event „Eingabetaste im Textfeld gedrückt“. Ein Button ist dafür nicht nötig.</li>
+<li><code>.submit(...)</code> verbindet die Eingabetaste im Textfeld mit der Funktion <code>antworten</code>. Ein Button ist dafür nicht nötig.</li>
 <li><code>eingabe</code> und <code>chatbot</code> stehen in <code>inputs</code> und in <code>outputs</code>. Die Funktion liest beide und schreibt beide neu: das Feld leer, den Verlauf um zwei Nachrichten länger.</li>
 </ul>
-<p><strong>Prüfen:</strong> Die App mit <code>uv run gradio gradio_lernen/chat.py</code> starten, „Hallo“ eintippen und Enter drücken. Rechts erscheint „Hallo“, links „Sie haben gefragt: Hallo“, und das Eingabefeld ist leer. Nach einer zweiten Frage zeigt das Chatfenster vier Nachrichten.</p>
-<p>Die Funktion <code>antworten</code> hat damit schon die Form, die der Agent braucht. Sie bekommt Frage und Verlauf und gibt ein leeres Feld und den neuen Verlauf zurück. Im nächsten Schritt ersetzt der Agent das Echo.</p>
 </section>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>Die App mit <code>uv run gradio gradio_lernen/chat.py</code> starten.</li>
+<li>„Hallo“ eingeben und Enter drücken.</li>
+<li>Eine zweite Nachricht abschicken.</li>
+</ol>
+<p><strong>Prüfpunkt</strong></p>
+<p>Nach der ersten Eingabe erscheinen „Hallo“ und „Sie haben gefragt: Hallo“. Das Eingabefeld ist leer. Nach der zweiten Eingabe zeigt der Chat vier Nachrichten.</p>
 </section>
 <section id="schritt-4-den-agenten-anschließen" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-4-den-agenten-anschließen">Schritt 4: Den Agenten anschließen</h2>
 <section id="was-zwischen-browser-und-agent-passiert" class="level3">
 <h3 class="anchored" data-anchor-id="was-zwischen-browser-und-agent-passiert">Was zwischen Browser und Agent passiert</h3>
-<p>In <code>adk web</code> erledigt ADK drei Dinge im Hintergrund: Es merkt sich den Verlauf jeder Unterhaltung, startet den Agenten mit der neuen Frage und zeigt die Antwort an. In der eigenen App übernimmt <code>app.py</code> diese drei Aufgaben.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
-flowchart TD
-  B["Browser&lt;br/&gt;Frage im Chatfenster"] --&gt; A["app.py&lt;br/&gt;Funktion antworten"]
-  A --&gt;|"Frage und Sitzung"| R["Runner&lt;br/&gt;startet root_agent mit dem Verlauf"]
-  R --&gt;|"Events: Werkzeugaufruf, Antwort"| A2["app.py&lt;br/&gt;hängt beides an den Verlauf"]
-  A2 --&gt; B2["Browser&lt;br/&gt;Werkzeugaufruf und Antwort im Chat"]
-</pre>
+<p>Bei <strong>Gradio</strong> ist ein Event eine Aktion auf der Seite, etwa die Eingabetaste im Textfeld. Bei <strong>ADK</strong> beschreibt ein Event einen Teil des Agentenlaufs, etwa einen Werkzeugaufruf oder dessen Ergebnis.</p>
+<p>Der <strong>Runner</strong> führt den Agenten aus. Die <strong>Sitzung</strong> enthält den bisherigen Verlauf für den Agenten. Die App übergibt dem Runner die neue Frage und die Kennung der Sitzung. So kann der Agent eine Folgefrage wie „Und bei Instagram?“ einordnen.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p></p></figure><p></p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Welche Schritte zeigt der Chat bei einem Werkzeugaufruf?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Schritt</th>
+<th>In der App</th>
+<th>Im Chat sichtbar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>antworten</code> übernimmt den Text aus dem Browser.</td>
+<td>Die Frage erscheint.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Der Runner startet den Agenten mit Frage und Sitzungskennung.</td>
+<td>Die Frage bleibt stehen.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Das Modell fordert <code>kennzahlen</code> an.</td>
+<td>Eine Klappbox zeigt den Kanal.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>ADK gibt das Ergebnis der Funktion an das Modell weiter.</td>
+<td>Die Klappbox bleibt stehen. Die Rückgabe ist ausgeblendet.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Die App wählt den sichtbaren Antworttext aus.</td>
+<td>Die Antwort erscheint.</td>
+</tr>
+</tbody>
+</table>
+<p>Die App hält die sichtbaren Nachrichten in <code>verlauf</code>. ADK verwaltet separat die Sitzung mit den Ereignissen des Agentenlaufs.</p>
 </div>
 </div>
 </div>
-<p>Der <strong>Runner</strong> führt einen Agenten aus, so wie <code>adk web</code> es im Hintergrund tut. Er bekommt die Frage und die Kennung einer <strong>Sitzung</strong>, holt den bisherigen Verlauf dieser Sitzung und gibt Schritt für Schritt Events zurück: erst die Werkzeugaufrufe, zum Schluss die Antwort.</p>
-<p>Die Sitzung ist das Gedächtnis einer Unterhaltung. Ohne sie wüsste der Agent bei der Folgefrage „Und bei Instagram?“ nicht mehr, worum es eben ging.</p>
-<p>Das Wort Event hat hier eine andere Bedeutung als in Schritt 1. Dort war ein Event ein Ereignis auf der Seite, etwa ein Klick. Bei ADK ist ein Event ein Schritt im Lauf des Agenten, etwa ein Werkzeugaufruf.</p>
 </section>
 <section id="die-datei-app.py" class="level3">
 <h3 class="anchored" data-anchor-id="die-datei-app.py">Die Datei app.py</h3>
-<p>Im Projektordner neben <code>my_agent</code> eine neue Datei <code>app.py</code> anlegen. Den Code mit dem Kopier-Button oben rechts am Codeblock kopieren, einfügen und speichern.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>load_dotenv(<span class="st">"my_agent/.env"</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk.runners <span class="im">import</span> InMemoryRunner</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.genai <span class="im">import</span> types</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> my_agent.agent <span class="im">import</span> root_agent</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>APP <span class="op">=</span> <span class="st">"meine_app"</span></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>NUTZER <span class="op">=</span> <span class="st">"lokal"</span></span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>runner <span class="op">=</span> InMemoryRunner(agent<span class="op">=</span>root_agent, app_name<span class="op">=</span>APP)</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> antworten(nachricht, verlauf, request: gr.Request):</span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    sitzung <span class="op">=</span> request.session_hash</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>    vorhanden <span class="op">=</span> <span class="cf">await</span> runner.session_service.get_session(</span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>        app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> vorhanden:</span>
-<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">await</span> runner.session_service.create_session(</span>
-<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>            app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
-<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
-<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
-<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a>    frage <span class="op">=</span> types.Content(</span>
-<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>        role<span class="op">=</span><span class="st">"user"</span>, parts<span class="op">=</span>[types.Part(text<span class="op">=</span>nachricht)]</span>
-<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">for</span> event <span class="kw">in</span> runner.run_async(</span>
-<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a>        user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung, new_message<span class="op">=</span>frage</span>
-<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a>    ):</span>
-<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> aufruf <span class="kw">in</span> event.get_function_calls():</span>
-<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a>            verlauf.append(gr.ChatMessage(</span>
-<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a>                role<span class="op">=</span><span class="st">"assistant"</span>,</span>
-<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a>                content<span class="op">=</span><span class="bu">str</span>(aufruf.args),</span>
-<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a>                metadata<span class="op">=</span>{<span class="st">"title"</span>: <span class="ss">f"Werkzeug: </span><span class="sc">{</span>aufruf<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>},</span>
-<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a>            ))</span>
-<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
-<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> event.is_final_response() <span class="kw">and</span> event.content:</span>
-<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a>            antwort <span class="op">=</span> event.content.parts[<span class="dv">0</span>].text</span>
-<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>            verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
-<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
-<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
-<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"# Morgenrot: Auswertung der Werbekanäle"</span>)</span>
-<span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a>    chatbot <span class="op">=</span> gr.Chatbot(label<span class="op">=</span><span class="st">"Chat"</span>, height<span class="op">=</span><span class="dv">450</span>)</span>
-<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Ihre Frage"</span>)</span>
-<span id="cb18-52"><a href="#cb18-52" aria-hidden="true" tabindex="-1"></a>    gr.Examples(</span>
-<span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a>        [<span class="st">"Welcher Kanal ist günstiger je Reservierung?"</span>],</span>
-<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>eingabe,</span>
-<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
-<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
-<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-62"><a href="#cb18-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-63"><a href="#cb18-63" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Das Morgenrot-Beispiel steht in <code>beispiele/app.py</code> und startet mit <code>uv run python -m beispiele.app</code>. Dort heißt die App <code>morgenrot_app</code>, und zwei Zeilen lauten anders, weil der Agent unter <code>beispiele/morgenrot_agent</code> liegt: <code>load_dotenv()</code> und <code>from beispiele.morgenrot_agent.agent import root_agent</code>.</p>
-<p>Mit <code>uv run gradio</code> startet dieses Beispiel nicht, denn der Befehl <code>gradio</code> sucht importierte Ordner nur im Ordner der gestarteten Datei. Aus demselben Grund liegt <code>app.py</code> im eigenen Projekt direkt neben <code>my_agent</code>.</p>
-<p>Die folgenden Abschnitte gehen die Datei von oben nach unten durch.</p>
-</section>
+<p>Im Projektordner <code>app.py</code> direkt neben dem Ordner <code>my_agent</code> anlegen. Den vollständigen Code über den Kopier-Button übernehmen und speichern.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>load_dotenv(<span class="st">"my_agent/.env"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk.runners <span class="im">import</span> InMemoryRunner</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.genai <span class="im">import</span> types</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> my_agent.agent <span class="im">import</span> root_agent</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>APP <span class="op">=</span> <span class="st">"meine_app"</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>NUTZER <span class="op">=</span> <span class="st">"lokal"</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>runner <span class="op">=</span> InMemoryRunner(agent<span class="op">=</span>root_agent, app_name<span class="op">=</span>APP)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> antworten(nachricht, verlauf, request: gr.Request):</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>    sitzung <span class="op">=</span> request.session_hash</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>    vorhanden <span class="op">=</span> <span class="cf">await</span> runner.session_service.get_session(</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>        app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> vorhanden:</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">await</span> runner.session_service.create_session(</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>            app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>    frage <span class="op">=</span> types.Content(</span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>        role<span class="op">=</span><span class="st">"user"</span>, parts<span class="op">=</span>[types.Part(text<span class="op">=</span>nachricht)]</span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>    text_gezeigt <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">for</span> event <span class="kw">in</span> runner.run_async(</span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>        user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung, new_message<span class="op">=</span>frage</span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>    ):</span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> aufruf <span class="kw">in</span> event.get_function_calls():</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>            verlauf.append(gr.ChatMessage(</span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a>                role<span class="op">=</span><span class="st">"assistant"</span>,</span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>                content<span class="op">=</span><span class="bu">str</span>(aufruf.args),</span>
+<span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a>                metadata<span class="op">=</span>{<span class="st">"title"</span>: <span class="ss">f"Werkzeug: </span><span class="sc">{</span>aufruf<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>},</span>
+<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>            ))</span>
+<span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
+<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> event.is_final_response() <span class="kw">and</span> event.content:</span>
+<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a>            antwort <span class="op">=</span> <span class="st">""</span>.join(</span>
+<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a>                teil.text <span class="cf">for</span> teil <span class="kw">in</span> event.content.parts <span class="kw">or</span> []</span>
+<span id="cb17-46"><a href="#cb17-46" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> teil.text <span class="kw">and</span> <span class="kw">not</span> teil.thought</span>
+<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb17-48"><a href="#cb17-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> antwort.strip():</span>
+<span id="cb17-49"><a href="#cb17-49" aria-hidden="true" tabindex="-1"></a>                verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
+<span id="cb17-50"><a href="#cb17-50" aria-hidden="true" tabindex="-1"></a>                text_gezeigt <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb17-51"><a href="#cb17-51" aria-hidden="true" tabindex="-1"></a>                <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
+<span id="cb17-52"><a href="#cb17-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-53"><a href="#cb17-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> text_gezeigt:</span>
+<span id="cb17-54"><a href="#cb17-54" aria-hidden="true" tabindex="-1"></a>        verlauf.append({</span>
+<span id="cb17-55"><a href="#cb17-55" aria-hidden="true" tabindex="-1"></a>            <span class="st">"role"</span>: <span class="st">"assistant"</span>,</span>
+<span id="cb17-56"><a href="#cb17-56" aria-hidden="true" tabindex="-1"></a>            <span class="st">"content"</span>: <span class="st">"Der Agent hat keine Textantwort geliefert."</span>,</span>
+<span id="cb17-57"><a href="#cb17-57" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb17-58"><a href="#cb17-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
+<span id="cb17-59"><a href="#cb17-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-60"><a href="#cb17-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-61"><a href="#cb17-61" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
+<span id="cb17-62"><a href="#cb17-62" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"# Morgenrot: Auswertung der Werbekanäle"</span>)</span>
+<span id="cb17-63"><a href="#cb17-63" aria-hidden="true" tabindex="-1"></a>    chatbot <span class="op">=</span> gr.Chatbot(label<span class="op">=</span><span class="st">"Chat"</span>, height<span class="op">=</span><span class="dv">450</span>)</span>
+<span id="cb17-64"><a href="#cb17-64" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Ihre Frage"</span>)</span>
+<span id="cb17-65"><a href="#cb17-65" aria-hidden="true" tabindex="-1"></a>    gr.Examples(</span>
+<span id="cb17-66"><a href="#cb17-66" aria-hidden="true" tabindex="-1"></a>        [<span class="st">"Welcher Kanal ist günstiger je Reservierung?"</span>],</span>
+<span id="cb17-67"><a href="#cb17-67" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>eingabe,</span>
+<span id="cb17-68"><a href="#cb17-68" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-69"><a href="#cb17-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-70"><a href="#cb17-70" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
+<span id="cb17-71"><a href="#cb17-71" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
+<span id="cb17-72"><a href="#cb17-72" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb17-73"><a href="#cb17-73" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb17-74"><a href="#cb17-74" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-75"><a href="#cb17-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-76"><a href="#cb17-76" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Prüfpunkt</strong></p>
+<p>Der Import <code>from my_agent.agent import root_agent</code> verweist auf den Agenten im aktuell geöffneten Projekt. Die Datei <code>my_agent/.env</code> liegt im Agentenordner.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wie lädt und startet die App den Agenten?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Im Buch-Repository startet das Beispiel mit <code>uv run python -m beispiele.app</code>. Dort lädt <code>load_dotenv()</code> die Umgebungsvariablen und der Import lautet <code>from beispiele.morgenrot_agent.agent import root_agent</code>.</p>
 <section id="schlüssel-und-agent-laden" class="level3">
 <h3 class="anchored" data-anchor-id="schlüssel-und-agent-laden">Schlüssel und Agent laden</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>load_dotenv(<span class="st">"my_agent/.env"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>load_dotenv(<span class="st">"my_agent/.env"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>adk web</code> liest die Datei <code>my_agent/.env</code> mit dem API-Schlüssel von selbst, eine eigene App nicht. Das übernimmt <code>load_dotenv</code>: Es liest die Datei und stellt die Werte darin dem Programm zur Verfügung.</li>
 <li>Der Pfad <code>my_agent/.env</code> gilt vom Projektordner aus. Deshalb startet die App im Projektordner.</li>
 <li>Die Zeile steht ganz oben, noch vor dem Import des Agenten. Beim Import wird <code>agent.py</code> ausgeführt. Liest der Agent dabei Werte wie den Modellnamen aus der Umgebung, müssen sie schon geladen sein.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk.runners <span class="im">import</span> InMemoryRunner</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.genai <span class="im">import</span> types</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> my_agent.agent <span class="im">import</span> root_agent</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.adk.runners <span class="im">import</span> InMemoryRunner</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.genai <span class="im">import</span> types</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> my_agent.agent <span class="im">import</span> root_agent</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>from ... import ...</code> holt einen einzelnen Teil aus einer Bibliothek: <code>InMemoryRunner</code> aus Google ADK und <code>types</code> aus der Gemini-Bibliothek von Google.</li>
 <li><code>from my_agent.agent import root_agent</code> holt den eigenen Agenten aus <code>my_agent/agent.py</code>. Es ist genau der Agent, der auch in <code>adk web</code> läuft.</li>
@@ -692,9 +934,9 @@ flowchart TD
 </section>
 <section id="runner-und-namen" class="level3">
 <h3 class="anchored" data-anchor-id="runner-und-namen">Runner und Namen</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>APP <span class="op">=</span> <span class="st">"meine_app"</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>NUTZER <span class="op">=</span> <span class="st">"lokal"</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>runner <span class="op">=</span> InMemoryRunner(agent<span class="op">=</span>root_agent, app_name<span class="op">=</span>APP)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>APP <span class="op">=</span> <span class="st">"meine_app"</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>NUTZER <span class="op">=</span> <span class="st">"lokal"</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>runner <span class="op">=</span> InMemoryRunner(agent<span class="op">=</span>root_agent, app_name<span class="op">=</span>APP)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>APP</code> und <code>NUTZER</code> sind feste Namen. Großbuchstaben zeigen an, dass sich der Wert nicht ändert. Der Runner ordnet mit ihnen die Sitzungen zu.</li>
 <li>Alle Browser-Tabs nutzen denselben Nutzernamen <code>lokal</code>. Getrennt werden sie über die Sitzung.</li>
@@ -704,10 +946,10 @@ flowchart TD
 </section>
 <section id="eine-funktion-die-warten-kann" class="level3">
 <h3 class="anchored" data-anchor-id="eine-funktion-die-warten-kann">Eine Funktion, die warten kann</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> antworten(nachricht, verlauf, request: gr.Request):</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> antworten(nachricht, verlauf, request: gr.Request):</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Die Funktion heißt wie in Schritt 3 <code>antworten</code> und bekommt wie dort <code>nachricht</code> und <code>verlauf</code>.</li>
-<li>Neu ist <code>async</code>. Eine Antwort des Agenten dauert einige Sekunden, denn das Modell läuft auf einem Server von Google. <code>async def</code> kennzeichnet eine Funktion, die zwischendurch warten kann, ohne die App anzuhalten. Die Seite bleibt in der Zwischenzeit bedienbar. Schickt ein zweiter Tab gleichzeitig eine Frage, wartet sie, bis die erste beantwortet ist.</li>
+<li><code>async def</code> kennzeichnet hier eine Funktion, die während des Agentenlaufs auf neue Ereignisse warten kann. Das Modell braucht für seine Antwort oft einige Sekunden.</li>
 <li><code>await</code> vor einem Aufruf bedeutet: auf das Ergebnis warten, bevor es weitergeht. <code>await</code> funktioniert nur in einer <code>async</code>-Funktion.</li>
 <li>Gradio ruft <code>async</code>-Funktionen direkt auf. Am Event-Listener ändert sich dadurch nichts.</li>
 <li><code>request: gr.Request</code> ist ein dritter Parameter, der nicht in <code>inputs</code> steht. Die Angabe <code>: gr.Request</code> hinter dem Namen ist ein Typhinweis (type hint), sie nennt die Art des Werts. Gradio erkennt daran, dass hier Angaben zum Browser-Tab gemeint sind, und füllt den Parameter selbst.</li>
@@ -715,14 +957,14 @@ flowchart TD
 </section>
 <section id="eine-sitzung-je-browser-tab" class="level3">
 <h3 class="anchored" data-anchor-id="eine-sitzung-je-browser-tab">Eine Sitzung je Browser-Tab</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>    sitzung <span class="op">=</span> request.session_hash</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    vorhanden <span class="op">=</span> <span class="cf">await</span> runner.session_service.get_session(</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>        app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> vorhanden:</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">await</span> runner.session_service.create_session(</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>    sitzung <span class="op">=</span> request.session_hash</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    vorhanden <span class="op">=</span> <span class="cf">await</span> runner.session_service.get_session(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>        app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> vorhanden:</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">await</span> runner.session_service.create_session(</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>            app_name<span class="op">=</span>APP, user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>request.session_hash</code> ist eine Kennung, die Gradio bei jedem Aufruf der Seite vergibt. Die Funktion nutzt sie als Kennung der Sitzung. Zwei Tabs sind damit zwei getrennte Unterhaltungen. Auch nach dem Neuladen der Seite beginnt eine neue Unterhaltung.</li>
 <li><code>runner.session_service</code> verwaltet die Sitzungen. Eine Sitzung ist über drei Angaben eindeutig: App, Nutzer und Sitzungskennung.</li>
@@ -730,14 +972,29 @@ flowchart TD
 <li><code>if not vorhanden:</code> prüft genau diesen Fall. Ist keine Sitzung da, legt <code>create_session</code> sie an. Ab der zweiten Frage findet <code>get_session</code> die Sitzung, und der Agent kennt den Verlauf.</li>
 </ul>
 </section>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Welche ADK-Events erscheinen im Chat?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <section id="frage-zeigen-und-verpacken" class="level3">
 <h3 class="anchored" data-anchor-id="frage-zeigen-und-verpacken">Frage zeigen und verpacken</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    frage <span class="op">=</span> types.Content(</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>        role<span class="op">=</span><span class="st">"user"</span>, parts<span class="op">=</span>[types.Part(text<span class="op">=</span>nachricht)]</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>    verlauf.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: nachricht})</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    frage <span class="op">=</span> types.Content(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        role<span class="op">=</span><span class="st">"user"</span>, parts<span class="op">=</span>[types.Part(text<span class="op">=</span>nachricht)]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Die ersten zwei Zeilen hängen die Frage an den Verlauf und schicken diesen Stand an den Browser. Was <code>yield</code> dabei tut, erklärt Schritt 5.</li>
 <li><code>types.Content</code> verpackt die Frage im Nachrichtenformat, das ADK erwartet: eine Rolle (<code>"user"</code>) und eine Liste von Teilen. Ein Teil kann Text sein (<code>types.Part(text=...)</code>), in anderen Fällen auch ein Bild.</li>
@@ -745,54 +1002,67 @@ flowchart TD
 </section>
 <section id="events-abholen" class="level3">
 <h3 class="anchored" data-anchor-id="events-abholen">Events abholen</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">for</span> event <span class="kw">in</span> runner.run_async(</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>        user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung, new_message<span class="op">=</span>frage</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    ):</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>    text_gezeigt <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">async</span> <span class="cf">for</span> event <span class="kw">in</span> runner.run_async(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>        user_id<span class="op">=</span>NUTZER, session_id<span class="op">=</span>sitzung, new_message<span class="op">=</span>frage</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    ):</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>runner.run_async(...)</code> startet den Agenten mit der Frage in der Sitzung dieses Tabs.</li>
-<li>Der Runner gibt die Events einzeln heraus, sobald sie entstehen. Bei einer Frage mit Werkzeug sind das typischerweise drei: der Werkzeugaufruf, das Ergebnis des Werkzeugs und die Antwort.</li>
+<li>Der Runner gibt die Events nacheinander aus. Ein möglicher Ablauf besteht aus Werkzeugaufruf, Werkzeugergebnis und Antwort.</li>
 <li><code>async for event in ...:</code> ist eine Schleife. Sie holt die Events nacheinander ab und führt für jedes die eingerückten Zeilen darunter aus. Zwischen zwei Events wartet sie, ohne die App anzuhalten.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> aufruf <span class="kw">in</span> event.get_function_calls():</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>            verlauf.append(gr.ChatMessage(</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>                role<span class="op">=</span><span class="st">"assistant"</span>,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>                content<span class="op">=</span><span class="bu">str</span>(aufruf.args),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>                metadata<span class="op">=</span>{<span class="st">"title"</span>: <span class="ss">f"Werkzeug: </span><span class="sc">{</span>aufruf<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>},</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>            ))</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="st">""</span>, verlauf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> aufruf <span class="kw">in</span> event.get_function_calls():</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>            verlauf.append(gr.ChatMessage(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                role<span class="op">=</span><span class="st">"assistant"</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>                content<span class="op">=</span><span class="bu">str</span>(aufruf.args),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>                metadata<span class="op">=</span>{<span class="st">"title"</span>: <span class="ss">f"Werkzeug: </span><span class="sc">{</span>aufruf<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>},</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>            ))</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="st">""</span>, verlauf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>event.get_function_calls()</code> liefert die Werkzeugaufrufe in diesem Event. Bei den meisten Events ist die Liste leer, dann passiert nichts.</li>
 <li>Für jeden Aufruf hängt die Funktion eine Nachricht an. <code>gr.ChatMessage</code> ist eine Nachricht wie das Dictionary aus Schritt 3, mit einer Zusatzangabe.</li>
 <li><code>metadata={"title": ...}</code> macht aus der Nachricht eine Klappbox: Gradio zeigt sie mit dem Titel „Werkzeug: kennzahlen“, ein Klick auf den Titel klappt den Inhalt auf und zu.</li>
 <li><code>str(aufruf.args)</code> ist der Inhalt der Klappbox: die Argumente des Aufrufs als Text, etwa <code>{'kanal': 'Instagram'}</code>.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> event.is_final_response() <span class="kw">and</span> event.content:</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>            antwort <span class="op">=</span> event.content.parts[<span class="dv">0</span>].text</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>            verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">yield</span> <span class="st">""</span>, verlauf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> event.is_final_response() <span class="kw">and</span> event.content:</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>            antwort <span class="op">=</span> <span class="st">""</span>.join(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>                teil.text <span class="cf">for</span> teil <span class="kw">in</span> event.content.parts <span class="kw">or</span> []</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> teil.text <span class="kw">and</span> <span class="kw">not</span> teil.thought</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> antwort.strip():</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>                verlauf.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: antwort})</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>                text_gezeigt <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>                <span class="cf">yield</span> <span class="st">""</span>, verlauf</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> text_gezeigt:</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>        verlauf.append({</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">"role"</span>: <span class="st">"assistant"</span>,</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">"content"</span>: <span class="st">"Der Agent hat keine Textantwort geliefert."</span>,</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> <span class="st">""</span>, verlauf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>event.is_final_response()</code> ist wahr für das Event mit der Antwort des Agenten. <code>and event.content</code> prüft zusätzlich, ob das Event einen Inhalt hat.</li>
-<li><code>event.content.parts[0].text</code> holt den Text aus dem ersten Teil der Antwort. <code>[0]</code> steht für den ersten Eintrag einer Liste, denn Python zählt ab null.</li>
-<li>Die Antwort kommt wie in Schritt 3 als Nachricht mit der Rolle <code>"assistant"</code> in den Verlauf.</li>
-<li>Das Event mit dem Ergebnis des Werkzeugs zeigt die App nicht an. Dieses Ergebnis steckt in der Antwort des Agenten.</li>
+<li><code>event.is_final_response()</code> kann auch bei Events ohne sichtbaren Text wahr sein. Ein Lauf kann mehrere solche Events enthalten.</li>
+<li><code>event.content.parts or []</code> liefert bei fehlenden Teilen eine leere Liste. <code>"".join(...)</code> verbindet alle sichtbaren Textteile in ihrer ursprünglichen Reihenfolge. Teile mit <code>thought=True</code> bleiben ausgeblendet.</li>
+<li><code>antwort.strip()</code> prüft, ob die Antwort außer Leerzeichen oder Zeilenumbrüchen auch Text enthält. Nach einer sichtbaren Antwort steht <code>text_gezeigt</code> auf <code>True</code>.</li>
+<li>Bleibt <code>text_gezeigt</code> bis zum Ende auf <code>False</code>, erscheint ein Hinweis im Chat.</li>
 </ul>
 </section>
 <section id="die-oberfläche" class="level3">
 <h3 class="anchored" data-anchor-id="die-oberfläche">Die Oberfläche</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"# Morgenrot: Auswertung der Werbekanäle"</span>)</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    chatbot <span class="op">=</span> gr.Chatbot(label<span class="op">=</span><span class="st">"Chat"</span>, height<span class="op">=</span><span class="dv">450</span>)</span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Ihre Frage"</span>)</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    gr.Examples(</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>        [<span class="st">"Welcher Kanal ist günstiger je Reservierung?"</span>],</span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>eingabe,</span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
-<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
-<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> gr.Blocks() <span class="im">as</span> demo:</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    gr.Markdown(<span class="st">"# Morgenrot: Auswertung der Werbekanäle"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    chatbot <span class="op">=</span> gr.Chatbot(label<span class="op">=</span><span class="st">"Chat"</span>, height<span class="op">=</span><span class="dv">450</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    eingabe <span class="op">=</span> gr.Textbox(label<span class="op">=</span><span class="st">"Ihre Frage"</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    gr.Examples(</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>        [<span class="st">"Welcher Kanal ist günstiger je Reservierung?"</span>],</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>eingabe,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    eingabe.submit(</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>        fn<span class="op">=</span>antworten,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>        inputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>        outputs<span class="op">=</span>[eingabe, chatbot],</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Die Oberfläche ist die aus Schritt 3 mit drei Ergänzungen:</p>
 <ul>
 <li><code>gr.Markdown("# ...")</code> setzt einen Titel. Ein <code>#</code> ergibt eine größere Überschrift als <code>##</code>.</li>
@@ -801,116 +1071,180 @@ flowchart TD
 </ul>
 <p>Der Event-Listener ist derselbe wie in Schritt 3. Er ruft jetzt die neue Funktion <code>antworten</code> auf.</p>
 </section>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="schritt-5-zwischenstände-mit-yield" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-5-zwischenstände-mit-yield">Schritt 5: Zwischenstände mit yield</h2>
-<p>In Schritt 3 endete die Funktion <code>antworten</code> mit <code>return</code>. In <code>app.py</code> steht an drei Stellen <code>yield</code>.</p>
-<ul>
-<li><code>return</code> gibt ein Ergebnis zurück und beendet die Funktion. Gradio zeigt das Ergebnis einmal, am Ende.</li>
-<li><code>yield</code> gibt einen Zwischenstand zurück, danach läuft die Funktion weiter. Gradio schreibt jeden Zwischenstand sofort in die Ausgaben.</li>
-</ul>
-<p>Jedes <code>yield</code> liefert wie das <code>return</code> in Schritt 3 zwei Werte: ein leeres Eingabefeld und den aktuellen Verlauf. Bei einer Frage mit einem Werkzeugaufruf ergibt sich diese Abfolge:</p>
+<p>In Schritt 3 gibt <code>return</code> den fertigen Verlauf einmal zurück. In <code>app.py</code> liefert <code>yield</code> mehrere Zwischenstände. Gradio aktualisiert damit das Chatfenster, während die Funktion auf das nächste Event wartet.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Zeitpunkt</th>
-<th>Was <code>yield</code> liefert</th>
-<th>Was im Browser erscheint</th>
+<th>Ablauf bei einer Frage mit Werkzeug</th>
+<th>Anzeige im Chat</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>sofort nach Enter</td>
-<td>Verlauf mit der Frage</td>
-<td>die Frage, das Eingabefeld ist leer</td>
+<td>Die Eingabetaste löst <code>antworten</code> aus.</td>
+<td>Die Frage erscheint, das Eingabefeld ist leer.</td>
 </tr>
 <tr class="even">
-<td>nach dem Werkzeugaufruf</td>
-<td>Verlauf mit Klappbox</td>
-<td>die Klappbox „Werkzeug: kennzahlen“</td>
+<td>Das Modell fordert ein Werkzeug an.</td>
+<td>Eine Klappbox zeigt Name und Argumente des Aufrufs.</td>
 </tr>
 <tr class="odd">
-<td>nach der Antwort</td>
-<td>Verlauf mit Antwort</td>
-<td>die Antwort des Agenten</td>
+<td>Das Werkzeug liefert Zahlen zurück.</td>
+<td>Die Anzeige bleibt unverändert.</td>
+</tr>
+<tr class="even">
+<td>Das Modell formuliert die Antwort.</td>
+<td>Der sichtbare Antworttext erscheint.</td>
 </tr>
 </tbody>
 </table>
-<p>Mit <code>return</code> bliebe die Seite einige Sekunden lang unverändert, auch die eigene Frage wäre nicht zu sehen. Erst am Ende erschiene alles auf einmal. Mit <code>yield</code> ist sichtbar, dass der Agent arbeitet und welches Werkzeug er aufruft.</p>
+<p>Eine Klappbox belegt die Anforderung des Werkzeugs. Ob die Rechnung stimmt und ob die Antwort die Rückgabe korrekt wiedergibt, lässt sich an den Events eines Laufs in <code>adk web</code> prüfen.</p>
 <section id="die-app-starten-1" class="level3">
 <h3 class="anchored" data-anchor-id="die-app-starten-1">Die App starten</h3>
-<p>Im Terminal der IDE, im Projektordner:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run gradio app.py</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Das Terminal zeigt wieder <code>* Running on local URL:  http://127.0.0.1:7860</code>. Diese Adresse im Browser öffnen. Läuft noch eine der Lerndateien, wird sie vorher mit Ctrl + C gestoppt.</p>
-<p><strong>Prüfen:</strong></p>
+<p>Im Terminal des Projektordners die App starten.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run gradio app.py</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Die App lokal verwenden
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>demo.launch(share=True)</code> erstellt einen öffentlichen Link. Andere könnten damit Anfragen über den hinterlegten API-Schlüssel stellen. Für die Übung bleibt es bei <code>demo.launch()</code> und der lokalen Adresse.</p>
+</div>
+</div>
 <ol type="1">
-<li>Auf die Beispielfrage klicken und Enter drücken. Die Frage erscheint sofort, danach eine Klappbox „Werkzeug: kennzahlen“, zuletzt die Antwort. Die Beispielfrage stammt noch von Morgenrot. Passt sie nicht zu den eigenen Daten, nach einem Kanal aus der eigenen <code>daten/kampagne.csv</code> fragen. Der Abschnitt „Übertragen auf das eigene Unternehmen“ passt die Beispielfrage danach an.</li>
-<li>Die Klappbox aufklappen. Sie zeigt das Argument des Aufrufs, etwa den Kanal.</li>
-<li>Die Zahl in der Antwort mit dem Ergebnis aus Kapitel 1 vergleichen. Sie muss gleich sein, denn es ist derselbe Agent.</li>
+<li>Die Adresse aus dem Terminal im Browser öffnen.</li>
+<li>Die Beispielfrage auswählen oder eine Kennzahl für einen Kanal aus den eigenen Daten erfragen.</li>
+<li>Enter drücken und die Klappbox „Werkzeug: kennzahlen“ öffnen.</li>
+<li>Den Kanal und die Zahl mit der eigenen Rechnung aus Kapitel 1 vergleichen.</li>
 </ol>
-<p>So sieht die Unterhaltung in der Morgenrot-App nach der Frage „Welcher Kanal ist günstiger je Reservierung?“ aus. Der Agent hat <code>kennzahlen</code> zweimal aufgerufen, die zweite Klappbox ist aufgeklappt.</p>
+<p><strong>Prüfpunkt</strong></p>
+<p>Das Argument in der Klappbox passt zur Frage. Zahl und Einheit stimmen mit der Rechnung überein.</p>
+<p>Beim Vergleich beider Kanäle hat der Agent im folgenden Beispiel <code>kennzahlen</code> zweimal angefordert. Die zweite Klappbox zeigt die Argumente.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="bilder/04-app.png" class="img-fluid figure-img"></p>
 <figcaption>Die Morgenrot-App im Browser: zwei Klappboxen „Werkzeug: kennzahlen“, darunter die Antwort mit Tabelle und Quelle</figcaption>
 </figure>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Kein öffentlicher Link
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Beim Start schlägt Gradio im Terminal <code>share=True</code> vor. Mit <code>demo.launch(share=True)</code> erzeugt Gradio einen öffentlichen Link. Dann könnte jede Person mit dem Link über den eigenen API-Schlüssel chatten. Deshalb bleibt es bei <code>demo.launch()</code>, und die App ist nur auf dem eigenen Rechner erreichbar.</p>
-</div>
-</div>
 </section>
 </section>
 <section id="übung-zwei-tabs-eine-folgefrage" class="level2">
 <h2 class="anchored" data-anchor-id="übung-zwei-tabs-eine-folgefrage">Übung: zwei Tabs, eine Folgefrage</h2>
-<p>Die Übung läuft mit der fertigen App. Sie prüft, ob die App den Verlauf richtig trennt und ob der Agent darin genauso ehrlich bleibt wie in <code>adk web</code>. Für jede Frage wird festgehalten: die Frage, ob eine Werkzeug-Klappbox erschien und mit welchem Argument, und die Antwort.</p>
+<p>Wie lässt sich feststellen, ob zwei Tabs denselben Verlauf nutzen? Die Antworten geben einen ersten Hinweis. Entscheidend ist, mit welcher Sitzungskennung die App den Runner aufruft.</p>
 <ol type="1">
-<li>Im ersten Tab nach einer Kennzahl für einen Kanal fragen, danach „Und beim anderen Kanal?“. Erwartet: Der Agent versteht die Folgefrage und ruft das Werkzeug mit dem zweiten Kanal auf.</li>
-<li>Einen zweiten Tab mit derselben Adresse öffnen und sofort „Und beim anderen Kanal?“ fragen. Erwartet: Der Agent fragt nach, welcher Kanal gemeint ist, denn dieser Tab hat einen eigenen <code>session_hash</code> und damit eine neue Sitzung.</li>
-<li>Im zweiten Tab nach einem Kanal fragen, der nicht in der CSV steht. Erwartet: Die Klappbox zeigt den Aufruf, die Antwort nennt die vorhandenen Kanäle und keine erfundenen Zahlen.</li>
-<li>Die App im Terminal mit Ctrl + C stoppen. Erwartet: <code>uv run adk web</code> funktioniert weiter wie bisher.</li>
+<li>In <code>app.py</code> direkt unter <code>sitzung = request.session_hash</code> vorübergehend <code>print("Sitzung:", sitzung)</code> mit derselben Einrückung ergänzen.</li>
+<li>Die Datei speichern und warten, bis Gradio die App neu geladen hat.</li>
+<li>In Tab 1 fragen „Wie hoch ist der Klickpreis bei Instagram?“ Bei anderen Daten einen vorhandenen Kanal einsetzen.</li>
+<li>Im selben Tab fragen „Wie hoch ist dort die Klickrate?“</li>
+<li>Die lokale Adresse in einem neuen Tab öffnen und nur die Folgefrage stellen.</li>
+<li>Im Terminal die Kennungen zu den drei Aufrufen vergleichen.</li>
 </ol>
-<p><strong>Prüfen:</strong> Die Beobachtungen kommen nach <code>ergebnisse/beobachtungen-kapitel-4.md</code>. Nennt der Agent bei Frage 2 trotzdem Zahlen, hat er geraten. Dann gehört eine Regel in die Instruction wie „Ist unklar, welcher Kanal gemeint ist, frage nach.“</p>
+<p><strong>Prüfpunkt</strong></p>
+<p>Die ersten beiden Kennungen sind gleich. Die dritte unterscheidet sich. Bei jedem Aufruf verwendet <code>runner.run_async</code> diese Kennung als <code>session_id</code>. Die Folgefrage im zweiten Tab lässt den Kanal offen. Eine passende Rückfrage wäre sinnvoll, das Modell könnte aber auch selbst einen Kanal wählen.</p>
+<p>Falls der Ordner <code>ergebnisse</code> fehlt, diesen zuerst im Projektordner anlegen. Frage, Werkzeugargumente, Antwort und das Ergebnis des Kennungsvergleichs in <code>ergebnisse/beobachtungen-kapitel-4.md</code> festhalten. Dazu genügt „gleich“ oder „verschieden“. Die Kennungen selbst bleiben lokal. Die <code>print</code>-Zeile anschließend entfernen.</p>
+<p>Zusätzlich einen unbekannten Kanal abfragen. Die Antwort sollte auf die fehlenden Daten hinweisen und keine Zahlen erfinden. Die Beobachtungen dienen der Übung. Für die Bewertung zählen die drei dokumentierten Läufe und das Prüfprotokoll des eigenen Projekts.</p>
 </section>
 <section id="übertragen-auf-das-eigene-unternehmen" class="level2">
 <h2 class="anchored" data-anchor-id="übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</h2>
-<p><code>app.py</code> nutzt bereits den eigenen Agenten. Anzupassen sind nur die Texte, die noch von Morgenrot stammen:</p>
-<ul>
-<li>der Titel in <code>gr.Markdown</code>,</li>
-<li>die Beispielfrage in <code>gr.Examples</code>.</li>
-</ul>
-<p>Der Name in <code>APP</code> lautet schon <code>meine_app</code>. Er erscheint nirgends auf der Seite und bleibt so.</p>
-<p>Vor dem Auftrag einen Commit anlegen, damit sich ein misslungener Schritt zurücknehmen lässt.</p>
-<pre class="text prompt"><code>Passe in app.py nur den Titel in gr.Markdown und die Beispielfrage in gr.Examples an mein Unternehmen aus kontext/unternehmen.md an. Die Beispielfrage soll mein Werkzeug kennzahlen auslösen und einen Kanal aus daten/kampagne.csv nennen. Ändere sonst nichts.</code></pre>
-<p><strong>Prüfpunkt:</strong> In der Ansicht der Änderungen der IDE (Source Control) sind in <code>app.py</code> genau zwei Zeilen geändert. Danach <code>uv run gradio app.py</code> starten, auf die neue Beispielfrage klicken und Enter drücken. Über der Antwort erscheint eine Klappbox „Werkzeug: kennzahlen“ mit dem Kanal als Argument.</p>
-<p>Wenn alles stimmt: committen und pushen. In den Commit gehören <code>app.py</code>, der Ordner <code>gradio_lernen</code> sowie <code>pyproject.toml</code> und <code>uv.lock</code>, die <code>uv add gradio</code> geändert hat. Ohne diese beiden Dateien fehlt Gradio nach dem nächsten Klonen. Die Datei <code>.env</code> bleibt auf dem eigenen Rechner. In der Bewertung des Kurses zählt die App als Kriterium W2: Sie startet mit <code>uv run</code>, nutzt den eigenen <code>root_agent</code> und zeigt dessen Antwort.</p>
+<ol type="1">
+<li>Die laufende App mit Strg + C stoppen und das Projekt <code>gwa26-agent-&lt;nachname&gt;</code> öffnen.</li>
+<li>Falls nötig, <a href="#gradio-installieren-und-ordner-anlegen">Gradio installieren</a>.</li>
+<li>Wenn die Übung in der Vorlage entstand, die fertige <code>app.py</code> neben <code>my_agent</code> übernehmen. Eine vorhandene eigene <code>app.py</code> zuerst vergleichen. Der eigene Agent, die eigenen Daten und die eigene <code>.env</code> bleiben erhalten.</li>
+<li>Den Stand ohne <code>.env</code> als Commit sichern.</li>
+<li>Titel und Beispielfrage mit diesem Auftrag an den Coding-Agenten anpassen.</li>
+</ol>
+<pre class="text prompt"><code>Kontext: In app.py stehen noch der Titel und die Beispielfrage von Morgenrot. Mein Unternehmen steht in kontext/unternehmen.md, meine Kanäle in daten/kampagne.csv.
+
+Aufgabe: Passe nur den Titel in gr.Markdown und die Beispielfrage in gr.Examples an mein Unternehmen an.
+
+Format: Verwende einen kurzen Titel und eine Frage zu einer Kennzahl für einen vorhandenen Kanal.
+
+Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die beiden Texte geändert sind. Melde fehlende Angaben.</code></pre>
+<p><strong>Prüfpunkt</strong></p>
+<p>In der Änderungsansicht der IDE sind nur die beiden Texte geändert. Die App mit <code>uv run gradio app.py</code> starten und die Beispielfrage abschicken. Der eigene Agent antwortet mit der richtigen Kennzahl für den gewählten Kanal.</p>
+<p>Die Änderungen an <code>app.py</code>, <code>pyproject.toml</code> und <code>uv.lock</code> im eigenen Projekt committen und auf GitHub pushen. Falls die Lerndateien dort entstanden sind, können sie ebenfalls ins Repository. Die Datei <code>.env</code> bleibt lokal.</p>
 <p><strong>Hängen geblieben?</strong> Wer 20 Minuten an derselben Stelle feststeckt, bucht einen <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.</p>
 </section>
 <section id="häufige-fehler" class="level2">
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Die App startet nicht oder zeigt die falsche Seite
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong><code>ModuleNotFoundError: No module named 'gradio'</code> oder <code>Failed to spawn: gradio</code>.</strong> <code>uv add gradio</code> ist im Projektordner nicht gelaufen. Den Befehl nachholen und die App wieder mit <code>uv run gradio ...</code> starten.</p>
 <p><strong><code>can't open file ... [Errno 2] No such file or directory</code>.</strong> Das Terminal steht nicht im Projektordner, oder der Pfad zur Datei ist falsch geschrieben. Mit <code>cd</code> in den Projektordner wechseln und den Pfad so angeben, wie ihn der Explorer der IDE zeigt, etwa <code>gradio_lernen/hallo.py</code>.</p>
-<p><strong><code>ModuleNotFoundError: No module named 'my_agent'</code>.</strong> <code>app.py</code> liegt nicht direkt im Projektordner, etwa im Ordner <code>my_agent</code> oder in <code>gradio_lernen</code>. Die Datei neben <code>my_agent</code> verschieben und im Projektordner mit <code>uv run gradio app.py</code> starten.</p>
-<p><strong><code>ValueError: No API key was provided.</code> beim ersten Chat.</strong> <code>load_dotenv("my_agent/.env")</code> steht unter dem Import des Agenten statt darüber, oder das Terminal steht nicht im Projektordner. Der Pfad <code>my_agent/.env</code> gilt vom Ordner aus, in dem das Terminal steht.</p>
-<p><strong>Der Browser zeigt nach dem Start noch die alte App.</strong> Eine andere App läuft noch, etwa eine Lerndatei in einem zweiten Terminal. Sie belegt den Port 7860, deshalb weicht Gradio auf Port 7861 aus. Die Adresse im Terminal prüfen und die alte App in ihrem Terminal mit Ctrl + C stoppen.</p>
-<p><strong><code>IndentationError</code>.</strong> Eine Zeile ist falsch eingerückt. Alles innerhalb einer Funktion und innerhalb von <code>with gr.Blocks()</code> steht um vier Leerzeichen eingerückt, innerhalb von <code>with gr.Row():</code> um acht. <code>demo.launch()</code> steht ganz links.</p>
+<p><strong><code>ModuleNotFoundError: No module named 'my_agent'</code>.</strong> Prüfen, ob <code>app.py</code> neben <code>my_agent</code> liegt und der Ordnername zum Import passt. Die App im Projektordner mit <code>uv run gradio app.py</code> starten.</p>
+<p><strong><code>ValueError: No API key was provided.</code> beim ersten Chat.</strong> Prüfen, ob <code>my_agent/.env</code> den Schlüssel enthält und <code>load_dotenv("my_agent/.env")</code> vor dem Import des Agenten steht. Der Pfad gilt vom aktuellen Ordner im Terminal aus.</p>
+<p><strong>Der Browser zeigt nach dem Start noch die alte App.</strong> Möglicherweise läuft eine Lerndatei in einem zweiten Terminal und belegt Port 7860. Die alte App in ihrem Terminal mit Strg + C stoppen. Beim Neustart die angezeigte Adresse verwenden.</p>
+<p><strong><code>IndentationError</code>.</strong> Eine Zeile ist falsch eingerückt. Im Beispiel rückt jeder weitere Block den Code um vier Leerzeichen ein. Die Felder in <code>with gr.Row():</code> stehen deshalb acht Leerzeichen vom linken Rand entfernt. <code>demo.launch()</code> steht ganz links.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Der Rechner meldet einen Fehler oder eine Klappbox fehlt
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong><code>TypeError</code> mit <code>NoneType</code> nach dem Klick auf „Berechnen“.</strong> Ein Zahlenfeld im Rechner war leer. Gradio übergibt dann den Wert <code>None</code> (kein Wert), mit dem sich nicht rechnen lässt. Alle drei Felder ausfüllen.</p>
 <p><strong><code>ZeroDivisionError</code> nach dem Klick auf „Berechnen“.</strong> Bei Klicks oder Reservierungen steht 0, und durch null lässt sich nicht teilen.</p>
-<p><strong>Keine Werkzeug-Klappbox.</strong> Der Agent hat das Werkzeug nicht aufgerufen und aus dem Gedächtnis geantwortet. Dieselbe Frage in <code>uv run adk web</code> stellen und unter Events nachsehen. Hilft das nicht, die Regel zum Werkzeug in der Instruction schärfer fassen, wie in Kapitel 1.</p>
+<p><strong>Keine Werkzeug-Klappbox.</strong> Die App hat keinen Aufruf angezeigt. In <code>uv run adk web</code> dieselbe Frage stellen und die Events dieses neuen Laufs prüfen. Fehlt dort der Aufruf ebenfalls, den Eintrag in <code>tools</code>, den Docstring und die Instruction prüfen. Die beiden Läufe können sich unterscheiden.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="verstehen-und-umsetzen" class="level2">
+<h2 class="anchored" data-anchor-id="verstehen-und-umsetzen">Verstehen und umsetzen</h2>
+<p><strong>Verständnisfrage</strong></p>
+<p>Der Chat zeigt die Klappbox „Werkzeug: kennzahlen“. Was lässt sich daraus über die Richtigkeit der Antwort schließen?</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Antwort
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die Klappbox zeigt den angeforderten Aufruf und die Argumente. Erst der Abgleich von Daten, Rückgabe und Antwort zeigt, ob die Aussage stimmt.</p>
+</div>
+</div>
+</div>
+<p><strong>Semesterprojekt · W2</strong></p>
+<p>Im eigenen Repository startet die App mit <code>uv run gradio app.py</code>. Sie übergibt die Frage an den eigenen <code>root_agent</code> und zeigt dessen Antwort an. Die Kriterien stehen auf der <a href="https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html">Prüfungsseite</a>.</p>
 
 
 </section>
@@ -936,6 +1270,19 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1336,24 +1683,27 @@ document.addEventListener("DOMContentLoaded", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../kapitel/03-webdienst.html" class="pagination-link" aria-label="Ein Werkzeug, das einen Webdienst abfragt">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></span>
+      <a href="../kapitel/02-workflow.html" class="pagination-link" aria-label="2 · Workflow aus festen Schritten">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">2 · Workflow aus festen Schritten</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../kapitel/03-webdienst.html" class="pagination-link" aria-label="3 · Einen Webdienst abfragen">
+        <span class="nav-page-text"><span class="chapter-title">3 · Einen Webdienst abfragen</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Jan Kirenz, 2026</p>
+<p>© Jan Kirenz, 2026 · HdM Stuttgart</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/04-gradio-app.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
-<p>Python · Google ADK 2 · uv</p>
+<p><a href="https://github.com/kirenz/google-adk-2-marketing">Quellcode</a></p>
 </div>
   </div>
 </footer>

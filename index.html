@@ -25,7 +25,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -39,23 +38,26 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-62578b7770ca10c31d269faba8c1b67e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5e2d2f0db6b69ca515b4e9878f18cc40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Keine Treffer",
     "search-matching-documents-text": "Treffer",
@@ -75,67 +77,241 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Google ADK 2 im Marketing</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Worum es geht</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Übersicht</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">Google ADK 2 im Marketing</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Suchen"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Worum es geht</span></a>
+ <span class="menu-text">Übersicht</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></a>
+  <a href="./kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1 · Agent und Werkzeug</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Workflow aus festen Schritten</span></a>
+  <a href="./kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2 · Workflow aus festen Schritten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a>
+  <a href="./kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4 · Eine App mit Gradio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der Agent als App mit Gradio</span></a>
+  <a href="./kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3 · Einen Webdienst abfragen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kapitel/05-ergebnisse-pruefen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 · Ergebnisse prüfen</span></a>
   </div>
 </li>
     </ul>
@@ -143,39 +319,20 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Inhaltsverzeichnis</h2>
-   
-  <ul>
-  <li><a href="#worum-es-geht" id="toc-worum-es-geht" class="nav-link active" data-scroll-target="#worum-es-geht">Worum es geht</a>
-  <ul class="collapse">
-  <li><a href="#der-fall-rösterei-morgenrot" id="toc-der-fall-rösterei-morgenrot" class="nav-link" data-scroll-target="#der-fall-rösterei-morgenrot">Der Fall: Rösterei Morgenrot</a></li>
-  <li><a href="#die-kapitel" id="toc-die-kapitel" class="nav-link" data-scroll-target="#die-kapitel">Die Kapitel</a></li>
-  <li><a href="#start" id="toc-start" class="nav-link" data-scroll-target="#start">Start</a></li>
-  </ul></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Google ADK 2 im Marketing</h1>
-<p class="subtitle lead">Agenten, Werkzeuge und Workflows am Fall Morgenrot</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Autor:in</div>
-    <div class="quarto-title-meta-contents">
-             <p>Jan Kirenz </p>
-          </div>
-  </div>
     
   
     
@@ -186,88 +343,108 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="worum-es-geht" class="level1 unnumbered">
-<h1 class="unnumbered">Worum es geht</h1>
-<p>Ein Sprachmodell schreibt gute Texte, rechnet aber unzuverlässig und kennt die Zahlen eines Unternehmens nicht. Ein Agent schließt diese Lücke. Er verbindet das Modell mit Regeln (der Instruction) und mit Werkzeugen, also Python-Funktionen, die Daten lesen und rechnen.</p>
-<p>Das Modell entscheidet, wann ein Werkzeug gebraucht wird. Gerechnet wird in Python.</p>
-<p>Dieses Buch baut solche Agenten mit Google ADK 2, dem Agent Development Kit von Google, Schritt für Schritt an einem Marketingfall. Jedes Kapitel hat ein lauffähiges Beispiel und eine Übung, die das Beispiel auf ein eigenes Unternehmen überträgt.</p>
-<p>Programmierkenntnisse sind keine Voraussetzung: Den Code schreibt ein Coding-Agent, etwa Antigravity oder Visual Studio Code mit Copilot. Beide funktionieren gleich, die Aufträge im Buch lassen sich in jeden der beiden Chats kopieren.</p>
-<p>Die eigene Aufgabe ist, den Code zu verstehen, Aufträge zu geben und Ergebnisse zu prüfen. Wie IDE, Coding-Agent, uv, Google ADK und GitHub zusammenhängen, zeigt die Seite <a href="https://kirenz.github.io/genai-web-analytics-ws2627/bausteine.html">Werkzeuge im Überblick</a> auf der Kursseite.</p>
-<section id="der-fall-rösterei-morgenrot" class="level2">
-<h2 class="anchored" data-anchor-id="der-fall-rösterei-morgenrot">Der Fall: Rösterei Morgenrot</h2>
-<p>Zwei Gründerinnen verkaufen frisch gerösteten Kaffee im Abo, eine Lieferung kostet 27 Euro. Vor dem Start haben sie sechs Wochen lang Suchanzeigen und Instagram getestet. Die Zahlen liegen in <code>daten/kampagne.csv</code> und sind erfunden.</p>
+<section id="übersicht" class="level1 unnumbered">
+<h1 class="unnumbered">Übersicht</h1>
+<p><span class="eyebrow">HdM Stuttgart · Generative AI &amp; Web Analytics · WS 2026/27</span></p>
+<section id="der-fall-rösterei-morgenrot" class="level2 case-title">
+<h2 class="case-title anchored" data-anchor-id="der-fall-rösterei-morgenrot">Wo lohnt sich Werbung für ein Kaffee-Abo?</h2>
+<p><span class="lead">Die Rösterei Morgenrot zahlt auf Instagram 18 Cent pro Klick, bei Suchanzeigen 60 Cent. Wie viel bleibt von diesem Vorteil, wenn eine Reservierung zählt?</span></p>
+<div data-lesson="vergleich"></div>
+<script src="lernbeispiele.js" defer=""></script>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Die Kampagnendaten
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die fiktive Rösterei Morgenrot hat vor dem Start sechs Wochen lang Werbung getestet. Eine Lieferung kostet 27 €. Die Tabelle enthält Reservierungen. Wie viele davon zu bezahlten Abos wurden, ist offen.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Kanal</th>
-<th style="text-align: right;">Kosten</th>
-<th style="text-align: right;">Impressionen</th>
-<th style="text-align: right;">Klicks</th>
-<th style="text-align: right;">Reservierungen</th>
+<th style="text-align: left;">Kennzahl</th>
+<th style="text-align: right;">Suchanzeigen</th>
+<th style="text-align: right;">Instagram</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Suchanzeigen</td>
+<td style="text-align: left;">Kosten</td>
 <td style="text-align: right;">384 €</td>
-<td style="text-align: right;">16.000</td>
-<td style="text-align: right;">640</td>
-<td style="text-align: right;">80</td>
+<td style="text-align: right;">216 €</td>
 </tr>
 <tr class="even">
-<td>Instagram</td>
-<td style="text-align: right;">216 €</td>
+<td style="text-align: left;">Impressionen</td>
+<td style="text-align: right;">16.000</td>
 <td style="text-align: right;">150.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Klicks</td>
+<td style="text-align: right;">640</td>
 <td style="text-align: right;">1.200</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reservierungen</td>
+<td style="text-align: right;">80</td>
 <td style="text-align: right;">51</td>
 </tr>
 </tbody>
 </table>
-<p>Die Gründerin hält Instagram für den besseren Kanal, weil der Klick nur 0,18 Euro kostet. Die Mitgründerin will Zahlen sehen, bevor mehr Geld fließt. Der Agent in diesem Buch hilft bei genau dieser Frage.</p>
+<p><a href="daten/kampagne.csv">Beispieldaten herunterladen</a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="die-kapitel" class="level2">
-<h2 class="anchored" data-anchor-id="die-kapitel">Die Kapitel</h2>
+<h2 class="anchored" data-anchor-id="die-kapitel">Vom Beispiel zum eigenen Agenten</h2>
+<p>Mit dem Agent Development Kit (ADK) von Google entsteht ein Agent für ein eigenes Unternehmen. Das Sprachmodell wählt ein Werkzeug aus. Eine Python-Funktion liest die Kampagnendaten und rechnet. Ob die Antwort stimmt, zeigt der Vergleich mit der Rückgabe.</p>
+<p>Die Reihenfolge folgt dem <a href="https://kirenz.github.io/genai-web-analytics-ws2627/projekt.html#die-schritte">Semesterprojekt</a>. Die App in Kapitel 4 lässt sich bereits mit dem ersten Werkzeug nutzen.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Kapitel</th>
-<th>Inhalt</th>
-<th>Stand</th>
+<th style="text-align: left;">Kapitel</th>
+<th style="text-align: left;">Ergebnis im eigenen Projekt</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1</td>
-<td><a href="./kapitel/01-erster-agent.html">Der erste Agent mit einem Werkzeug</a></td>
-<td>fertig</td>
+<td style="text-align: left;"><a href="./kapitel/01-erster-agent.html">1 · Agent und Werkzeug</a></td>
+<td style="text-align: left;">Ein Agent beantwortet Fragen zu einer CSV-Datei.</td>
 </tr>
 <tr class="even">
-<td>2</td>
-<td><a href="./kapitel/02-workflow.html">Ein Workflow aus festen Schritten</a></td>
-<td>fertig</td>
+<td style="text-align: left;"><a href="./kapitel/02-workflow.html">2 · Workflow</a></td>
+<td style="text-align: left;">Ein Bericht entsteht in drei festen Schritten.</td>
 </tr>
 <tr class="odd">
-<td>3</td>
-<td><a href="./kapitel/03-webdienst.html">Ein Werkzeug, das einen Webdienst abfragt</a></td>
-<td>fertig</td>
+<td style="text-align: left;"><a href="./kapitel/04-gradio-app.html">4 · Gradio-App</a></td>
+<td style="text-align: left;">Ein Chatfenster zeigt Werkzeugaufrufe und Antworten.</td>
 </tr>
 <tr class="even">
-<td>4</td>
-<td><a href="./kapitel/04-gradio-app.html">Der Agent als App mit Gradio</a></td>
-<td>fertig</td>
+<td style="text-align: left;"><a href="./kapitel/03-webdienst.html">3 · Webdienst</a></td>
+<td style="text-align: left;">Ein zweites Werkzeug holt externe Daten.</td>
 </tr>
 <tr class="odd">
-<td>5</td>
-<td>Ergebnisse prüfen</td>
-<td>folgt</td>
+<td style="text-align: left;"><a href="./kapitel/05-ergebnisse-pruefen.html">5 · Ergebnisse prüfen</a></td>
+<td style="text-align: left;">Drei dokumentierte Läufe, Prüfprotokoll und README liegen vor.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="start" class="level2">
-<h2 class="anchored" data-anchor-id="start">Start</h2>
-<p><strong>Im Kurs Generative AI &amp; Web Analytics</strong> arbeiten Sie im eigenen Projektordner <code>gwa26-agent-&lt;nachname&gt;</code>. Wie er startklar wird, steht auf der Seite <a href="https://kirenz.github.io/genai-web-analytics-ws2627/einrichtung.html#adk">Einrichtung</a> des Kurses, die Schritte mit empfohlenen Daten auf der Seite <a href="https://kirenz.github.io/genai-web-analytics-ws2627/projekt.html">Semesterprojekt</a>. Jedes Kapitel zeigt zuerst das Morgenrot-Beispiel zum Lesen und überträgt es dann mit Aufträgen an den Coding-Agenten auf das eigene Unternehmen. Wer feststeckt, bucht einen <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> (15 Minuten, online über Google Meet).</p>
-<p>Die Beispiele nutzen google-adk 2.13.0 und Python 3.13. Im eigenen Projekt installiert <code>uv add google-adk</code> die aktuelle Version, die Befehle im Buch funktionieren damit genauso.</p>
+<h2 class="anchored" data-anchor-id="start">Einstieg</h2>
+<p>Das Beispiel Morgenrot dient zum Nachvollziehen. Die Abgabe entsteht im eigenen privaten Repository <code>gwa26-agent-&lt;nachname&gt;</code>. Ein Coding-Agent in Antigravity oder VS Code mit Copilot kann beim Schreiben des Codes helfen. Die Prüfung der Ergebnisse gehört zur eigenen Arbeit.</p>
+<p><a href="https://kirenz.github.io/genai-web-analytics-ws2627/einrichtung.html#adk" class="btn btn-outline-primary">Einrichtung</a> <a href="https://kirenz.github.io/genai-web-analytics-ws2627/bausteine.html" class="btn btn-outline-primary">Werkzeuge im Überblick</a> <a href="./kapitel/01-erster-agent.html" class="btn btn-primary">Zum ersten Agenten</a></p>
+</section>
+<section id="prüfung" class="level2">
+<h2 class="anchored" data-anchor-id="prüfung">Prüfung</h2>
+<p><span class="badge-ga">Verstehen</span> Die E-Klausur umfasst 70 Punkte. Dieses Buch behandelt unter anderem Kennzahlen, Modell, Kontext, Werkzeuge und das Prüfen von Ergebnissen. Alle Themen stehen auf der <a href="https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html">Prüfungsseite</a>.</p>
+<p><span class="badge-wa">Umsetzen</span> Für den Agenten im Semesterprojekt gibt es 30 Punkte. Die Buchstaben am Kapitelende verweisen auf die Kriterien der Prüfungsseite. Die Selbsttests dienen zum Üben.</p>
+<p>Bei technischen Fragen hilft ein <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> mit der Fehlermeldung. Die Buchbeispiele verwenden Python 3.13 und <code>google-adk==2.13.0</code>.</p>
 
 
 </section>
@@ -294,6 +471,19 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -696,8 +886,8 @@ document.addEventListener("DOMContentLoaded", function () {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./kapitel/01-erster-agent.html" class="pagination-link" aria-label="Der erste Agent mit einem Werkzeug">
-        <span class="nav-page-text"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./kapitel/01-erster-agent.html" class="pagination-link" aria-label="1 · Agent und Werkzeug">
+        <span class="nav-page-text"><span class="chapter-title">1 · Agent und Werkzeug</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -705,13 +895,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Jan Kirenz, 2026</p>
+<p>© Jan Kirenz, 2026 · HdM Stuttgart</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
-<p>Python · Google ADK 2 · uv</p>
+<p><a href="https://github.com/kirenz/google-adk-2-marketing">Quellcode</a></p>
 </div>
   </div>
 </footer>

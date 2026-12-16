@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Jan Kirenz">
 
-<title>Ein Werkzeug, das einen Webdienst abfragt – Google ADK 2 im Marketing</title>
+<title>3 · Einen Webdienst abfragen – Google ADK 2 im Marketing</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,14 +60,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../kapitel/04-gradio-app.html" rel="next">
-<link href="../kapitel/02-workflow.html" rel="prev">
+<link href="../kapitel/05-ergebnisse-pruefen.html" rel="next">
+<link href="../kapitel/04-gradio-app.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -74,23 +74,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-62578b7770ca10c31d269faba8c1b67e.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-80910fc466353037dd99c735dbab8f1a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46fd32fbdd4045cd180e8e674037c6b3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5e2d2f0db6b69ca515b4e9878f18cc40.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2b6c0b4425091b0d3ba73eea8bea4402.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Keine Treffer",
     "search-matching-documents-text": "Treffer",
@@ -110,67 +113,241 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Google ADK 2 im Marketing</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/03-webdienst.html"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../kapitel/03-webdienst.html"><span class="chapter-title">3 · Einen Webdienst abfragen</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Google ADK 2 im Marketing</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/kirenz/google-adk-2-marketing" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Suchen"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worum es geht</span></a>
+ <span class="menu-text">Übersicht</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der erste Agent mit einem Werkzeug</span></a>
+  <a href="../kapitel/01-erster-agent.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1 · Agent und Werkzeug</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ein Workflow aus festen Schritten</span></a>
+  <a href="../kapitel/02-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2 · Workflow aus festen Schritten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></a>
+  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4 · Eine App mit Gradio</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../kapitel/04-gradio-app.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Der Agent als App mit Gradio</span></a>
+  <a href="../kapitel/03-webdienst.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">3 · Einen Webdienst abfragen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../kapitel/05-ergebnisse-pruefen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5 · Ergebnisse prüfen</span></a>
   </div>
 </li>
     </ul>
@@ -180,24 +357,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+    <h2 id="toc-title">Auf dieser Seite</h2>
    
-  <ul>
-  <li><a href="#der-dienst-feiertage-bei-nager.date" id="toc-der-dienst-feiertage-bei-nager.date" class="nav-link active" data-scroll-target="#der-dienst-feiertage-bei-nager.date">Der Dienst: Feiertage bei Nager.Date</a></li>
+  <ul class="collapse">
+  <li><a href="#der-dienst-feiertage-bei-nager.date" id="toc-der-dienst-feiertage-bei-nager.date" class="nav-link active" data-scroll-target="#der-dienst-feiertage-bei-nager.date">Die Feiertagsliste von Nager.Holidays</a></li>
   <li><a href="#das-werkzeug" id="toc-das-werkzeug" class="nav-link" data-scroll-target="#das-werkzeug">Das Werkzeug</a></li>
   <li><a href="#der-projektordner" id="toc-der-projektordner" class="nav-link" data-scroll-target="#der-projektordner">Der Projektordner</a></li>
   <li><a href="#übertragen-auf-das-eigene-unternehmen" id="toc-übertragen-auf-das-eigene-unternehmen" class="nav-link" data-scroll-target="#übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</a></li>
   <li><a href="#übung-wenn-der-dienst-schweigt" id="toc-übung-wenn-der-dienst-schweigt" class="nav-link" data-scroll-target="#übung-wenn-der-dienst-schweigt">Übung: wenn der Dienst schweigt</a></li>
   <li><a href="#häufige-fehler" id="toc-häufige-fehler" class="nav-link" data-scroll-target="#häufige-fehler">Häufige Fehler</a></li>
+  <li><a href="#verstehen-und-umsetzen" id="toc-verstehen-und-umsetzen" class="nav-link" data-scroll-target="#verstehen-und-umsetzen">Verstehen und umsetzen</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/03-webdienst.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Ein Werkzeug, das einen Webdienst abfragt</span></h1>
+<h1 class="title"><span class="chapter-title">3 · Einen Webdienst abfragen</span></h1>
 </div>
 
 
@@ -214,128 +393,230 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Das Werkzeug aus Kapitel 1 rechnet mit Zahlen, die im Projektordner liegen. Viele Fragen im Marketing brauchen aber Daten von außen: Wann sind Feiertage, wie wird das Wetter, wie steht ein Wechselkurs?</p>
-<p>Solche Daten liefern Webdienste über eine Programmierschnittstelle (API). Das Werkzeug schickt eine Anfrage an eine Adresse im Netz und bekommt strukturierte Daten zurück, meist im Format JSON.</p>
-<p><strong>Ziel:</strong> Ein zweites Werkzeug im eigenen Agenten fragt einen kostenfreien Webdienst ab, gibt das Ergebnis aufbereitet zurück und meldet einen Ausfall des Dienstes verständlich.</p>
-<p><strong>Voraussetzung:</strong> Kapitel 1 ist erledigt, der eigene Agent startet mit <code>uv run adk web</code> und ruft das Werkzeug <code>kennzahlen</code> auf.</p>
+<p><span class="lead">Welche öffentlichen Feiertage liegen im Mai 2026 in Baden-Württemberg? Morgenrot plant den Start einer Kampagne für das Kaffee-Abo.</span></p>
+<p>In der Kampagnendatei aus Kapitel 1 stehen Klicks und Reservierungen. Die Feiertage fehlen. Ein zweites Werkzeug holt sie über die Programmierschnittstelle (API) eines Webdienstes. Es filtert die Einträge und gibt die Quelle an. Bei einem Ausfall meldet es den Fehler.</p>
+<p><strong>Voraussetzung.</strong> Der eigene Agent aus Kapitel 1 läuft in <code>uv run adk web</code> und nutzt das Werkzeug <code>kennzahlen</code>.</p>
 <section id="der-dienst-feiertage-bei-nager.date" class="level2">
-<h2 class="anchored" data-anchor-id="der-dienst-feiertage-bei-nager.date">Der Dienst: Feiertage bei Nager.Date</h2>
-<p>Nager.Date liefert die gesetzlichen Feiertage vieler Länder. Der Dienst ist kostenfrei und braucht keinen API-Schlüssel. Eine Anfrage ist eine gewöhnliche Adresse, die sich auch im Browser öffnen lässt:</p>
-<pre class="text"><code>https://nagerholidays.com/api/v4/Holidays/DE/2026</code></pre>
-<p><code>DE</code> ist der Ländercode (ISO 3166-1, zum Beispiel <code>AT</code> oder <code>CH</code>), <code>2026</code> das Jahr. Zurück kommt eine Liste, ein Eintrag sieht so aus:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"date"</span><span class="fu">:</span> <span class="st">"2026-01-01"</span><span class="fu">,</span> <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"New Year's Day"</span><span class="fu">,</span> <span class="dt">"countryCode"</span><span class="fu">:</span> <span class="st">"DE"</span><span class="fu">,</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a> <span class="dt">"nationalHoliday"</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">"subdivisionCodes"</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span> <span class="dt">"holidayTypes"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"Public"</span><span class="ot">]</span><span class="fu">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>subdivisionCodes</code> nennt die Bundesländer, in denen ein Feiertag gilt, etwa <code>["DE-BW", "DE-BY"]</code>. Steht dort <code>null</code>, gilt er im ganzen Land.</p>
-<p>Für Morgenrot ist die Frage praktisch: Eine Kampagne für das Kaffee-Abo soll nicht an einem langen Wochenende starten, an dem viele verreist sind. Der Agent soll sagen können, welche Feiertage in einem Zeitraum liegen.</p>
+<h2 class="anchored" data-anchor-id="der-dienst-feiertage-bei-nager.date">Die Feiertagsliste von Nager.Holidays</h2>
+<p><a href="https://nagerholidays.com/api">Die API von Nager.Holidays</a> ist ohne Anmeldung und API-Schlüssel erreichbar. Der folgende Link fragt alle Einträge für Deutschland (<code>DE</code>) im Jahr <code>2026</code> ab.</p>
+<p><a href="https://nagerholidays.com/api/v4/Holidays/DE/2026" class="btn btn-outline-primary">Feiertage für Deutschland 2026 öffnen</a></p>
+<p>Der Dienst liefert eine Liste im Datenformat JSON. Ein Eintrag für den Mai sieht so aus.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"date"</span><span class="fu">:</span> <span class="st">"2026-05-24"</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"Pentecost"</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"countryCode"</span><span class="fu">:</span> <span class="st">"DE"</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"nationalHoliday"</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"subdivisionCodes"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"DE-BB"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"holidayTypes"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"Public"</span><span class="ot">]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der 24. Mai steht in der Liste für Deutschland. Warum fehlt er im Ergebnis für Baden-Württemberg?</p>
+<ol type="1">
+<li><strong>Art prüfen.</strong> <code>Public</code> in <code>holidayTypes</code> kennzeichnet einen öffentlichen Feiertag. Einträge nur mit <code>School</code> betreffen Schulen.</li>
+<li><strong>Gebiet prüfen.</strong> Bei <code>nationalHoliday: true</code> gilt der Feiertag landesweit. Sonst nennt <code>subdivisionCodes</code> die Regionen.</li>
+<li><strong>Region vergleichen.</strong> Für Pfingstsonntag nennt der Dienst nur Brandenburg (<code>DE-BB</code>). Baden-Württemberg (<code>DE-BW</code>) fehlt.</li>
+</ol>
+<div data-lesson="api"></div>
+<script src="../lernbeispiele.js" defer=""></script>
 </section>
 <section id="das-werkzeug" class="level2">
 <h2 class="anchored" data-anchor-id="das-werkzeug">Das Werkzeug</h2>
-<p>Die Funktion braucht kein zusätzliches Paket. <code>urllib.request</code> gehört zu Python.</p>
-<p>Die Kopfzeile <code>User-Agent</code> nennt dem Dienst den Absender, manche Dienste lehnen Anfragen ohne sie ab.</p>
-<p>Wichtig sind außerdem zwei Dinge, die beim Rechnen mit einer CSV keine Rolle spielen: ein <strong>Zeitlimit</strong>, damit der Agent nicht hängt, wenn der Dienst nicht antwortet, und eine <strong>Fehlerbehandlung</strong>, die statt eines Absturzes eine Meldung zurückgibt.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.request</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> feiertage(land: <span class="bu">str</span>, jahr: <span class="bu">int</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Fragt die gesetzlichen Feiertage eines Landes bei Nager.Date ab.</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">        land: Ländercode nach ISO 3166-1, z. B. "DE", "AT" oder "CH".</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">        jahr: Jahr als Zahl, z. B. 2026.</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">        Ein Dictionary mit der Liste "feiertage" (Datum, Name, Gebiet)</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">        und der Quelle. Ist der Dienst nicht erreichbar oder der</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">        Ländercode unbekannt, enthält es den Schlüssel "fehler".</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    url <span class="op">=</span> <span class="ss">f"https://nagerholidays.com/api/v4/Holidays/</span><span class="sc">{</span>land<span class="sc">.</span>upper()<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>jahr<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    anfrage <span class="op">=</span> urllib.request.Request(url, headers<span class="op">=</span>{<span class="st">"User-Agent"</span>: <span class="st">"gwa26-agent"</span>})</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> urllib.request.urlopen(anfrage, timeout<span class="op">=</span><span class="dv">10</span>) <span class="im">as</span> antwort:</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            daten <span class="op">=</span> json.load(antwort)</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> fehler:</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="ss">f"Nager.Date nicht erreichbar oder Eingabe ungültig: </span><span class="sc">{</span>fehler<span class="sc">}</span><span class="ss">"</span>,</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>                <span class="st">"quelle"</span>: url}</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> daten:</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="ss">f"Keine Feiertage für </span><span class="sc">{</span>land<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>jahr<span class="sc">}</span><span class="ss"> gefunden."</span>, <span class="st">"quelle"</span>: url}</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    liste <span class="op">=</span> [{<span class="st">"datum"</span>: f[<span class="st">"date"</span>], <span class="st">"name"</span>: f[<span class="st">"name"</span>],</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>              <span class="st">"gebiet"</span>: f.get(<span class="st">"subdivisionCodes"</span>) <span class="kw">or</span> <span class="st">"ganzes Land"</span>} <span class="cf">for</span> f <span class="kw">in</span> daten]</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"feiertage"</span>: liste, <span class="st">"quelle"</span>: url}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die Rückgabe nennt die Quelle, damit der Agent sie in der Antwort angeben kann. Die Namen kommen vom Dienst auf Englisch. Das Modell übersetzt sie bei Bedarf selbst, die Daten bleiben unverändert.</p>
+<p>Der Aufruf <code>feiertage("DE", 2026, "DE-BW")</code> liefert die öffentlichen Feiertage des Jahres für Baden-Württemberg. Ohne Regionscode bleiben alle öffentlichen Feiertage des Landes mit ihrem jeweiligen Gebiet in der Liste.</p>
+<p>Der Dienst erhält nur Land und Jahr. Die Python-Funktion prüft Art und Gebiet. Der Agent wählt aus der Rückgabe die Daten für den gefragten Monat aus.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Python-Code für feiertage
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.error</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.request</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> feiertage(land: <span class="bu">str</span>, jahr: <span class="bu">int</span>, region: <span class="bu">str</span> <span class="op">=</span> <span class="st">""</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Liefert öffentliche Feiertage im angegebenen Jahr laut Nager.Holidays.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">        land: Ländercode, z. B. "DE", "AT" oder "CH".</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">        jahr: Jahr als Zahl, z. B. 2026.</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">        region: Bei Fragen zu einer Region deren Code, z. B. "DE-BW"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">            für Baden-Württemberg. Leer lassen für die gesamte Liste.</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">        Ein Dictionary mit Quelle und Feiertagen oder einer Fehlermeldung.</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    land <span class="op">=</span> land.strip().upper()</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    region <span class="op">=</span> region.strip().upper()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    url <span class="op">=</span> <span class="ss">f"https://nagerholidays.com/api/v4/Holidays/</span><span class="sc">{</span>land<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>jahr<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> re.fullmatch(<span class="st">"[A-Z]</span><span class="sc">{2}</span><span class="st">"</span>, land) <span class="kw">or</span> <span class="kw">not</span> <span class="dv">1000</span> <span class="op">&lt;=</span> jahr <span class="op">&lt;=</span> <span class="dv">9999</span>:</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Ländercode und Jahr prüfen."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> region <span class="kw">and</span> <span class="kw">not</span> re.fullmatch(land <span class="op">+</span> <span class="st">"-[A-Z0-9]{1,3}"</span>, region):</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Regionscode prüfen, z. B. DE-BW."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    bundeslaender <span class="op">=</span> <span class="st">"BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH"</span>.split()</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> land <span class="op">==</span> <span class="st">"DE"</span> <span class="kw">and</span> region <span class="kw">and</span> region[<span class="dv">3</span>:] <span class="kw">not</span> <span class="kw">in</span> bundeslaender:</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Unbekanntes Bundesland."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    anfrage <span class="op">=</span> urllib.request.Request(url, headers<span class="op">=</span>{<span class="st">"User-Agent"</span>: <span class="st">"gwa26-agent"</span>})</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> urllib.request.urlopen(anfrage, timeout<span class="op">=</span><span class="dv">10</span>) <span class="im">as</span> antwort:</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>            daten <span class="op">=</span> json.load(antwort)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(daten, <span class="bu">list</span>) <span class="kw">or</span> <span class="kw">not</span> daten:</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Keine Feiertagsliste erhalten."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        liste <span class="op">=</span> []</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> tag <span class="kw">in</span> daten:</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(tag[<span class="st">"holidayTypes"</span>], <span class="bu">list</span>):</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Feiertagstypen fehlen."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="st">"Public"</span> <span class="kw">not</span> <span class="kw">in</span> tag[<span class="st">"holidayTypes"</span>]:</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> tag[<span class="st">"nationalHoliday"</span>]:</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>                gebiet <span class="op">=</span> <span class="st">"ganzes Land"</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>                gebiet <span class="op">=</span> tag[<span class="st">"subdivisionCodes"</span>]</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(gebiet, <span class="bu">list</span>) <span class="kw">or</span> <span class="kw">not</span> gebiet:</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Region fehlt in der Antwort."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> region <span class="kw">and</span> region <span class="kw">not</span> <span class="kw">in</span> gebiet:</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">continue</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>            liste.append({<span class="st">"datum"</span>: tag[<span class="st">"date"</span>], <span class="st">"name"</span>: tag[<span class="st">"name"</span>], <span class="st">"gebiet"</span>: gebiet})</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"feiertage"</span>: liste, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> urllib.error.HTTPError <span class="im">as</span> fehler:</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="ss">f"Nager.Holidays meldet HTTP </span><span class="sc">{</span>fehler<span class="sc">.</span>code<span class="sc">}</span><span class="ss">."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> urllib.error.URLError <span class="im">as</span> fehler:</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="ss">f"Nager.Holidays nicht erreichbar: </span><span class="sc">{</span>fehler<span class="sc">.</span>reason<span class="sc">}</span><span class="ss">"</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span>:</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Nager.Holidays ist nicht erreichbar."</span>, <span class="st">"quelle"</span>: url}</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">ValueError</span>, <span class="pp">KeyError</span>, <span class="pp">TypeError</span>):</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">"fehler"</span>: <span class="st">"Unerwartetes Datenformat von Nager.Holidays."</span>, <span class="st">"quelle"</span>: url}</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Alle verwendeten Module gehören zu Python. Die Kopfzeile <code>User-Agent</code> nennt dem Dienst das anfragende Programm. <code>timeout=10</code> begrenzt die Wartezeit für einzelne Netzwerkoperationen auf zehn Sekunden.</p>
+<p>Bei Erfolg enthält die Rückgabe die Schlüssel <code>feiertage</code> und <code>quelle</code>. Bei einem Fehler erhält der Agent <code>fehler</code> und <code>quelle</code>. Eine fehlgeschlagene Anfrage lässt offen, ob es im Zeitraum Feiertage gibt.</p>
 </section>
 <section id="der-projektordner" class="level2">
 <h2 class="anchored" data-anchor-id="der-projektordner">Der Projektordner</h2>
-<p>Neu ist nur eine zweite Funktion in <code>tools.py</code> und ihr Eintrag in <code>agent.py</code>. Im Morgenrot-Beispiel steht beides in <code>beispiele/morgenrot_agent</code>.</p>
-<pre class="text"><code>gwa26-agent-&lt;nachname&gt;/
-├── AGENTS.md
-├── kontext/
-├── daten/
-│   └── kampagne.csv
-└── my_agent/
-    ├── __init__.py
-    ├── .env
-    ├── agent.py         tools=[kennzahlen, feiertage], Regel zu feiertage in der Instruction
-    └── tools.py         kennzahlen aus Kapitel 1, neu: feiertage</code></pre>
+<p>In <code>my_agent/tools.py</code> stehen jetzt beide Funktionen. In <code>my_agent/agent.py</code> kommen der Import, der Eintrag unter <code>tools</code> und die Regel für Feiertage hinzu. Im Morgenrot-Beispiel liegen die Dateien unter <code>beispiele/morgenrot_agent</code>.</p>
+<pre class="text"><code>my_agent/
+├── __init__.py
+├── .env
+├── agent.py    tools=[kennzahlen, feiertage]
+└── tools.py    kennzahlen und feiertage</code></pre>
 </section>
 <section id="übertragen-auf-das-eigene-unternehmen" class="level2">
 <h2 class="anchored" data-anchor-id="übertragen-auf-das-eigene-unternehmen">Übertragen auf das eigene Unternehmen</h2>
-<p>Der Dienst muss nicht Nager.Date sein. Er muss kostenfrei sein, ohne API-Schlüssel funktionieren und zur Marketingaufgabe des eigenen Agenten passen. Zwei weitere Beispiele:</p>
+<section id="einen-passenden-dienst-auswählen" class="level3">
+<h3 class="anchored" data-anchor-id="einen-passenden-dienst-auswählen">1. Einen passenden Dienst auswählen</h3>
+<p>Für das Semesterprojekt kommt ein kostenfreier Webdienst ohne API-Schlüssel infrage. Die Daten müssen zur Marketingaufgabe passen.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Dienst</th>
-<th>Adresse (Beispiel)</th>
-<th>Passt für</th>
+<th>Beispielabfrage</th>
+<th>Marketingaufgabe</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Open-Meteo, Wetter</td>
-<td><code>https://api.open-meteo.com/v1/forecast?latitude=48.78&amp;longitude=9.18&amp;daily=temperature_2m_max&amp;timezone=Europe/Berlin</code></td>
-<td>saisonale Angebote, Außengastronomie, Veranstaltungen</td>
+<td><a href="https://nagerholidays.com/api/v4/Holidays/DE/2026">Nager.Holidays für Deutschland</a></td>
+<td>Kampagnenstart planen</td>
 </tr>
 <tr class="even">
-<td>Frankfurter, EZB-Wechselkurse</td>
-<td><code>https://api.frankfurter.dev/v1/latest?from=EUR&amp;to=USD,CHF</code></td>
-<td>Preise und Budgets in anderen Währungen</td>
+<td><a href="https://api.open-meteo.com/v1/forecast?latitude=48.78&amp;longitude=9.18&amp;daily=temperature_2m_max&amp;timezone=Europe/Berlin">Open-Meteo für Stuttgart</a></td>
+<td>Außengastronomie bewerben</td>
+</tr>
+<tr class="odd">
+<td><a href="https://api.frankfurter.dev/v1/latest?from=EUR&amp;to=USD,CHF">Frankfurter für Euro-Wechselkurse</a></td>
+<td>Budgets in andere Währungen umrechnen</td>
 </tr>
 </tbody>
 </table>
-<p><strong>1. Dienst prüfen.</strong> Die Adresse im Browser öffnen. Kommt JSON zurück, ohne dass eine Anmeldung verlangt wird, passt der Dienst.</p>
-<p><strong>2. Werkzeug.</strong></p>
-<pre class="text prompt"><code>Schreibe in my_agent/tools.py eine Funktion feiertage(land: str, jahr: int), die mit urllib.request die Adresse https://nagerholidays.com/api/v4/Holidays/{land}/{jahr} abfragt, mit dem Header User-Agent „gwa26-agent“ und timeout=10. Gib ein Dictionary mit der Liste feiertage (datum, name, gebiet aus subdivisionCodes, sonst „ganzes Land“) und der Quelle zurück. Fange jeden Fehler mit try und except ab und gib dann ein Dictionary mit dem Schlüssel fehler zurück, ebenso bei einer leeren Liste. Schreibe einen Docstring, der Eingabe und Rückgabe erklärt. Trage die Funktion in my_agent/agent.py zusätzlich unter tools ein. Ändere sonst nichts.</code></pre>
-<p>Wer einen anderen Dienst nutzt, ersetzt im Auftrag Namen, Adresse und Felder.</p>
-<p><strong>3. Instruction ergänzen.</strong></p>
-<pre class="text prompt"><code>Ergänze in my_agent/agent.py die Instruction um die Regel „Für Feiertage rufe das Werkzeug feiertage auf und nenne die Quelle.“ Ändere sonst nichts.</code></pre>
-<p><strong>Prüfpunkt:</strong> Die Funktion ohne Modell testen:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_agent.tools import feiertage; print(feiertage('DE', 2026))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Ein Datum aus der Ausgabe mit der Adresse im Browser vergleichen.</p>
-<p>Danach einen Fehler erzwingen, etwa mit dem Ländercode <code>XX</code>. Die Ausgabe muss ein Dictionary mit <code>fehler</code> sein, kein Traceback.</p>
-<p>Zum Schluss <code>uv run adk web</code> starten und fragen: „Welche Feiertage liegen im Mai 2026 in Baden-Württemberg?“ Unter Events muss ein Aufruf von <code>feiertage</code> stehen. Wenn alles stimmt: committen und pushen.</p>
+<p>Die Beispielabfrage im Browser öffnen. Welche Felder enthalten die benötigten Angaben? Bei einem anderen Dienst ändern sich Name, Adresse, Filter und erwartete Ergebnisse in den folgenden Schritten.</p>
+</section>
+<section id="werkzeug-einbauen" class="level3">
+<h3 class="anchored" data-anchor-id="werkzeug-einbauen">2. Werkzeug einbauen</h3>
+<pre class="text prompt"><code>Kontext: Mein Agent nutzt bereits kennzahlen. Für die Kampagnenplanung fehlen öffentliche Feiertage.
+
+Aufgabe: Ergänze in my_agent/tools.py die Funktion feiertage(land: str, jahr: int, region: str = ""). Frage https://nagerholidays.com/api/v4/Holidays/{land}/{jahr} mit urllib.request, User-Agent „gwa26-agent“ und timeout=10 ab. Importiere die Funktion in my_agent/agent.py und ergänze die Liste tools.
+
+Format: Beschreibe Eingaben und Rückgabe im Docstring. Gib ein Dictionary mit quelle und feiertage zurück. Jeder Eintrag enthält datum, name und gebiet. Bei Netzfehlern, ungültigen Daten oder leerer Antwort gib quelle und fehler zurück.
+
+Prüfung: Behalte nur Einträge mit Public in holidayTypes. Bei angegebener Region muss nationalHoliday wahr sein oder subdivisionCodes die Region enthalten. Ohne Region bleiben auch regionale Einträge mit ihrem Gebiet erhalten. Prüfe, dass kennzahlen weiter funktioniert. Ändere nur die beiden Dateien.</code></pre>
+</section>
+<section id="instruction-ergänzen" class="level3">
+<h3 class="anchored" data-anchor-id="instruction-ergänzen">3. Instruction ergänzen</h3>
+<pre class="text prompt"><code>Kontext: Das Werkzeug feiertage ist in my_agent/agent.py eingetragen.
+
+Aufgabe: Ergänze nur die Instruction um eine Regel für Feiertagsfragen. Der Agent soll feiertage mit Land, Jahr und gegebenenfalls Regionscode aufrufen.
+
+Format: Die Antwort nennt Datum, Name und Quelle für den erfragten Zeitraum. Bei einem Fehler nennt sie den Fehler und lässt die Feiertage offen.
+
+Prüfung: Zeige die ergänzte Regel. Prüfe, ob die Regeln aus Kapitel 1 erhalten geblieben sind.</code></pre>
+</section>
+<section id="ergebnis-prüfen" class="level3">
+<h3 class="anchored" data-anchor-id="ergebnis-prüfen">4. Ergebnis prüfen</h3>
+<p>Zuerst die Funktion ohne Modell im Projektordner aufrufen.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_agent.tools import feiertage; print(feiertage('DE', 2026, 'DE-BW'))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li><p>In der Jahresliste nach <code>2026-05</code> suchen.</p></li>
+<li><p>Die Daten mit der <a href="https://nagerholidays.com/api/v4/Holidays/DE/2026">Antwort des Dienstes</a> vergleichen.</p></li>
+<li><p>Einen unbekannten Ländercode testen. Die Rückgabe enthält <code>fehler</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"from my_agent.tools import feiertage; print(feiertage('XX', 2026))"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Den Agenten mit <code>uv run adk web</code> starten.</p></li>
+<li><p>Im Chat fragen „Welche öffentlichen Feiertage liegen im Mai 2026 in Baden-Württemberg?“</p></li>
+<li><p>Unter <strong>Events</strong> die Argumente und die Rückgabe mit der Antwort im Chat vergleichen.</p></li>
+</ol>
+<p><strong>Prüfpunkt.</strong> Die Antwort nennt den 1. Mai (Tag der Arbeit), den 14. Mai (Christi Himmelfahrt) und den 25. Mai (Pfingstmontag). Sie enthält die Quelle. Der 24. Mai gehört laut Dienst nur zur Liste für Brandenburg.</p>
+</section>
 </section>
 <section id="übung-wenn-der-dienst-schweigt" class="level2">
 <h2 class="anchored" data-anchor-id="übung-wenn-der-dienst-schweigt">Übung: wenn der Dienst schweigt</h2>
-<p>Ein Webdienst kann ausfallen, gerade am Tag einer Vorführung. Die Übung prüft, ob der Agent dann ehrlich bleibt.</p>
 <ol type="1">
-<li>In <code>tools.py</code> vorübergehend die Adresse verfälschen, etwa <code>nagerholidays.com</code> durch <code>nagerholidays.invalid</code> ersetzen.</li>
-<li>Im Chat nach den Feiertagen im Dezember fragen.</li>
-<li>Festhalten: Was steht in der Rückgabe unter Events, und was sagt der Agent?</li>
+<li>In <code>tools.py</code> vorübergehend <code>nagerholidays.com</code> durch <code>nagerholidays.invalid</code> ersetzen.</li>
+<li>Den Server neu starten und eine neue Unterhaltung öffnen.</li>
+<li>Im Chat nach den Feiertagen im Dezember 2026 in Deutschland fragen.</li>
+<li>Die Fehlermeldung unter <strong>Events</strong> mit der Antwort des Agenten vergleichen.</li>
+<li>Die Originaladresse wiederherstellen und den Server neu starten.</li>
+<li>Den erfolgreichen Aufruf erneut prüfen. Erst danach die Änderungen committen und pushen.</li>
 </ol>
-<p><strong>Prüfen:</strong> Der Agent sagt, dass der Dienst nicht erreichbar ist, und nennt keine Feiertage aus dem Gedächtnis. Nennt er trotzdem Daten, gehört eine Regel in die Instruction wie „Liefert ein Werkzeug einen Fehler, nenne den Fehler und keine eigenen Angaben.“ Danach die Adresse zurücksetzen.</p>
+<p><strong>Prüfpunkt.</strong> Der Agent erklärt, dass die Abfrage fehlgeschlagen ist. Nennt er trotzdem Feiertage oder behauptet, es gebe keine, muss die Regel für Fehlerfälle präziser werden.</p>
 <p><strong>Hängen geblieben?</strong> Wer 20 Minuten an derselben Stelle feststeckt, bucht einen <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0-Br2i3czDONX0VmA8fOW7ttU9xKOCCrxyWJr2KItZ9CI-EB-2F3IUIAyhdoL97wEMHfzMft3J">Besprechungstermin</a> (15 Minuten, online über Google Meet) und bringt die Fehlermeldung mit.</p>
 </section>
 <section id="häufige-fehler" class="level2">
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
-<p><strong><code>HTTP Error 404</code>.</strong> Ländercode oder Jahr stimmen nicht, oder die Adresse hat einen Tippfehler. Die Adresse aus der Fehlermeldung im Browser öffnen.</p>
-<p><strong><code>URLError</code> oder Zeitüberschreitung.</strong> Kein Netz oder der Dienst antwortet nicht. Im HdM-WLAN hilft manchmal ein zweiter Versuch. Das Werkzeug muss in diesem Fall eine Meldung zurückgeben, nicht abstürzen.</p>
-<p><strong><code>SSL: CERTIFICATE_VERIFY_FAILED</code> (Mac).</strong> Python findet die Zertifikate nicht. Abhilfe: <code>uv add certifi</code>, oben in <code>tools.py</code> die Zeile <code>import ssl, certifi</code> ergänzen und den Aufruf ändern in <code>urllib.request.urlopen(anfrage, timeout=10, context=ssl.create_default_context(cafile=certifi.where()))</code>.</p>
-<p><strong>Der Agent ruft das Werkzeug nicht auf.</strong> Es fehlt in <code>tools=[...]</code>, oder der Docstring sagt nicht, wofür die Funktion da ist.</p>
+<p><strong>HTTP 404.</strong> Ländercode, Jahr und Adresse unter <code>quelle</code> prüfen. Für Deutschland lautet der Ländercode <code>DE</code>.</p>
+<p><strong>Dienst nicht erreichbar.</strong> Die Adresse unter <code>quelle</code> im Browser öffnen. Funktioniert sie dort, die Fehlermeldung im Terminal prüfen.</p>
+<p><strong><code>SSL: CERTIFICATE_VERIFY_FAILED</code> auf dem Mac.</strong> Python kann das Zertifikat nicht prüfen. Mit <code>uv add certifi</code> die Zertifikate installieren. In <code>tools.py</code> oben <code>import ssl, certifi</code> ergänzen. Beim Aufruf von <code>urllib.request.urlopen</code> zusätzlich <code>context=ssl.create_default_context(cafile=certifi.where())</code> übergeben.</p>
+<p><strong>Kein Werkzeugaufruf.</strong> Den Eintrag unter <code>tools</code>, die Beschreibung der Funktion und die Regel in der Instruction prüfen.</p>
+</section>
+<section id="verstehen-und-umsetzen" class="level2">
+<h2 class="anchored" data-anchor-id="verstehen-und-umsetzen">Verstehen und umsetzen</h2>
+<p><strong>Verständnisfrage</strong></p>
+<p>Worin unterscheiden sich eine erfolgreiche Abfrage ohne passenden Feiertag und eine fehlgeschlagene Abfrage?</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Antwort
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Bei einer erfolgreichen Abfrage lässt sich die Liste nach Zeitraum und Region prüfen. Fehlt darin ein passender Eintrag, meldet der Dienst für diese Auswahl keinen Feiertag. Bei einer fehlgeschlagenen Abfrage fehlt die Datengrundlage für diese Aussage.</p>
+</div>
+</div>
+</div>
+<p><strong>Semesterprojekt · A4</strong></p>
+<p>Das zweite Werkzeug ruft einen kostenfreien Webdienst ohne API-Schlüssel auf. Es bereitet die Daten für den Agenten auf und meldet einen Ausfall verständlich. Die <a href="https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html#agent-30-punkte">Bewertungskriterien</a> stehen auf der Kursseite.</p>
 
 
 </section>
@@ -361,6 +642,19 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -761,13 +1055,13 @@ document.addEventListener("DOMContentLoaded", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../kapitel/02-workflow.html" class="pagination-link" aria-label="Ein Workflow aus festen Schritten">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Ein Workflow aus festen Schritten</span></span>
+      <a href="../kapitel/04-gradio-app.html" class="pagination-link" aria-label="4 · Eine App mit Gradio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">4 · Eine App mit Gradio</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../kapitel/04-gradio-app.html" class="pagination-link" aria-label="Der Agent als App mit Gradio">
-        <span class="nav-page-text"><span class="chapter-title">Der Agent als App mit Gradio</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../kapitel/05-ergebnisse-pruefen.html" class="pagination-link" aria-label="5 · Ergebnisse prüfen">
+        <span class="nav-page-text"><span class="chapter-title">5 · Ergebnisse prüfen</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -775,13 +1069,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Jan Kirenz, 2026</p>
+<p>© Jan Kirenz, 2026 · HdM Stuttgart</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kirenz/google-adk-2-marketing/blob/main/kapitel/03-webdienst.qmd" class="toc-action"><i class="bi bi-github"></i>Quellcode anzeigen</a></li><li><a href="https://github.com/kirenz/google-adk-2-marketing/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
-<p>Python · Google ADK 2 · uv</p>
+<p><a href="https://github.com/kirenz/google-adk-2-marketing">Quellcode</a></p>
 </div>
   </div>
 </footer>
