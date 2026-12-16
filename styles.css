@@ -110,3 +110,49 @@ main.content a.btn {margin-right: .25rem}
 @media (pointer: coarse) {
   .auswahl button {min-height: 44px}
 }
+
+/* Zuordnung von Eingaben, Funktionen und Ausgaben in Kapitel 4 */
+.lern-paar, .lern-felder {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem}
+.lern-panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  font-size: .86rem;
+}
+.lern-panel strong {font-size: 1.1rem; line-height: 1.25}
+.lern-panel .lern-detail, .lern-panel .lern-zuordnung {
+  background: var(--surface-hi);
+  border-radius: 6px;
+  padding: .55rem;
+  display: grid;
+  align-items: center;
+  font-size: .84rem;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+[data-lesson="oberflaechen"] .lern-detail {min-height: 4.4rem}
+[data-lesson="oberflaechen"] span.lern-detail {font-size: .98rem; font-weight: 550}
+[data-lesson="rechnen"] .lern-panel strong {font-size: 1.55rem; letter-spacing: -.03em}
+.lern-panel .lern-zuordnung {background: var(--badge-wa-bg); color: var(--badge-wa-fg)}
+.lern-vertauscht .lern-zuordnung {background: var(--badge-ga-bg); color: var(--badge-ga-fg)}
+.lern-felder {grid-template-columns: 1fr 1fr 1.35fr}
+.lern-felder label {display: grid; gap: .35rem; font-size: .85rem}
+.lern-felder input {
+  width: 100%; padding: .55rem .65rem; background: var(--surface-hi);
+  border-radius: 7px; color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, var(--surface-hi));
+}
+.lern-felder input:focus-visible {outline: 2px solid var(--link); outline-offset: 2px}
+[data-lesson="faelle"] .selbsttest + .selbsttest {border-top: 1px solid var(--rule); padding-top: 1rem}
+[data-lesson="rueckgabe"] .auswahl {font-family: var(--bs-font-monospace)}
+@container (max-width: 495px) {
+  .lern-paar, .lern-felder, [data-lesson="rechnen"] .auswahl, [data-lesson="rueckgabe"] .auswahl {grid-template-columns: 1fr}
+  .lern-felder label {grid-template-columns: 1.2fr 1fr; align-items: center}
+  [data-lesson="faelle"] .auswahl {grid-template-columns: repeat(3, minmax(0,1fr))}
+  [data-lesson="faelle"] .auswahl button:last-child {grid-column: auto}
+  .lern-panel {gap: .25rem; padding: .75rem}
+  [data-lesson="oberflaechen"] .lern-detail {min-height: auto}
+}

@@ -398,7 +398,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><span class="lead">„Welcher Kanal bringt günstigere Reservierungen?“ Die Gründerinnen von Morgenrot möchten die Frage im Browser stellen und sehen, wie der Agent an seine Zahlen kommt.</span></p>
-<p><strong>Gradio</strong> ist eine Python-Bibliothek für Benutzeroberflächen. Aus dem Agenten aus <a href="../kapitel/01-erster-agent.html">Kapitel 1</a> wird mit einer zusätzlichen Datei <code>app.py</code> eine lokale Chat-App. Sie zeigt die Frage, die Werkzeugaufrufe und die Antwort. Für die genaue Prüfung der Werkzeugrückgaben gibt es weiterhin <code>uv run adk web</code>.</p>
+<p><strong>Gradio</strong> ist eine Python-Bibliothek für Benutzeroberflächen. Aus dem Agenten aus <a href="../kapitel/01-erster-agent.html">Kapitel 1</a> wird mit einer zusätzlichen Datei <code>app.py</code> eine lokale Chat-App. Beide Oberflächen verwenden denselben <code>root_agent</code>. Welche Informationen braucht eine Gründerin, welche braucht die Person, die das Werkzeug prüft?</p>
+<link rel="stylesheet" href="../gradio-zeit.css">
+<script src="../lernbeispiele.js" defer=""></script>
+<script src="../gradio-zeit.js" defer=""></script>
+<div data-lesson="oberflaechen"></div>
+<p>Die Gradio-App zeigt die Frage, den angeforderten Werkzeugaufruf und die Antwort. In <code>uv run adk web</code> lassen sich zusätzlich die Rückgaben des Werkzeugs prüfen. Eine dort erneut gestellte Frage startet einen eigenen Lauf.</p>
 <section id="fünf-schritte-bis-zur-app" class="level2">
 <h2 class="anchored" data-anchor-id="fünf-schritte-bis-zur-app">Fünf Schritte bis zur App</h2>
 <p>Die ersten drei Dateien entstehen Zeile für Zeile von Hand. Die vierte Datei lässt sich komplett kopieren.</p>
@@ -412,7 +417,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="gradio-installieren-und-ordner-anlegen" class="level2">
 <h2 class="anchored" data-anchor-id="gradio-installieren-und-ordner-anlegen">Gradio installieren und Ordner anlegen</h2>
-<p><strong>Übung in <a href="https://kirenz.github.io/genai-web-analytics-ws2627/wochen/w11.html">Termin 11</a>.</strong> Die Vorlage <code>gwa26-gradio-start</code> enthält den Beispielagenten von Morgenrot. Nach der Einrichtung mit <code>uv sync</code> und <code>my_agent/.env</code> geht es direkt mit Schritt 1 weiter. Bereits vorhandene Lerndateien lassen sich im Editor öffnen.</p>
+<p><strong>Übung in <a href="https://kirenz.github.io/genai-web-analytics-ws2627/wochen/w11.html">Termin 11</a>.</strong> Die Vorlage <a href="https://github.com/kirenz/gwa26-gradio-start">gwa26-gradio-start</a> enthält den Beispielagenten von Morgenrot. Nach der <a href="https://kirenz.github.io/genai-web-analytics-ws2627/slides/w11/einrichtung.html">Einrichtung</a> mit <code>uv sync</code> und <code>my_agent/.env</code> geht es direkt mit Schritt 1 weiter. Weitere Folien erklären das <a href="https://kirenz.github.io/genai-web-analytics-ws2627/slides/w11/einrichtung.html#/v-terminal">Terminal in VS Code</a> und helfen bei <a href="https://kirenz.github.io/genai-web-analytics-ws2627/slides/w11/gradio-app.html#/kapitel-reserve">Problemen mit der Einrichtung</a>.</p>
 <p><strong>Semesterprojekt.</strong> Für die <a href="https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html">Bewertung</a> zählt das eigene Repository <code>gwa26-agent-&lt;nachname&gt;</code>. Der eigene Agent muss in <code>uv run adk web</code> antworten und sein Werkzeug aufrufen. Wer die Übung schon abgeschlossen hat, kann anschließend <a href="#übertragen-auf-das-eigene-unternehmen">die App übertragen</a>.</p>
 <p>Im Terminal des eigenen Projekts Gradio installieren, falls es in <code>pyproject.toml</code> fehlt.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add gradio</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
@@ -476,7 +481,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Beim Klick auf „Begrüßen“ liest Gradio den Wert aus <code>eingabe</code> und ruft <code>begruessen</code> auf. Das Ergebnis erscheint in <code>ausgabe</code>.</p>
+<p>Der Browser zeigt das <strong>Frontend</strong> mit Eingabefeld, Button und Ausgabe. Im <strong>Backend</strong> läuft die Python-Funktion. In dieser Übung laufen beide auf demselben Rechner.</p>
+<div data-gradio-weg=""></div>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -570,10 +576,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="schritt-2-mehrere-eingaben-mehrere-ausgaben" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-2-mehrere-eingaben-mehrere-ausgaben">Schritt 2: Mehrere Eingaben, mehrere Ausgaben</h2>
-<p>Für die Instagram-Kampagne stehen in der <a href="../daten/kampagne.csv">Beispieldatei</a> 216 € Kosten, 1.200 Klicks und 51 Reservierungen. Der Rechner übernimmt die Werte aus drei Eingabefeldern. Er liest die Datei selbst nicht ein. Ein Klick auf das Bild öffnet den Rechner als Screenshot in Originalgröße.</p>
-<p><strong>Die Reihenfolge entscheidet.</strong> Gradio übergibt die Werte aus <code>inputs</code> der Reihe nach an die Parameter der Funktion. Sind Klicks und Reservierungen vertauscht, erscheinen die beiden Kennzahlen im jeweils falschen Feld. Python meldet dabei keinen Fehler.</p>
+<p>Für die Instagram-Kampagne stehen in der <a href="../daten/kampagne.csv">Beispieldatei</a> 216 € Kosten, 1.200 Klicks und 51 Reservierungen. Der Rechner übernimmt die Werte aus drei Eingabefeldern. Er liest die Datei selbst nicht ein.</p>
+<p>Was passiert mit dem Klickpreis, wenn in <code>inputs</code> nur die Positionen von Klicks und Reservierungen wechseln? Die Werte in den Feldern bleiben gleich.</p>
+<div data-lesson="rechnen"></div>
+<p><strong>Die Reihenfolge entscheidet.</strong> Gradio übergibt die Werte aus <code>inputs</code> der Reihe nach an die Parameter der Funktion. Die Beschriftungen der Felder spielen dabei keine Rolle.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Welche Codezeile gehört zu welchem Teil der App?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ein Klick auf das Bild öffnet den Screenshot in Originalgröße.</p>
 <div data-lesson="gradio"></div>
-<script src="../lernbeispiele.js" defer=""></script>
+</div>
+</div>
+</div>
 <p>In <code>gradio_lernen/kennzahlen.py</code> den folgenden Code eintragen.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -603,7 +626,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -612,7 +635,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <section id="eine-funktion-mit-drei-parametern" class="level3">
 <h3 class="anchored" data-anchor-id="eine-funktion-mit-drei-parametern">Eine Funktion mit drei Parametern</h3>
@@ -667,7 +690,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p><strong>Prüfpunkt</strong></p>
 <p>Der Klick kostet 0,18 € (216 ÷ 1.200), die Reservierung rund 4,24 € (216 ÷ 51). Je nach Browsersprache erscheinen die Zahlen mit Dezimalkomma oder Dezimalpunkt. Bei den Suchanzeigen (384 €, 640 Klicks, 80 Reservierungen) ergeben sich 0,60 € und 4,80 €.</p>
-<p>Beim Rechner löst ein Klick die Berechnung aus. Beim Agenten entscheidet das Modell, ob es <code>kennzahlen</code> anfordert und für welchen Kanal.</p>
+<section id="rechner-workflow-agent" class="level3">
+<h3 class="anchored" data-anchor-id="rechner-workflow-agent">Rechner, Workflow oder Agent?</h3>
+<p>Die Formel bleibt gleich. Was löst die Rechnung aus und wer legt den nächsten Schritt fest?</p>
+<div data-lesson="faelle"></div>
+<p>Ein Button kann auch einen <a href="../kapitel/02-workflow.html">Workflow aus festen Schritten</a> oder einen <a href="../kapitel/01-erster-agent.html">Agenten</a> starten. Gradio stellt in allen drei Fällen die Oberfläche bereit. Für den automatischen Start am Montag braucht der Workflow zusätzlich einen Zeitplan.</p>
+</section>
 </section>
 <section id="schritt-3-ein-chatfenster" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-3-ein-chatfenster">Schritt 3: Ein Chatfenster</h2>
@@ -695,7 +723,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>demo.launch()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -704,7 +732,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <section id="der-verlauf-als-liste-von-nachrichten" class="level3">
 <h3 class="anchored" data-anchor-id="der-verlauf-als-liste-von-nachrichten">Der Verlauf als Liste von Nachrichten</h3>
@@ -753,6 +781,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p><strong>Prüfpunkt</strong></p>
 <p>Nach der ersten Eingabe erscheinen „Hallo“ und „Sie haben gefragt: Hallo“. Das Eingabefeld ist leer. Nach der zweiten Eingabe zeigt der Chat vier Nachrichten.</p>
+<section id="chat-rueckgabe" class="level3">
+<h3 class="anchored" data-anchor-id="chat-rueckgabe">Warum braucht der Chat zwei Rückgabewerte?</h3>
+<p><code>outputs=[eingabe, chatbot]</code> legt zwei Ziele fest. Nach der ersten Frage enthält <code>verlauf</code> genau zwei Nachrichten. Was erhält das Chatfenster, wenn die Funktion nur diese Liste zurückgibt?</p>
+<div data-lesson="rueckgabe"></div>
+<p><code>return "", verlauf</code> leert das Eingabefeld und übergibt die vollständige Liste an das Chatfenster. Eine einzelne Nachricht kann die Liste dort nicht ersetzen.</p>
+</section>
 </section>
 <section id="schritt-4-den-agenten-anschließen" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-4-den-agenten-anschließen">Schritt 4: Den Agenten anschließen</h2>
@@ -761,7 +795,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Bei <strong>Gradio</strong> ist ein Event eine Aktion auf der Seite, etwa die Eingabetaste im Textfeld. Bei <strong>ADK</strong> beschreibt ein Event einen Teil des Agentenlaufs, etwa einen Werkzeugaufruf oder dessen Ergebnis.</p>
 <p>Der <strong>Runner</strong> führt den Agenten aus. Die <strong>Sitzung</strong> enthält den bisherigen Verlauf für den Agenten. Die App übergibt dem Runner die neue Frage und die Kennung der Sitzung. So kann der Agent eine Folgefrage wie „Und bei Instagram?“ einordnen.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -770,7 +804,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
@@ -900,7 +934,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Prüfpunkt</strong></p>
 <p>Der Import <code>from my_agent.agent import root_agent</code> verweist auf den Agenten im aktuell geöffneten Projekt. Die Datei <code>my_agent/.env</code> liegt im Agentenordner.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -909,7 +943,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Im Buch-Repository startet das Beispiel mit <code>uv run python -m beispiele.app</code>. Dort lädt <code>load_dotenv()</code> die Umgebungsvariablen und der Import lautet <code>from beispiele.morgenrot_agent.agent import root_agent</code>.</p>
 <section id="schlüssel-und-agent-laden" class="level3">
@@ -976,7 +1010,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -985,7 +1019,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <section id="frage-zeigen-und-verpacken" class="level3">
 <h3 class="anchored" data-anchor-id="frage-zeigen-und-verpacken">Frage zeigen und verpacken</h3>
@@ -1079,36 +1113,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="schritt-5-zwischenstände-mit-yield" class="level2">
 <h2 class="anchored" data-anchor-id="schritt-5-zwischenstände-mit-yield">Schritt 5: Zwischenstände mit yield</h2>
 <p>In Schritt 3 gibt <code>return</code> den fertigen Verlauf einmal zurück. In <code>app.py</code> liefert <code>yield</code> mehrere Zwischenstände. Gradio aktualisiert damit das Chatfenster, während die Funktion auf das nächste Event wartet.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Ablauf bei einer Frage mit Werkzeug</th>
-<th>Anzeige im Chat</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Die Eingabetaste löst <code>antworten</code> aus.</td>
-<td>Die Frage erscheint, das Eingabefeld ist leer.</td>
-</tr>
-<tr class="even">
-<td>Das Modell fordert ein Werkzeug an.</td>
-<td>Eine Klappbox zeigt Name und Argumente des Aufrufs.</td>
-</tr>
-<tr class="odd">
-<td>Das Werkzeug liefert Zahlen zurück.</td>
-<td>Die Anzeige bleibt unverändert.</td>
-</tr>
-<tr class="even">
-<td>Das Modell formuliert die Antwort.</td>
-<td>Der sichtbare Antworttext erscheint.</td>
-</tr>
-</tbody>
-</table>
+<p>Die Simulation vergleicht zwei Funktionen. Eine gibt den gesamten Verlauf am Ende mit <code>return</code> zurück. Die andere liefert mit <code>yield</code> ausgewählte Zwischenstände. Wann ist zum ersten Mal zu sehen, dass der Agent das Werkzeug angefordert hat?</p>
+<div data-gradio-zeit=""></div>
+<p>Bei der Werkzeugrückgabe steht in <code>app.py</code> kein <code>yield</code>. Die Zahlen erreichen das Modell, während die Anzeige im Chat gleich bleibt. Die frühere Anzeige des Aufrufs verkürzt die Rechenzeit nicht.</p>
 <p>Eine Klappbox belegt die Anforderung des Werkzeugs. Ob die Rechnung stimmt und ob die Antwort die Rückgabe korrekt wiedergibt, lässt sich an den Events eines Laufs in <code>adk web</code> prüfen.</p>
 <section id="die-app-starten-1" class="level3">
 <h3 class="anchored" data-anchor-id="die-app-starten-1">Die App starten</h3>
@@ -1184,7 +1191,7 @@ Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die b
 <section id="häufige-fehler" class="level2">
 <h2 class="anchored" data-anchor-id="häufige-fehler">Häufige Fehler</h2>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1193,7 +1200,7 @@ Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die b
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong><code>ModuleNotFoundError: No module named 'gradio'</code> oder <code>Failed to spawn: gradio</code>.</strong> <code>uv add gradio</code> ist im Projektordner nicht gelaufen. Den Befehl nachholen und die App wieder mit <code>uv run gradio ...</code> starten.</p>
 <p><strong><code>can't open file ... [Errno 2] No such file or directory</code>.</strong> Das Terminal steht nicht im Projektordner, oder der Pfad zur Datei ist falsch geschrieben. Mit <code>cd</code> in den Projektordner wechseln und den Pfad so angeben, wie ihn der Explorer der IDE zeigt, etwa <code>gradio_lernen/hallo.py</code>.</p>
@@ -1205,7 +1212,7 @@ Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die b
 </div>
 </div>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1214,10 +1221,11 @@ Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die b
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong><code>TypeError</code> mit <code>NoneType</code> nach dem Klick auf „Berechnen“.</strong> Ein Zahlenfeld im Rechner war leer. Gradio übergibt dann den Wert <code>None</code> (kein Wert), mit dem sich nicht rechnen lässt. Alle drei Felder ausfüllen.</p>
 <p><strong><code>ZeroDivisionError</code> nach dem Klick auf „Berechnen“.</strong> Bei Klicks oder Reservierungen steht 0, und durch null lässt sich nicht teilen.</p>
+<p><strong><code>Data incompatible with messages format</code> beim Echo.</strong> Bei zwei Ausgaben erwartet das Chatfenster die gesamte Liste an zweiter Stelle. Die <a href="#chat-rueckgabe">Rückgabewerte vergleichen</a>.</p>
 <p><strong>Keine Werkzeug-Klappbox.</strong> Die App hat keinen Aufruf angezeigt. In <code>uv run adk web</code> dieselbe Frage stellen und die Events dieses neuen Laufs prüfen. Fehlt dort der Aufruf ebenfalls, den Eintrag in <code>tools</code>, den Docstring und die Instruction prüfen. Die beiden Läufe können sich unterscheiden.</p>
 </div>
 </div>
@@ -1228,7 +1236,7 @@ Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die b
 <p><strong>Verständnisfrage</strong></p>
 <p>Der Chat zeigt die Klappbox „Werkzeug: kennzahlen“. Was lässt sich daraus über die Richtigkeit der Antwort schließen?</p>
 <div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1237,7 +1245,7 @@ Prüfung: Prüfe, ob die Frage zu meinem Werkzeug kennzahlen passt und nur die b
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Die Klappbox zeigt den angeforderten Aufruf und die Argumente. Erst der Abgleich von Daten, Rückgabe und Antwort zeigt, ob die Aussage stimmt.</p>
 </div>
