@@ -1,0 +1,138 @@
+.gr-sim {
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem;
+  margin: 1.4rem 0 1rem;
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.gr-sim * {min-width: 0; overflow-wrap: anywhere}
+.gr-sim small {font-size: .82rem; color: var(--ink-soft); font-weight: 400}
+.gr-sim code {background: transparent; padding: 0; font-size: .84rem; color: inherit}
+.gr-sim button {
+  color: inherit;
+  background: var(--surface-hi);
+  border: 1px solid var(--ink-soft);
+  border-radius: 999px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 500;
+  min-height: 44px;
+  padding: .4rem 1rem;
+}
+.gr-sim :is(button, summary):focus-visible {outline: 2px solid var(--link); outline-offset: 3px}
+.gr-kopf, .gr-fenster > strong {display: flex; align-items: center; justify-content: space-between; gap: .5rem}
+.gr-kopf .gr-start {background: var(--ink); color: var(--surface-hi); border-color: var(--ink); flex: none}
+.gr-kopf .gr-start:hover {background: var(--link); border-color: var(--link)}
+.gr-skala {display: grid; grid-template-columns: repeat(4, 1fr)}
+.gr-skala button {position: relative; border: 0; background: none; padding: .2rem; font-weight: 400}
+.gr-skala button:hover {text-decoration: underline; text-underline-offset: .15rem}
+.gr-skala button span {
+  display: block;
+  width: 3rem;
+  margin: 0 auto .35rem;
+  line-height: 1.8rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.gr-skala button + button::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background: var(--rule);
+  top: calc(1.1rem - 1px);
+  right: calc(50% + 1.5rem);
+  width: calc(100% - 3rem);
+}
+.gr-skala .gr-erreicht::before {background: var(--badge-ga-fg)}
+.gr-skala .gr-erreicht span {background: var(--badge-ga-bg); color: var(--badge-ga-fg)}
+.gr-skala [aria-current] {font-weight: 600}
+.gr-skala [aria-current] span {color: var(--surface-hi); background: var(--link)}
+.gr-status {min-height: 3em}
+.gr-weg, .gr-chats {display: grid; grid-template-columns: 1fr 1fr; gap: .85rem}
+.gr-weg {grid-template-columns: 1fr 12% 1fr; gap: .5rem}
+.gr-fenster {border-radius: 10px; border: 1px solid var(--rule); display: grid; grid-template-rows: auto 1fr}
+.gr-fenster > strong {padding: .75rem; background: var(--surface); border-radius: 10px 10px 0 0}
+.gr-felder, .gr-chat {display: grid; padding: .8rem; gap: .8rem}
+.gr-felder {grid-template-rows: 1fr auto 1fr; align-items: center}
+.gr-felder small {display: block; margin-bottom: .15rem}
+.gr-felder > code {display: flex; align-items: center; min-height: 44px}
+.gr-felder .gr-blau {color: var(--badge-ga-fg); font-weight: 600}
+.gr-felder .gr-gruen {color: var(--badge-wa-fg); font-weight: 600}
+.gr-klick:hover, .gr-sim[data-phase="1"] .gr-klick {background: var(--badge-ga-bg); border-color: var(--badge-ga-fg); color: var(--badge-ga-fg)}
+.gr-sim .gr-spaeter {visibility: hidden}
+
+/* Zwei gerichtete Verbindungen. Auf schmalen Seiten liegen die Fenster untereinander. */
+.gr-transfer {display: grid; align-content: space-evenly}
+.gr-transfer span {
+  display: block;
+  position: relative;
+  height: 2px;
+  color: var(--badge-ga-fg);
+  background: currentColor;
+}
+.gr-transfer span + span {color: var(--badge-wa-fg); transform: rotate(180deg)}
+.gr-transfer span::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.gr-chat {align-content: start; font-size: .88rem; hyphens: auto}
+.gr-frage {justify-self: end; border-radius: 12px 12px 3px 12px; background: var(--surface); padding: .5rem .7rem}
+.gr-chat details {padding: .45rem .6rem; border: 1px solid var(--rule); border-radius: 8px; font-size: .82rem}
+.gr-chat summary {cursor: pointer; color: var(--badge-ga-fg)}
+.gr-chat summary:hover {text-decoration: underline}
+.gr-chat code {display: block; margin-top: .35rem; hyphens: none}
+
+@container (max-width: 510px) {
+  .gr-status {min-height: 4.5em}
+  .gr-weg {grid-template-columns: 1fr}
+  .gr-transfer {width: 2rem; height: 2rem; justify-self: center; gap: 5rem; align-content: center; transform: rotate(90deg)}
+  .gr-felder {gap: .4rem; padding: .65rem}
+  .gr-felder > div {display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: .3rem}
+  .gr-chats {gap: .4rem}
+  .gr-chat {padding: .4rem; font-size: .82rem; gap: .6rem}
+  .gr-chats .gr-fenster > strong {padding: .55rem .4rem; min-height: 3.65rem}
+  .gr-chats code {font-size: .78rem}
+  .gr-frage, .gr-chat details {padding: .4rem}
+  .gr-skala button {font-size: .8rem; padding-inline: 0}
+}
+@container (max-width: 290px) {
+  .gr-skala button {font-size: .74rem}
+  .gr-chats {grid-template-columns: 1fr}
+  .gr-chat .gr-spaeter {display: none}
+  .gr-chat {min-height: 3rem}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gr-sim [data-ab]:not(.gr-spaeter) {animation: gr-ein .3s ease-out}
+  .gr-sim[data-phase="1"] .gr-transfer span:first-child::before,
+  .gr-sim[data-phase="3"] .gr-transfer span:last-child::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: gr-reise .7s ease-in-out both;
+  }
+  .gr-sim[data-phase="3"] .gr-felder [data-ab="3"] {animation-delay: .5s; animation-fill-mode: both}
+  @keyframes gr-reise {
+    from {left: 0; opacity: 0}
+    30%, 80% {opacity: 1}
+    to {left: calc(100% - 8px); opacity: 0}
+  }
+  @keyframes gr-ein {from {opacity: 0} to {opacity: 1}}
+}
