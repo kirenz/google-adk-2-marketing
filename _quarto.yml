@@ -8,6 +8,8 @@ project:
     - /pyproject.toml
     - uv.lock
     - lernbeispiele.js
+    - gradio-zeit.js
+    - gradio-zeit.css
     - kapitel/bilder/04-rechner.png
   preview:
     port: 4203

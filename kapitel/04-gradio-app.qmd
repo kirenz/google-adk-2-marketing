@@ -2,7 +2,16 @@
 
 [„Welcher Kanal bringt günstigere Reservierungen?“ Die Gründerinnen von Morgenrot möchten die Frage im Browser stellen und sehen, wie der Agent an seine Zahlen kommt.]{.lead}
 
-**Gradio** ist eine Python-Bibliothek für Benutzeroberflächen. Aus dem Agenten aus [Kapitel 1](01-erster-agent.qmd) wird mit einer zusätzlichen Datei `app.py` eine lokale Chat-App. Sie zeigt die Frage, die Werkzeugaufrufe und die Antwort. Für die genaue Prüfung der Werkzeugrückgaben gibt es weiterhin `uv run adk web`.
+**Gradio** ist eine Python-Bibliothek für Benutzeroberflächen. Aus dem Agenten aus [Kapitel 1](01-erster-agent.qmd) wird mit einer zusätzlichen Datei `app.py` eine lokale Chat-App. Beide Oberflächen verwenden denselben `root_agent`. Welche Informationen braucht eine Gründerin, welche braucht die Person, die das Werkzeug prüft?
+
+```{=html}
+<link rel="stylesheet" href="../gradio-zeit.css">
+<script src="../lernbeispiele.js" defer></script>
+<script src="../gradio-zeit.js" defer></script>
+<div data-lesson="oberflaechen"></div>
+```
+
+Die Gradio-App zeigt die Frage, den angeforderten Werkzeugaufruf und die Antwort. In `uv run adk web` lassen sich zusätzlich die Rückgaben des Werkzeugs prüfen. Eine dort erneut gestellte Frage startet einen eigenen Lauf.
 
 ## Fünf Schritte bis zur App
 
@@ -16,7 +25,7 @@ Die ersten drei Dateien entstehen Zeile für Zeile von Hand. Die vierte Datei l�
 
 ## Gradio installieren und Ordner anlegen
 
-**Übung in [Termin 11](https://kirenz.github.io/genai-web-analytics-ws2627/wochen/w11.html).** Die Vorlage `gwa26-gradio-start` enthält den Beispielagenten von Morgenrot. Nach der Einrichtung mit `uv sync` und `my_agent/.env` geht es direkt mit Schritt 1 weiter. Bereits vorhandene Lerndateien lassen sich im Editor öffnen.
+**Übung in [Termin 11](https://kirenz.github.io/genai-web-analytics-ws2627/wochen/w11.html).** Die Vorlage [gwa26-gradio-start](https://github.com/kirenz/gwa26-gradio-start) enthält den Beispielagenten von Morgenrot. Nach der [Einrichtung](https://kirenz.github.io/genai-web-analytics-ws2627/slides/w11/einrichtung.html) mit `uv sync` und `my_agent/.env` geht es direkt mit Schritt 1 weiter. Weitere Folien erklären das [Terminal in VS Code](https://kirenz.github.io/genai-web-analytics-ws2627/slides/w11/einrichtung.html#/v-terminal) und helfen bei [Problemen mit der Einrichtung](https://kirenz.github.io/genai-web-analytics-ws2627/slides/w11/gradio-app.html#/kapitel-reserve).
 
 **Semesterprojekt.** Für die [Bewertung](https://kirenz.github.io/genai-web-analytics-ws2627/pruefung.html) zählt das eigene Repository `gwa26-agent-<nachname>`. Der eigene Agent muss in `uv run adk web` antworten und sein Werkzeug aufrufen. Wer die Übung schon abgeschlossen hat, kann anschließend [die App übertragen](#übertragen-auf-das-eigene-unternehmen).
 
@@ -89,7 +98,11 @@ with gr.Blocks() as demo:
 demo.launch()
 ```
 
-Beim Klick auf „Begrüßen“ liest Gradio den Wert aus `eingabe` und ruft `begruessen` auf. Das Ergebnis erscheint in `ausgabe`.
+Der Browser zeigt das **Frontend** mit Eingabefeld, Button und Ausgabe. Im **Backend** läuft die Python-Funktion. In dieser Übung laufen beide auf demselben Rechner.
+
+```{=html}
+<div data-gradio-weg></div>
+```
 
 ::: {.callout-note collapse="true"}
 ## Wie hängen Funktion, Eingabefeld und Button zusammen?
@@ -187,14 +200,25 @@ Vor jedem Wechsel zur nächsten Datei die laufende App im Terminal mit Strg + C 
 
 ## Schritt 2: Mehrere Eingaben, mehrere Ausgaben
 
-Für die Instagram-Kampagne stehen in der [Beispieldatei](../daten/kampagne.csv) 216 € Kosten, 1.200 Klicks und 51 Reservierungen. Der Rechner übernimmt die Werte aus drei Eingabefeldern. Er liest die Datei selbst nicht ein. Ein Klick auf das Bild öffnet den Rechner als Screenshot in Originalgröße.
+Für die Instagram-Kampagne stehen in der [Beispieldatei](../daten/kampagne.csv) 216 € Kosten, 1.200 Klicks und 51 Reservierungen. Der Rechner übernimmt die Werte aus drei Eingabefeldern. Er liest die Datei selbst nicht ein.
 
-**Die Reihenfolge entscheidet.** Gradio übergibt die Werte aus `inputs` der Reihe nach an die Parameter der Funktion. Sind Klicks und Reservierungen vertauscht, erscheinen die beiden Kennzahlen im jeweils falschen Feld. Python meldet dabei keinen Fehler.
+Was passiert mit dem Klickpreis, wenn in `inputs` nur die Positionen von Klicks und Reservierungen wechseln? Die Werte in den Feldern bleiben gleich.
+
+```{=html}
+<div data-lesson="rechnen"></div>
+```
+
+**Die Reihenfolge entscheidet.** Gradio übergibt die Werte aus `inputs` der Reihe nach an die Parameter der Funktion. Die Beschriftungen der Felder spielen dabei keine Rolle.
+
+::: {.callout-note collapse="true"}
+## Welche Codezeile gehört zu welchem Teil der App?
+
+Ein Klick auf das Bild öffnet den Screenshot in Originalgröße.
 
 ```{=html}
 <div data-lesson="gradio"></div>
-<script src="../lernbeispiele.js" defer></script>
 ```
+:::
 
 In `gradio_lernen/kennzahlen.py` den folgenden Code eintragen.
 
@@ -287,7 +311,15 @@ Der Button danach steht wieder mit vier Leerzeichen. Er liegt damit außerhalb d
 
 Der Klick kostet 0,18 € (216 ÷ 1.200), die Reservierung rund 4,24 € (216 ÷ 51). Je nach Browsersprache erscheinen die Zahlen mit Dezimalkomma oder Dezimalpunkt. Bei den Suchanzeigen (384 €, 640 Klicks, 80 Reservierungen) ergeben sich 0,60 € und 4,80 €.
 
-Beim Rechner löst ein Klick die Berechnung aus. Beim Agenten entscheidet das Modell, ob es `kennzahlen` anfordert und für welchen Kanal.
+### Rechner, Workflow oder Agent? {#rechner-workflow-agent}
+
+Die Formel bleibt gleich. Was löst die Rechnung aus und wer legt den nächsten Schritt fest?
+
+```{=html}
+<div data-lesson="faelle"></div>
+```
+
+Ein Button kann auch einen [Workflow aus festen Schritten](02-workflow.qmd) oder einen [Agenten](01-erster-agent.qmd) starten. Gradio stellt in allen drei Fällen die Oberfläche bereit. Für den automatischen Start am Montag braucht der Workflow zusätzlich einen Zeitplan.
 
 ## Schritt 3: Ein Chatfenster
 
@@ -371,6 +403,16 @@ def antworten(nachricht, verlauf):
 **Prüfpunkt**
 
 Nach der ersten Eingabe erscheinen „Hallo“ und „Sie haben gefragt: Hallo“. Das Eingabefeld ist leer. Nach der zweiten Eingabe zeigt der Chat vier Nachrichten.
+
+### Warum braucht der Chat zwei Rückgabewerte? {#chat-rueckgabe}
+
+`outputs=[eingabe, chatbot]` legt zwei Ziele fest. Nach der ersten Frage enthält `verlauf` genau zwei Nachrichten. Was erhält das Chatfenster, wenn die Funktion nur diese Liste zurückgibt?
+
+```{=html}
+<div data-lesson="rueckgabe"></div>
+```
+
+`return "", verlauf` leert das Eingabefeld und übergibt die vollständige Liste an das Chatfenster. Eine einzelne Nachricht kann die Liste dort nicht ersetzen.
 
 ## Schritt 4: Den Agenten anschließen
 
@@ -654,12 +696,13 @@ Der Event-Listener ist derselbe wie in Schritt 3. Er ruft jetzt die neue Funktio
 
 In Schritt 3 gibt `return` den fertigen Verlauf einmal zurück. In `app.py` liefert `yield` mehrere Zwischenstände. Gradio aktualisiert damit das Chatfenster, während die Funktion auf das nächste Event wartet.
 
-| Ablauf bei einer Frage mit Werkzeug | Anzeige im Chat |
-|---|---|
-| Die Eingabetaste löst `antworten` aus. | Die Frage erscheint, das Eingabefeld ist leer. |
-| Das Modell fordert ein Werkzeug an. | Eine Klappbox zeigt Name und Argumente des Aufrufs. |
-| Das Werkzeug liefert Zahlen zurück. | Die Anzeige bleibt unverändert. |
-| Das Modell formuliert die Antwort. | Der sichtbare Antworttext erscheint. |
+Die Simulation vergleicht zwei Funktionen. Eine gibt den gesamten Verlauf am Ende mit `return` zurück. Die andere liefert mit `yield` ausgewählte Zwischenstände. Wann ist zum ersten Mal zu sehen, dass der Agent das Werkzeug angefordert hat?
+
+```{=html}
+<div data-gradio-zeit></div>
+```
+
+Bei der Werkzeugrückgabe steht in `app.py` kein `yield`. Die Zahlen erreichen das Modell, während die Anzeige im Chat gleich bleibt. Die frühere Anzeige des Aufrufs verkürzt die Rechenzeit nicht.
 
 Eine Klappbox belegt die Anforderung des Werkzeugs. Ob die Rechnung stimmt und ob die Antwort die Rückgabe korrekt wiedergibt, lässt sich an den Events eines Laufs in `adk web` prüfen.
 
@@ -759,6 +802,8 @@ Die Änderungen an `app.py`, `pyproject.toml` und `uv.lock` im eigenen Projekt c
 **`TypeError` mit `NoneType` nach dem Klick auf „Berechnen“.** Ein Zahlenfeld im Rechner war leer. Gradio übergibt dann den Wert `None` (kein Wert), mit dem sich nicht rechnen lässt. Alle drei Felder ausfüllen.
 
 **`ZeroDivisionError` nach dem Klick auf „Berechnen“.** Bei Klicks oder Reservierungen steht 0, und durch null lässt sich nicht teilen.
+
+**`Data incompatible with messages format` beim Echo.** Bei zwei Ausgaben erwartet das Chatfenster die gesamte Liste an zweiter Stelle. Die [Rückgabewerte vergleichen](#chat-rueckgabe).
 
 **Keine Werkzeug-Klappbox.** Die App hat keinen Aufruf angezeigt. In `uv run adk web` dieselbe Frage stellen und die Events dieses neuen Laufs prüfen. Fehlt dort der Aufruf ebenfalls, den Eintrag in `tools`, den Docstring und die Instruction prüfen. Die beiden Läufe können sich unterscheiden.
 :::
